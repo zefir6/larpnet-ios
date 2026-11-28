@@ -34,9 +34,9 @@ struct RegisterView: View {
                 case .code(_, let email, let approvalRequired):
                     codeSections(email: email, approvalRequired: approvalRequired)
                 case .approvalPending:
-                    finished("Email address confirmed. Your account now waits for approval by an admin -- you'll get an email when it's approved. Then log in.")
+                    finished("Account created. It now waits for approval by an admin -- you'll get an email when it's approved. Then log in.")
                 case .logIn:
-                    finished("Email address confirmed, your account is active. Log in.")
+                    finished("Your account is active. Log in.")
                 case .loggedIn:
                     ProgressView()
                 }
