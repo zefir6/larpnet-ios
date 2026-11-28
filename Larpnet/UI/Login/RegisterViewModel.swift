@@ -1,8 +1,8 @@
 import Foundation
 import os
 
-/// In-app account registration: form -> code from the email -> logged in (or "waits for
-/// approval"). Port of Android's `ui/register/RegisterViewModel.kt`. The proof that the request
+/// In-app account registration: form -> logged in (or "waits for approval"). Older servers
+/// emailed a code first, which the `.code` step still handles. Port of Android's `ui/register/RegisterViewModel.kt`. The proof that the request
 /// comes from this genuine app is App Attest (`AppAttestProvider`); without it the registration
 /// is still sent and the server decides (it refuses by default, with `attestation_failed`).
 @MainActor
@@ -94,11 +94,20 @@ final class RegisterViewModel {
                 let started = try await api.register(fields: fields)
                 password = ""
                 passwordRepeat = ""
-                step = .code(
-                    id: started.id,
-                    email: started.email ?? email,
-                    approvalRequired: started.approvalRequired ?? false
-                )
+                if let token = started.accessToken, !token.isEmpty {
+                    appContainer.tokenStore.accessToken = token
+                    step = .loggedIn
+                } else if started.status == "approval_pending" {
+                    step = .approvalPending
+                } else if started.status == "confirmed" {
+                    step = .logIn
+                } else {
+                    step = .code(
+                        id: started.id ?? "",
+                        email: started.email ?? email,
+                        approvalRequired: started.approvalRequired ?? false
+                    )
+                }
             } catch let failure as RegistrationAPI.Failure {
                 message = Message(
                     text: failure.message ?? "Couldn't create the account. Try again.",

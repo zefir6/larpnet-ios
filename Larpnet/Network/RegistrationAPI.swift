@@ -13,14 +13,20 @@ struct RegistrationAPI: Sendable {
         let challenge: String
     }
 
+    /// Current servers create the account at once: `status` is `confirmed` (with `accessToken`
+    /// for this app) or `approval_pending`. Older servers answered with only `id` and emailed a
+    /// code, entered through `confirm`.
     struct Started: Decodable, Sendable {
-        let id: String
+        let status: String?
+        let id: String?
         let email: String?
         let approvalRequired: Bool?
+        let accessToken: String?
 
         enum CodingKeys: String, CodingKey {
-            case id, email
+            case status, id, email
             case approvalRequired = "approval_required"
+            case accessToken = "access_token"
         }
     }
 
