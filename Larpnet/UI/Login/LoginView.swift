@@ -3,6 +3,9 @@ import SwiftUI
 struct LoginView: View {
     @State private var viewModel: LoginViewModel
     @State private var showsRegistration = false
+    /// Set by the registration sheet's "Log in": the browser login starts only once the sheet
+    /// is fully gone, because iOS won't present the login page while a sheet is dismissing.
+    @State private var logInAfterRegistration = false
     private let appContainer: AppContainer
     let onLoggedIn: () -> Void
 
@@ -48,14 +51,22 @@ struct LoginView: View {
             }
             Spacer()
         }
-        .sheet(isPresented: $showsRegistration) {
+        .sheet(isPresented: $showsRegistration, onDismiss: {
+            if logInAfterRegistration {
+                logInAfterRegistration = false
+                viewModel.login()
+            }
+        }) {
             RegisterView(
                 appContainer: appContainer,
                 onLoggedIn: {
                     showsRegistration = false
                     onLoggedIn()
                 },
-                onLogIn: { viewModel.login() }
+                onLogIn: {
+                    logInAfterRegistration = true
+                    showsRegistration = false
+                }
             )
         }
         .onChange(of: viewModel.uiState) { _, newValue in

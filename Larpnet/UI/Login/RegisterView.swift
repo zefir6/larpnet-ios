@@ -6,7 +6,7 @@ struct RegisterView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
     let onLoggedIn: () -> Void
-    /// Close the sheet and start the normal browser login.
+    /// Close the sheet and, once it's gone, start the normal browser login.
     let onLogIn: () -> Void
 
     init(appContainer: AppContainer, onLoggedIn: @escaping () -> Void, onLogIn: @escaping () -> Void) {
@@ -151,10 +151,8 @@ struct RegisterView: View {
     private func finished(_ text: String) -> some View {
         Section {
             Text(text)
-            Button("Log in") {
-                dismiss()
-                onLogIn()
-            }
+            // LoginView closes the sheet and starts the browser login once it is gone.
+            Button("Log in") { onLogIn() }
             .bold()
         }
     }
