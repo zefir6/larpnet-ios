@@ -13,13 +13,17 @@ final class FriendicaAPIClient: Sendable {
     let baseURL: URL
     private let session: URLSession
     private let tokenStore: TokenStore
+    /// Always the person's own token (`TokenStore.accessToken`), even while the app acts as a
+    /// group or page: for chat, push registration and the group/page list itself.
+    private let asPerson: Bool
     let forceLogout: AsyncStream<Void>
     private let forceLogoutContinuation: AsyncStream<Void>.Continuation
 
-    init(baseURL: URL, session: URLSession, tokenStore: TokenStore) {
+    init(baseURL: URL, session: URLSession, tokenStore: TokenStore, asPerson: Bool = false) {
         self.baseURL = baseURL
         self.session = session
         self.tokenStore = tokenStore
+        self.asPerson = asPerson
         var continuation: AsyncStream<Void>.Continuation!
         self.forceLogout = AsyncStream { continuation = $0 }
         self.forceLogoutContinuation = continuation
@@ -138,6 +142,34 @@ final class FriendicaAPIClient: Sendable {
         } catch {
             throw NetworkError.parse(underlying: String(describing: error))
         }
+    }
+
+    // MARK: - Groups and pages (larpnet)
+
+    /// `GET /api/v1/larpnet/linked_accounts` -- the person's groups and pages, and ones they
+    /// were given to manage (`LarpnetLinkedAccounts.php`). Call with the person's token.
+    func linkedAccounts() async throws -> [LinkedAccount] {
+        try await send(path: "api/v1/larpnet/linked_accounts")
+    }
+
+    /// `type` is one of `LinkedAccount.Kind`'s raw values. Errors carry the server's
+    /// `error_description` in `NetworkError.http`'s body.
+    func createLinkedAccount(displayName: String, username: String, type: String) async throws -> LinkedAccount {
+        let request = try buildFormRequest(
+            path: "api/v1/larpnet/linked_accounts",
+            fields: ["display_name": displayName, "username": username, "type": type]
+        )
+        let (data, _) = try await perform(request)
+        do {
+            return try FriendicaJSON.decoder.decode(LinkedAccount.self, from: data)
+        } catch {
+            throw NetworkError.parse(underlying: String(describing: error))
+        }
+    }
+
+    /// A token for this app to act as the group or page.
+    func linkedAccountToken(uid: String) async throws -> LinkedAccountToken {
+        try await send(path: "api/v1/larpnet/linked_accounts/\(uid)/token", method: "POST")
     }
 
     // MARK: - Blocks & Reports
@@ -570,7 +602,7 @@ final class FriendicaAPIClient: Sendable {
         guard let url = URL(string: path, relativeTo: baseURL) else { throw NetworkError.invalidURL }
         var request = URLRequest(url: url)
         request.httpMethod = method
-        guard let token = tokenStore.accessToken else { throw NetworkError.notLoggedIn }
+        guard let token = currentToken else { throw NetworkError.notLoggedIn }
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
 
         let boundary = "larpnet-ios-\(UUID().uuidString)"
@@ -612,7 +644,7 @@ final class FriendicaAPIClient: Sendable {
         guard let url = comps.url else { throw NetworkError.invalidURL }
         var request = URLRequest(url: url)
         request.httpMethod = method
-        guard let token = tokenStore.accessToken else { throw NetworkError.notLoggedIn }
+        guard let token = currentToken else { throw NetworkError.notLoggedIn }
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         return request
     }
@@ -625,7 +657,7 @@ final class FriendicaAPIClient: Sendable {
         var request = URLRequest(url: url)
         request.httpMethod = method
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
-        guard let token = tokenStore.accessToken else { throw NetworkError.notLoggedIn }
+        guard let token = currentToken else { throw NetworkError.notLoggedIn }
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
 
         var pairs = fields.map { key, value in "\(percentEncode(key))=\(percentEncode(value))" }
@@ -640,6 +672,10 @@ final class FriendicaAPIClient: Sendable {
         var allowed = CharacterSet.alphanumerics
         allowed.insert(charactersIn: "-._~")
         return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? value
+    }
+
+    private var currentToken: String? {
+        asPerson ? tokenStore.accessToken : tokenStore.apiToken
     }
 
     private func perform(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {

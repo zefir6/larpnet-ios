@@ -100,6 +100,8 @@ final class TokenStore: @unchecked Sendable {
         static let matrixDeviceId = "matrix_device_id"
         static let matrixSession = "matrix_session"
         static let registrationClaim = "registration_claim"
+        static let actingAccessToken = "acting_access_token"
+        static let actingAccount = "acting_account"
     }
 
     init() {
@@ -130,6 +132,24 @@ final class TokenStore: @unchecked Sendable {
         get { keychain.get(Key.accessToken) }
         set { keychain.set(newValue, for: Key.accessToken) }
     }
+
+    /// Set while the app acts as one of the person's groups or pages (`LinkedAccountsStore`):
+    /// that account's token for this app. `accessToken` stays the person's own -- chat,
+    /// push registration and the notification extension keep using it -- while
+    /// `FriendicaAPIClient` uses `apiToken` for everything else.
+    var actingAccessToken: String? {
+        get { keychain.get(Key.actingAccessToken) }
+        set { keychain.set(newValue, for: Key.actingAccessToken) }
+    }
+
+    /// The group or page acted as, JSON of `LinkedAccount` (name and avatar for the banner).
+    var actingAccountJSON: String? {
+        get { keychain.get(Key.actingAccount) }
+        set { keychain.set(newValue, for: Key.actingAccount) }
+    }
+
+    /// The token for ordinary API calls: the group's or page's while acting as one.
+    var apiToken: String? { actingAccessToken ?? accessToken }
 
     /// One-time secret from an in-app registration that waits for admin approval, traded for
     /// the access token once approved (`PendingRegistration`) -- no browser login needed. Valid
@@ -293,6 +313,8 @@ final class TokenStore: @unchecked Sendable {
         clientId = nil
         clientSecret = nil
         accessToken = nil
+        actingAccessToken = nil
+        actingAccountJSON = nil
         currentAccountId = nil
         hasAcceptedTerms = false
         // A new login asks for `push` itself.

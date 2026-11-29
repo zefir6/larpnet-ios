@@ -45,6 +45,13 @@ struct SettingsView: View {
                 }
             }
 
+            Section {
+                NavigationLink(value: AppRoute.linkedAccounts) {
+                    Label("Groups and pages", systemImage: "person.3")
+                }
+                .accessibilityIdentifier("settings-linked-accounts")
+            }
+
             Section("Notifications") {
                 Toggle("Push notifications", isOn: Binding(
                     get: { viewModel.pushEnabled },
@@ -181,6 +188,7 @@ struct SettingsView: View {
             Section {
                 Button("Log out", role: .destructive) {
                     appContainer.tokenStore.clear()
+                    appContainer.linkedAccountsStore.reset()
                     appContainer.matrixClientStore.clearSession()
                     onLoggedOut()
                 }
