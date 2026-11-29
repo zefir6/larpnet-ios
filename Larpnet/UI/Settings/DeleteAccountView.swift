@@ -10,7 +10,7 @@ struct DeleteAccountView: View {
 
     private var accountRemovalURL: URL? {
         guard let base = appContainer.tokenStore.instanceBaseURL else { return nil }
-        return URL(string: "settings/removeme", relativeTo: URL(string: base))
+        return URL(string: "settings/removeme", relativeTo: URL(string: base))?.absoluteURL
     }
 
     var body: some View {

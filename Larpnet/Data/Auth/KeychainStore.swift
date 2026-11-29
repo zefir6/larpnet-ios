@@ -99,6 +99,7 @@ final class TokenStore: @unchecked Sendable {
         static let preferredInstance = "preferred_instance"
         static let matrixDeviceId = "matrix_device_id"
         static let matrixSession = "matrix_session"
+        static let registrationClaim = "registration_claim"
     }
 
     init() {
@@ -128,6 +129,14 @@ final class TokenStore: @unchecked Sendable {
     var accessToken: String? {
         get { keychain.get(Key.accessToken) }
         set { keychain.set(newValue, for: Key.accessToken) }
+    }
+
+    /// One-time secret from an in-app registration that waits for admin approval, traded for
+    /// the access token once approved (`PendingRegistration`) -- no browser login needed. Valid
+    /// only with this install's `clientId`/`clientSecret` for `instanceBaseURL`.
+    var registrationClaim: String? {
+        get { keychain.get(Key.registrationClaim) }
+        set { keychain.set(newValue, for: Key.registrationClaim) }
     }
 
     /// Stable per-device id for the Matrix session, generated once and reused across launches

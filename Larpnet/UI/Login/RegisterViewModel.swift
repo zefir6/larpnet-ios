@@ -1,8 +1,8 @@
 import Foundation
 import os
 
-/// In-app account registration: form -> code from the email -> logged in (or "waits for
-/// approval"). Port of Android's `ui/register/RegisterViewModel.kt`. The proof that the request
+/// In-app account registration: form -> logged in (or "waits for approval"). Older servers
+/// emailed a code first, which the `.code` step still handles. Port of Android's `ui/register/RegisterViewModel.kt`. The proof that the request
 /// comes from this genuine app is App Attest (`AppAttestProvider`); without it the registration
 /// is still sent and the server decides (it refuses by default, with `attestation_failed`).
 @MainActor
@@ -94,11 +94,22 @@ final class RegisterViewModel {
                 let started = try await api.register(fields: fields)
                 password = ""
                 passwordRepeat = ""
-                step = .code(
-                    id: started.id,
-                    email: started.email ?? email,
-                    approvalRequired: started.approvalRequired ?? false
-                )
+                if let token = started.accessToken, !token.isEmpty {
+                    appContainer.tokenStore.accessToken = token
+                    step = .loggedIn
+                } else if started.status == "approval_pending" {
+                    // Kept until the account is approved; then PendingRegistration logs in.
+                    appContainer.tokenStore.registrationClaim = started.claim
+                    step = .approvalPending
+                } else if started.status == "confirmed" {
+                    step = .logIn
+                } else {
+                    step = .code(
+                        id: started.id ?? "",
+                        email: started.email ?? email,
+                        approvalRequired: started.approvalRequired ?? false
+                    )
+                }
             } catch let failure as RegistrationAPI.Failure {
                 message = Message(
                     text: failure.message ?? "Couldn't create the account. Try again.",
@@ -160,6 +171,28 @@ final class RegisterViewModel {
             }
         }
     }
+
+    /// "Check now" on the waiting-for-approval step.
+    func checkApproval() {
+        guard !busy else { return }
+        busy = true
+        message = nil
+        Task {
+            defer { busy = false }
+            switch await PendingRegistration.check(appContainer: appContainer) {
+            case .loggedIn:
+                step = .loggedIn
+            case .waiting:
+                message = Message(text: String(localized: "Not approved yet. We'll log you in as soon as it is."), isInfo: true)
+            case .none:
+                step = .logIn
+            case .failed:
+                message = Message(text: String(localized: "Couldn't reach the server. Check your connection and try again."))
+            }
+        }
+    }
+
+    var hasClaim: Bool { appContainer.tokenStore.registrationClaim != nil }
 
     /// "I clicked the link in the email": confirmed -- log in the normal way, or wait for approval.
     func linkUsed() {
