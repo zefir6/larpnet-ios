@@ -98,6 +98,8 @@ final class RegisterViewModel {
                     appContainer.tokenStore.accessToken = token
                     step = .loggedIn
                 } else if started.status == "approval_pending" {
+                    // Kept until the account is approved; then PendingRegistration logs in.
+                    appContainer.tokenStore.registrationClaim = started.claim
                     step = .approvalPending
                 } else if started.status == "confirmed" {
                     step = .logIn
@@ -169,6 +171,28 @@ final class RegisterViewModel {
             }
         }
     }
+
+    /// "Check now" on the waiting-for-approval step.
+    func checkApproval() {
+        guard !busy else { return }
+        busy = true
+        message = nil
+        Task {
+            defer { busy = false }
+            switch await PendingRegistration.check(appContainer: appContainer) {
+            case .loggedIn:
+                step = .loggedIn
+            case .waiting:
+                message = Message(text: String(localized: "Not approved yet. We'll log you in as soon as it is."), isInfo: true)
+            case .none:
+                step = .logIn
+            case .failed:
+                message = Message(text: String(localized: "Couldn't reach the server. Check your connection and try again."))
+            }
+        }
+    }
+
+    var hasClaim: Bool { appContainer.tokenStore.registrationClaim != nil }
 
     /// "I clicked the link in the email": confirmed -- log in the normal way, or wait for approval.
     func linkUsed() {

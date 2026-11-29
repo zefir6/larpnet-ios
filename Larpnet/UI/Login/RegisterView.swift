@@ -34,7 +34,16 @@ struct RegisterView: View {
                 case .code(_, let email, let approvalRequired):
                     codeSections(email: email, approvalRequired: approvalRequired)
                 case .approvalPending:
-                    finished("Account created. It now waits for approval by an admin -- you'll get an email when it's approved. Then log in.")
+                    if viewModel.hasClaim {
+                        Section {
+                            Text("Account created. It now waits for approval by an admin -- you'll get an email when it's approved. The app logs you in by itself then.")
+                            Button("Check now") { viewModel.checkApproval() }
+                                .bold()
+                            Button("Close") { dismiss() }
+                        }
+                    } else {
+                        finished("Account created. It now waits for approval by an admin -- you'll get an email when it's approved. Then log in.")
+                    }
                 case .logIn:
                     finished("Your account is active. Log in.")
                 case .loggedIn:
