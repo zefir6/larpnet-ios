@@ -75,16 +75,18 @@ struct ZoomableImageView<Content: View>: View {
                         }
                     }
             )
+            // Panning only while zoomed in: at normal size this drag would take the horizontal
+            // swipe away from the gallery's paging TabView, so only the page dots would work.
             .simultaneousGesture(
                 DragGesture()
                     .onChanged { value in
-                        guard scale > 1 else { return }
                         offset = CGSize(
                             width: lastOffset.width + value.translation.width,
                             height: lastOffset.height + value.translation.height
                         )
                     }
-                    .onEnded { _ in lastOffset = offset }
+                    .onEnded { _ in lastOffset = offset },
+                including: scale > 1 ? .all : .subviews
             )
             .onTapGesture(count: 2) {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
