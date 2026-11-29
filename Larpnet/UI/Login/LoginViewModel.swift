@@ -42,6 +42,8 @@ final class LoginViewModel {
                 uiState = .loggedIn
             } catch OAuthFlow.OAuthError.cancelled {
                 uiState = .idle
+            } catch OAuthFlow.OAuthError.couldNotStart {
+                uiState = .error(String(localized: "Couldn't open the login page. Try again."))
             } catch {
                 uiState = .error(String(describing: error))
             }

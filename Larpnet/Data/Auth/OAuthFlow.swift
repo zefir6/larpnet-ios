@@ -30,6 +30,8 @@ final class OAuthFlow: NSObject {
         case stateMismatch
         case missingCode
         case cancelled
+        /// iOS refused to show the login page (e.g. another view was still being dismissed).
+        case couldNotStart
     }
 
     /// Runs the full flow end to end: register-or-reuse the app, present the authorize page,
@@ -127,7 +129,12 @@ final class OAuthFlow: NSObject {
             // every login attempt a clean, cookie-free session instead.
             session.prefersEphemeralWebBrowserSession = true
             self.activeSession = session
-            session.start()
+            // `start()` returns false without ever calling the completion handler when iOS
+            // can't present the page -- resume here, or the caller waits forever.
+            if !session.start() {
+                self.activeSession = nil
+                continuation.resume(throwing: OAuthError.couldNotStart)
+            }
         }
     }
 }
