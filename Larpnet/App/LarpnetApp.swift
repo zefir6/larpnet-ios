@@ -37,7 +37,16 @@ struct LarpnetApp: App {
         WindowGroup {
             Group {
                 if isLoggedIn {
-                    RootView(appContainer: appContainer, onLoggedOut: { isLoggedIn = false })
+                    VStack(spacing: 0) {
+                        if let acting = appContainer.linkedAccountsStore.actingAs {
+                            ActingAsBanner(account: acting) {
+                                Task { await appContainer.linkedAccountsStore.actAsMe() }
+                            }
+                        }
+                        RootView(appContainer: appContainer, onLoggedOut: { isLoggedIn = false })
+                            // Every screen starts over as the group/page (or as the person again).
+                            .id(appContainer.linkedAccountsStore.actingAs?.uid ?? "me")
+                    }
                 } else if !hasAcceptedTerms {
                     TermsGateView(onAccept: {
                         appContainer.tokenStore.hasAcceptedTerms = true

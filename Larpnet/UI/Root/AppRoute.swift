@@ -34,6 +34,7 @@ enum AppRoute: Hashable {
     /// builds the exact same content either way).
     case destination(AppDestination)
     case deleteAccount
+    case linkedAccounts
     case termsOfUse
 }
 
