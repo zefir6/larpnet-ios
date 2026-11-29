@@ -6,6 +6,10 @@ struct LoginView: View {
     /// Set by the registration sheet's "Log in": the browser login starts only once the sheet
     /// is fully gone, because iOS won't present the login page while a sheet is dismissing.
     @State private var logInAfterRegistration = false
+    /// An in-app registration waits for approval (`PendingRegistration`).
+    @State private var waitsForApproval = false
+    @State private var checkingApproval = false
+    @Environment(\.scenePhase) private var scenePhase
     private let appContainer: AppContainer
     let onLoggedIn: () -> Void
 
@@ -17,6 +21,19 @@ struct LoginView: View {
         self.onLoggedIn = onLoggedIn
     }
 
+    /// Trades the pending registration's claim for a token once the account is approved.
+    private func checkApproval() {
+        waitsForApproval = appContainer.tokenStore.registrationClaim != nil
+        guard waitsForApproval, !checkingApproval, !showsRegistration else { return }
+        checkingApproval = true
+        Task {
+            let outcome = await PendingRegistration.check(appContainer: appContainer)
+            checkingApproval = false
+            waitsForApproval = appContainer.tokenStore.registrationClaim != nil
+            if outcome == .loggedIn { onLoggedIn() }
+        }
+    }
+
     var body: some View {
         VStack(spacing: 16) {
             Spacer()
@@ -26,6 +43,20 @@ struct LoginView: View {
 
             switch viewModel.uiState {
             case .idle:
+                if waitsForApproval {
+                    Text("Your new account waits for approval by an admin. You'll be logged in here as soon as it's approved.")
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal)
+                    Button {
+                        checkApproval()
+                    } label: {
+                        if checkingApproval { ProgressView() } else { Text("Check now") }
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .tint(LarpnetTheme.navBar)
+                    .disabled(checkingApproval)
+                    .padding(.bottom, 24)
+                }
                 Button("Log in") { viewModel.login() }
                     .buttonStyle(.borderedProminent)
                     .tint(LarpnetTheme.navBar)
@@ -68,6 +99,13 @@ struct LoginView: View {
                     showsRegistration = false
                 }
             )
+        }
+        .task { checkApproval() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { checkApproval() }
+        }
+        .onChange(of: showsRegistration) { _, shown in
+            if !shown { waitsForApproval = appContainer.tokenStore.registrationClaim != nil }
         }
         .onChange(of: viewModel.uiState) { _, newValue in
             if newValue == .loggedIn { onLoggedIn() }

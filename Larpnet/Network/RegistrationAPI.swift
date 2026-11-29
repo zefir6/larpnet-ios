@@ -22,9 +22,11 @@ struct RegistrationAPI: Sendable {
         let email: String?
         let approvalRequired: Bool?
         let accessToken: String?
+        /// Waiting for approval: trade it for the token later (`PendingRegistration`).
+        let claim: String?
 
         enum CodingKeys: String, CodingKey {
-            case status, id, email
+            case status, id, email, claim
             case approvalRequired = "approval_required"
             case accessToken = "access_token"
         }
@@ -68,6 +70,14 @@ struct RegistrationAPI: Sendable {
     func confirm(clientId: String, clientSecret: String, id: String, code: String) async throws -> Confirmation {
         try await post("api/v1/larpnet/registration/confirm", [
             "client_id": clientId, "client_secret": clientSecret, "id": id, "code": code,
+        ])
+    }
+
+    /// `approval_pending` until an admin approved the account, then `confirmed` with the token;
+    /// 410 once the claim is gone (denied, expired, already used).
+    func claim(clientId: String, clientSecret: String, claim: String) async throws -> Confirmation {
+        try await post("api/v1/larpnet/registration/claim", [
+            "client_id": clientId, "client_secret": clientSecret, "claim": claim,
         ])
     }
 
