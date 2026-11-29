@@ -71,7 +71,7 @@ final class SettingsViewModel {
 
     var webSettingsURL: URL? {
         guard let base = appContainer.tokenStore.instanceBaseURL else { return nil }
-        return URL(string: "settings/profile", relativeTo: URL(string: base))
+        return URL(string: "settings/profile", relativeTo: URL(string: base))?.absoluteURL
     }
 
     /// Port of Android's Settings "Bezpieczeństwo" section (commit 773185d), added for Play
