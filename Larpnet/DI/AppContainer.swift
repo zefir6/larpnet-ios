@@ -17,9 +17,13 @@ final class AppContainer: @unchecked Sendable {
     lazy var blockedPostsStore = LocalPostFilterStore(tokenStore: tokenStore, key: "blocked_post_ids")
     lazy var followedThreadsStore = FollowedThreadsStore(tokenStore: tokenStore)
     lazy var currentAccountStore = CurrentAccountStore(tokenStore: tokenStore)
-    lazy var matrixClientStore = MatrixClientStore(tokenStore: tokenStore, friendicaAPI: { try self.friendicaAPI() })
+    // Chat always runs as the person, also while acting as a group or page.
+    lazy var matrixClientStore = MatrixClientStore(tokenStore: tokenStore, friendicaAPI: { try self.personAPI() })
     lazy var chatBadgeStore = ChatBadgeStore()
     lazy var linkStore = LinkStore(tokenStore: tokenStore, friendicaAPI: { try self.friendicaAPI() })
+    lazy var linkedAccountsStore = LinkedAccountsStore(
+        tokenStore: tokenStore, personAPI: { try self.personAPI() }, currentAccountStore: currentAccountStore
+    )
 
     /// larpnet.pl sits behind Cloudflare, whose WAF blocks requests carrying a generic
     /// HTTP-library User-Agent with a 403 -- confirmed live (`curl` default UA -> 403,
@@ -61,12 +65,28 @@ final class AppContainer: @unchecked Sendable {
     })
 
     lazy var classicPushStore = ClassicPushStore(
-        tokenStore: tokenStore, friendicaAPI: { try self.friendicaAPI() }, oAuthFlow: oAuthFlow
+        tokenStore: tokenStore, friendicaAPI: { try self.personAPI() }, oAuthFlow: oAuthFlow
     )
 
     // Memoized by base URL, same as Android's `cachedApi` -- rebuilds only if the user logs
     // into a different instance.
     private var cachedClient: (String, FriendicaAPIClient)?
+    private var cachedPersonClient: (String, FriendicaAPIClient)?
+
+    /// Always with the person's own token, even while acting as a group or page
+    /// (`LinkedAccountsStore`): chat, push registration, the group/page list.
+    func personAPI() throws -> FriendicaAPIClient {
+        guard let baseURLString = tokenStore.instanceBaseURL,
+              let baseURL = URL(string: baseURLString) else {
+            throw NetworkError.notLoggedIn
+        }
+        if let cached = cachedPersonClient, cached.0 == baseURLString {
+            return cached.1
+        }
+        let client = FriendicaAPIClient(baseURL: baseURL, session: apiSession, tokenStore: tokenStore, asPerson: true)
+        cachedPersonClient = (baseURLString, client)
+        return client
+    }
 
     func friendicaAPI() throws -> FriendicaAPIClient {
         guard let baseURLString = tokenStore.instanceBaseURL,

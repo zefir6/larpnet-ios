@@ -544,6 +544,8 @@ struct RootView: View {
                         )
                     case .deleteAccount:
                         DeleteAccountView(appContainer: appContainer)
+                    case .linkedAccounts:
+                        LinkedAccountsView(appContainer: appContainer)
                     case .termsOfUse:
                         TermsOfUseView()
                     case .hashtag(let tag):

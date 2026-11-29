@@ -101,7 +101,8 @@ enum BackgroundRefresh {
         let defaults = UserDefaults.standard
         let sinceId = defaults.string(forKey: lastSeenNotificationIdKey)
         do {
-            let api = try appContainer.friendicaAPI()
+            // The person's notifications, also while acting as a group or page.
+            let api = try appContainer.personAPI()
             let page = try await api.notifications(sinceId: sinceId)
             guard !page.items.isEmpty else { return }
             defaults.set(page.items.first?.id, forKey: lastSeenNotificationIdKey)
