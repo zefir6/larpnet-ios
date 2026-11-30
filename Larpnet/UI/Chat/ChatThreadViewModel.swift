@@ -133,17 +133,17 @@ final class ChatThreadViewModel {
                 errorMessage = "Couldn't read that photo"
                 return
             }
-            let image = Self.downscaled(picked, maxSide: Self.maxImageSide)
-            guard let jpeg = image.jpegData(compressionQuality: 0.85) else {
+            guard let encoded = UploadImageEncoder.jpeg(from: picked, maxSide: Self.maxImageSide) else {
                 errorMessage = "Couldn't read that photo"
                 return
             }
+            let jpeg = encoded.jpeg
             if let limit = try? await appContainer.matrixClientStore.maxUploadSize(), jpeg.count > limit {
                 errorMessage = "Photo is too large (server limit: \(limit / 1_000_000) MB)"
                 return
             }
             try await handle.sendImage(
-                jpeg: jpeg, width: Int(image.size.width * image.scale), height: Int(image.size.height * image.scale)
+                jpeg: jpeg, width: Int(encoded.size.width), height: Int(encoded.size.height)
             )
             errorMessage = nil
         } catch {
@@ -152,20 +152,6 @@ final class ChatThreadViewModel {
     }
 
     private static let maxImageSide: CGFloat = 2048
-
-    /// Also bakes in the orientation: `UIGraphicsImageRenderer` draws the image upright, so the
-    /// JPEG needs no EXIF orientation (which not every Matrix client honours).
-    private static func downscaled(_ image: UIImage, maxSide: CGFloat) -> UIImage {
-        let pixelWidth = image.size.width * image.scale
-        let pixelHeight = image.size.height * image.scale
-        let factor = min(1, maxSide / max(pixelWidth, pixelHeight))
-        let target = CGSize(width: (pixelWidth * factor).rounded(), height: (pixelHeight * factor).rounded())
-        let format = UIGraphicsImageRendererFormat.default()
-        format.scale = 1
-        return UIGraphicsImageRenderer(size: target, format: format).image { _ in
-            image.draw(in: CGRect(origin: .zero, size: target))
-        }
-    }
 
     /// Called by the view on appear/disappear and scene-phase changes.
     func setVisible(_ visible: Bool) {
