@@ -208,10 +208,13 @@ final class ComposeViewModel {
     func addMedia(_ item: PhotosPickerItem) {
         Task {
             guard let data = try? await item.loadTransferable(type: Data.self),
-                  let image = UIImage(data: data) else { return }
+                  let image = UIImage(data: data),
+                  let jpegData = UploadImageEncoder.jpeg(from: image)?.jpeg else {
+                errorMessage = "Couldn't read that photo."
+                return
+            }
             let pendingId = UUID()
             pendingMedia.append(PendingMedia(id: pendingId, image: image, isUploading: true))
-            guard let jpegData = image.jpegData(compressionQuality: 0.85) else { return }
             do {
                 let api = try appContainer.friendicaAPI()
                 let attachment = try await api.uploadMedia(

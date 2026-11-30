@@ -43,8 +43,7 @@ final class AlbumDetailViewModel {
         let api = try? appContainer.friendicaAPI()
         for item in items {
             guard let data = try? await item.loadTransferable(type: Data.self),
-                  let image = UIImage(data: data),
-                  let jpeg = image.jpegData(compressionQuality: 0.85) else { continue }
+                  let jpeg = UploadImageEncoder.jpeg(from: data)?.jpeg else { continue }
             do {
                 try await api?.uploadPhoto(data: jpeg, mimeType: "image/jpeg", filename: "\(UUID()).jpg", album: albumName)
             } catch {
