@@ -80,7 +80,7 @@ final class EditProfileViewModel {
             isUploadingAvatar = true
             errorMessage = nil
             defer { isUploadingAvatar = false }
-            guard let jpeg = croppedImage.jpegData(compressionQuality: 0.85) else {
+            guard let jpeg = UploadImageEncoder.jpeg(from: croppedImage)?.jpeg else {
                 errorMessage = "Couldn't process that photo."
                 return
             }
