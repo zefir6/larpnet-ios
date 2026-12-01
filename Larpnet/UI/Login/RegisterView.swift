@@ -45,7 +45,9 @@ struct RegisterView: View {
                         finished("Account created. It now waits for approval by an admin -- you'll get an email when it's approved. Then log in.")
                     }
                 case .logIn:
-                    finished("Your account is active. Log in.")
+                    finished("Your account is active. Log in with your username or email address.")
+                case .displayName:
+                    displayNameSections
                 case .loggedIn:
                     ProgressView()
                 }
@@ -56,7 +58,12 @@ struct RegisterView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") { dismiss() }
+                    // Past the form the account exists and is logged in: closing = skipping the name.
+                    if viewModel.step == .displayName {
+                        Button("Skip") { viewModel.skipDisplayName() }
+                    } else {
+                        Button("Cancel") { dismiss() }
+                    }
                 }
             }
             .disabled(viewModel.busy)
@@ -69,14 +76,16 @@ struct RegisterView: View {
     @ViewBuilder
     private var formSections: some View {
         Section {
-            TextField("Full name", text: $viewModel.displayName)
-                .textContentType(.name)
-                .textInputAutocapitalization(.words)
+            TextField("Email address", text: $viewModel.email)
+                .textContentType(.emailAddress)
+                .keyboardType(.emailAddress)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
         } footer: {
-            Text("This is how others see you. Enter your first and last name.")
+            Text("You can also log in with it.")
         }
         Section {
-            TextField("Username", text: Binding(
+            TextField("Username (login)", text: Binding(
                 get: { viewModel.username },
                 set: { viewModel.username = $0.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "_") } }
             ))
@@ -84,14 +93,7 @@ struct RegisterView: View {
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
         } footer: {
-            Text("Lowercase letters, digits and _. Your address: name@\(viewModel.instanceHost)")
-        }
-        Section {
-            TextField("Email address", text: $viewModel.email)
-                .textContentType(.emailAddress)
-                .keyboardType(.emailAddress)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
+            Text("This is your login. Lowercase letters, digits and _. Your address: @name@\(viewModel.instanceHost). You choose the name others see in the next step.")
         }
         Section {
             SecureField("Password", text: $viewModel.password)
@@ -120,6 +122,35 @@ struct RegisterView: View {
             }
             .disabled(!viewModel.canSubmit)
             Button("Create an account on the website") { openWebsite("register") }
+        }
+    }
+
+    @ViewBuilder
+    private var displayNameSections: some View {
+        Section {
+            Text("Your account is ready. One more thing: how should others see you?")
+        }
+        Section {
+            TextField("Display name", text: $viewModel.displayName)
+                .textContentType(.name)
+                .textInputAutocapitalization(.words)
+                .submitLabel(.done)
+                .onSubmit { viewModel.saveDisplayName() }
+        } footer: {
+            Text("Your name or nickname, shown next to your posts. You can change it later in your profile.")
+        }
+        Section {
+            Button {
+                viewModel.saveDisplayName()
+            } label: {
+                HStack {
+                    Spacer()
+                    if viewModel.busy { ProgressView() } else { Text("Next").bold() }
+                    Spacer()
+                }
+            }
+            .disabled(!viewModel.canSaveDisplayName)
+            Button("Skip") { viewModel.skipDisplayName() }
         }
     }
 
