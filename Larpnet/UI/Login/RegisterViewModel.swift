@@ -14,6 +14,9 @@ final class RegisterViewModel {
         case approvalPending
         /// Confirmed, but log in the normal way (link used, or no token for this app).
         case logIn
+        /// Logged in (the token is stored): one more screen for the display name, which the
+        /// form no longer asks for -- the server starts it out as the username.
+        case displayName
         case loggedIn
     }
 
@@ -27,6 +30,7 @@ final class RegisterViewModel {
     private(set) var busy = false
     private(set) var message: Message?
 
+    /// Asked on the `.displayName` step, after the account exists.
     var displayName = ""
     var username = ""
     var email = ""
@@ -50,7 +54,7 @@ final class RegisterViewModel {
     var passwordsMatch: Bool { passwordRepeat.isEmpty || password == passwordRepeat }
 
     var canSubmit: Bool {
-        !busy && !displayName.trimmingCharacters(in: .whitespaces).isEmpty && !username.isEmpty
+        !busy && !username.isEmpty
             && email.contains("@") && password.count >= 8 && password == passwordRepeat
     }
 
@@ -72,7 +76,6 @@ final class RegisterViewModel {
                 var fields = [
                     "client_id": app.clientId,
                     "client_secret": app.clientSecret,
-                    "display_name": displayName.trimmingCharacters(in: .whitespaces),
                     "username": username,
                     "email": email.trimmingCharacters(in: .whitespaces),
                     "password": password,
@@ -96,7 +99,7 @@ final class RegisterViewModel {
                 passwordRepeat = ""
                 if let token = started.accessToken, !token.isEmpty {
                     appContainer.tokenStore.accessToken = token
-                    step = .loggedIn
+                    step = .displayName
                 } else if started.status == "approval_pending" {
                     // Kept until the account is approved; then PendingRegistration logs in.
                     appContainer.tokenStore.registrationClaim = started.claim
@@ -137,7 +140,7 @@ final class RegisterViewModel {
                     step = .approvalPending
                 } else if let token = result.accessToken, !token.isEmpty {
                     appContainer.tokenStore.accessToken = token
-                    step = .loggedIn
+                    step = .displayName
                 } else {
                     step = .logIn
                 }
@@ -181,7 +184,7 @@ final class RegisterViewModel {
             defer { busy = false }
             switch await PendingRegistration.check(appContainer: appContainer) {
             case .loggedIn:
-                step = .loggedIn
+                step = .displayName
             case .waiting:
                 message = Message(text: String(localized: "Not approved yet. We'll log you in as soon as it is."), isInfo: true)
             case .none:
@@ -190,6 +193,29 @@ final class RegisterViewModel {
                 message = Message(text: String(localized: "Couldn't reach the server. Check your connection and try again."))
             }
         }
+    }
+
+    var canSaveDisplayName: Bool { !busy && !displayName.trimmingCharacters(in: .whitespaces).isEmpty }
+
+    /// Saves the display name, then finishes. A failure isn't worth blocking on: the name can
+    /// be changed in the profile any time, so it just goes on.
+    func saveDisplayName() {
+        let name = displayName.trimmingCharacters(in: .whitespaces)
+        guard canSaveDisplayName else { return }
+        busy = true
+        Task {
+            defer { busy = false }
+            do {
+                _ = try await appContainer.friendicaAPI().updateCredentials(displayName: name)
+            } catch {
+                logger.warning("Saving the display name failed: \(String(describing: error), privacy: .public)")
+            }
+            step = .loggedIn
+        }
+    }
+
+    func skipDisplayName() {
+        step = .loggedIn
     }
 
     var hasClaim: Bool { appContainer.tokenStore.registrationClaim != nil }
