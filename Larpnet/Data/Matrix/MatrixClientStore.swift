@@ -587,7 +587,7 @@ final class MatrixClientStore {
     /// rotate secret storage via `resetRecovery`, which is only clean from a device that
     /// already holds the cross-signing private keys.
     struct DeviceLockedError: LocalizedError {
-        var errorDescription: String? { "Unlock chat history on this device first." }
+        var errorDescription: String? { String(localized: "Unlock chat history on this device first.") }
     }
 
     @discardableResult

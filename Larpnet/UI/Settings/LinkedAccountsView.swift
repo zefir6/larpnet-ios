@@ -18,7 +18,9 @@ struct LinkedAccountsView: View {
         List {
             if let acting = store.actingAs {
                 Section {
-                    Text("You're acting as \(acting.displayName). Posts, likes and your profile are now the \(acting.isGroup ? "group's" : "page's"); chat and notifications stay yours.")
+                    Text(acting.isGroup
+                        ? String(localized: "You're acting as \(acting.displayName). Posts, likes and your profile are now the group's; chat and notifications stay yours.")
+                        : String(localized: "You're acting as \(acting.displayName). Posts, likes and your profile are now the page's; chat and notifications stay yours."))
                     Button("Back to my account") {
                         Task { await store.actAsMe() }
                     }
@@ -51,13 +53,13 @@ struct LinkedAccountsView: View {
                 Button {
                     creating = .group
                 } label: {
-                    Label("New group", systemImage: "person.3")
+                    Label(String(localized: "New group"), systemImage: "person.3")
                 }
                 .accessibilityIdentifier("linked-new-group")
                 Button {
                     creating = .page
                 } label: {
-                    Label("New page", systemImage: "flag")
+                    Label(String(localized: "New page"), systemImage: "flag")
                 }
                 .accessibilityIdentifier("linked-new-page")
             }
@@ -166,7 +168,7 @@ struct CreateLinkedAccountView: View {
                         Section { Text(message).foregroundStyle(.red) }
                     }
                     Section {
-                        TextField(kind == .group ? "Group name" : "Page name", text: $name)
+                        TextField(kind == .group ? String(localized: "Group name") : String(localized: "Page name"), text: $name)
                             .textInputAutocapitalization(.words)
                             .accessibilityIdentifier("linked-name")
                     } footer: {
@@ -181,9 +183,9 @@ struct CreateLinkedAccountView: View {
                         .autocorrectionDisabled()
                         .accessibilityIdentifier("linked-username")
                     } footer: {
-                        Text("Lowercase letters, digits and _. It will be @\(username.isEmpty ? "name" : username)@\(instanceHost)")
+                        Text("Lowercase letters, digits and _. It will be @\(username.isEmpty ? String(localized: "name") : username)@\(instanceHost)")
                     }
-                    Section(kind == .group ? "Who can join" : "Kind of page") {
+                    Section(kind == .group ? String(localized: "Who can join") : String(localized: "Kind of page")) {
                         Picker("", selection: $type) {
                             ForEach(kinds) { kind in
                                 VStack(alignment: .leading) {
@@ -200,7 +202,7 @@ struct CreateLinkedAccountView: View {
             }
             .scrollContentBackground(.hidden)
             .background(LarpnetTheme.pageBackground)
-            .navigationTitle(kind == .group ? "New group" : "New page")
+            .navigationTitle(kind == .group ? String(localized: "New group") : String(localized: "New page"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

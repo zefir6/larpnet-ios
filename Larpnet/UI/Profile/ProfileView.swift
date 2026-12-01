@@ -76,7 +76,7 @@ struct ProfileView: View {
                                 .buttonStyle(.bordered)
                         }
                     } else if let relationship = viewModel.relationship {
-                        let label = relationship.following ? "Unfollow" : (relationship.requested ? "Requested" : "Follow")
+                        let label = relationship.following ? String(localized: "Unfollow") : (relationship.requested ? String(localized: "Requested") : String(localized: "Follow"))
                         HStack {
                             if relationship.following || relationship.requested {
                                 Button(label) { viewModel.toggleFollow() }
@@ -129,7 +129,7 @@ struct ProfileView: View {
                 ProgressView()
             }
         }
-        .navigationTitle(viewModel.account?.displayName ?? "Profile")
+        .navigationTitle(viewModel.account?.displayName ?? String(localized: "Profile"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             // Report/block a profile directly, not just via one of its posts -- an account

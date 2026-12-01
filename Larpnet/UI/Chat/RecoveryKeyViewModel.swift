@@ -62,7 +62,7 @@ final class RecoveryKeyViewModel {
             errorMessage = nil
             restoreSucceeded = true
         } catch {
-            errorMessage = "Invalid key or phrase."
+            errorMessage = String(localized: "Invalid key or phrase.")
         }
     }
 

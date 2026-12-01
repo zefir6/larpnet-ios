@@ -14,9 +14,9 @@ struct ReportSheet: View {
     @State private var comment = ""
 
     private static let categories = [
-        ("spam", "Spam"),
-        ("violation", "Rule violation"),
-        ("other", "Other"),
+        ("spam", String(localized: "Spam")),
+        ("violation", String(localized: "Rule violation")),
+        ("other", String(localized: "Other")),
     ]
 
     var body: some View {
@@ -25,8 +25,8 @@ struct ReportSheet: View {
                 Section {
                     Text(
                         target.statusIds.isEmpty
-                            ? "Report @\(target.handle)"
-                            : "Report post by @\(target.handle)"
+                            ? String(localized: "Report @\(target.handle)")
+                            : String(localized: "Report post by @\(target.handle)")
                     )
                     .font(.subheadline)
                 }

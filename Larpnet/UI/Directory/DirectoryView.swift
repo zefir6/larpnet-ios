@@ -18,7 +18,7 @@ struct DirectoryView: View {
                     }
                     .buttonStyle(.plain)
                     if let relationship = viewModel.relationshipsByAccountId[account.id] {
-                        let label = relationship.following ? "Unfollow" : (relationship.requested ? "Requested" : "Follow")
+                        let label = relationship.following ? String(localized: "Unfollow") : (relationship.requested ? String(localized: "Requested") : String(localized: "Follow"))
                         if relationship.following || relationship.requested {
                             Button(label) { viewModel.toggleFollow(account) }
                                 .buttonStyle(.bordered)

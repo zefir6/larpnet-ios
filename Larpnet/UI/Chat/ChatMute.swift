@@ -8,13 +8,13 @@ enum ChatMute {
         ("8 hours", 8 * 3600),
         ("24 hours", 24 * 3600),
         ("1 week", 7 * 24 * 3600),
-        ("Until I turn it back on", nil),
+        (String(localized: "Until I turn it back on"), nil),
     ]
 
     /// "Muted" / "Muted until <date time>".
     static func label(until: Date?) -> String {
-        guard let until else { return "Muted" }
-        return "Muted until \(until.formatted(date: .abbreviated, time: .shortened))"
+        guard let until else { return String(localized: "Muted") }
+        return String(localized: "Muted until \(until.formatted(date: .abbreviated, time: .shortened))")
     }
 }
 

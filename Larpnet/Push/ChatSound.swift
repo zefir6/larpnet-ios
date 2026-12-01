@@ -31,18 +31,18 @@ enum ChatSound: String, CaseIterable, Identifiable, Sendable {
 
     var label: String {
         switch self {
-        case .doubleGlass: "Double glass (default)"
-        case .glass: "Glass"
-        case .short: "Short chime"
-        case .rising: "Rising chime"
-        case .twoTone: "Two tones"
-        case .question: "Question"
-        case .bong: "Bong"
-        case .pluck: "Pluck"
-        case .doubleBong: "Double bong"
-        case .dropGlass: "Drop and glass"
-        case .system: "Phone's default sound"
-        case .silent: "Silent"
+        case .doubleGlass: String(localized: "Double glass (default)")
+        case .glass: String(localized: "Glass")
+        case .short: String(localized: "Short chime")
+        case .rising: String(localized: "Rising chime")
+        case .twoTone: String(localized: "Two tones")
+        case .question: String(localized: "Question")
+        case .bong: String(localized: "Bong")
+        case .pluck: String(localized: "Pluck")
+        case .doubleBong: String(localized: "Double bong")
+        case .dropGlass: String(localized: "Drop and glass")
+        case .system: String(localized: "Phone's default sound")
+        case .silent: String(localized: "Silent")
         }
     }
 

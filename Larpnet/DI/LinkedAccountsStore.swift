@@ -35,7 +35,7 @@ final class LinkedAccountsStore {
             accounts = try await personAPI().linkedAccounts()
             errorMessage = nil
         } catch {
-            errorMessage = Self.message(for: error, fallback: "Couldn't load your groups and pages.")
+            errorMessage = Self.message(for: error, fallback: String(localized: "Couldn't load your groups and pages."))
         }
     }
 
@@ -51,7 +51,7 @@ final class LinkedAccountsStore {
             accounts.sort { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
             return account
         } catch {
-            errorMessage = Self.message(for: error, fallback: "Couldn't create it. Try again.")
+            errorMessage = Self.message(for: error, fallback: String(localized: "Couldn't create it. Try again."))
             return nil
         }
     }
@@ -65,7 +65,7 @@ final class LinkedAccountsStore {
             errorMessage = nil
             actingAs = account
         } catch {
-            errorMessage = Self.message(for: error, fallback: "Couldn't switch. Try again.")
+            errorMessage = Self.message(for: error, fallback: String(localized: "Couldn't switch. Try again."))
         }
     }
 

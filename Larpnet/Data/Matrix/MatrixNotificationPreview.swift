@@ -21,7 +21,7 @@ enum MatrixNotificationPreview {
         let messageBody: String?
         switch item.event {
         case .invite:
-            messageBody = "Chat invitation"
+            messageBody = String(localized: "Chat invitation")
         case .timeline(let event):
             messageBody = bodyFor(content: try? event.content())
         }
@@ -33,10 +33,10 @@ enum MatrixNotificationPreview {
     /// Label for a media message (also the room list's preview), nil for text-like ones.
     static func mediaLabel(for messageType: MessageType) -> String? {
         switch messageType {
-        case .image: return "📷 Photo"
-        case .file: return "📎 File"
-        case .audio: return "🎤 Voice message"
-        case .video: return "🎬 Video"
+        case .image: return String(localized: "📷 Photo")
+        case .file: return String(localized: "📎 File")
+        case .audio: return String(localized: "🎤 Voice message")
+        case .video: return String(localized: "🎬 Video")
         default: return nil
         }
     }
@@ -46,7 +46,7 @@ enum MatrixNotificationPreview {
         switch messageLike {
         case .roomMessage(let messageType, _):
             if case .text(let content) = messageType { return content.body }
-            return mediaLabel(for: messageType) ?? "New message"
+            return mediaLabel(for: messageType) ?? String(localized: "New message")
         case .roomEncrypted:
             return "🔒"
         default:

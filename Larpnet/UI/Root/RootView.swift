@@ -511,7 +511,7 @@ struct RootView: View {
                     case .addChatMember(let roomId):
                         NewChatView(
                             appContainer: appContainer,
-                            title: "Add person",
+                            title: String(localized: "Add person"),
                             onSelectAccount: { account in
                                 Task {
                                     try? await appContainer.matrixClientStore.inviteMember(
@@ -525,14 +525,14 @@ struct RootView: View {
                         BlockedAccountsView(appContainer: appContainer)
                     case .hiddenPosts:
                         LocalPostListView(
-                            title: "Hidden posts", removeActionLabel: "Unhide",
+                            title: String(localized: "Hidden posts"), removeActionLabel: String(localized: "Unhide"),
                             store: appContainer.hiddenPostsStore, appContainer: appContainer,
                             onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                             onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) }
                         )
                     case .blockedPosts:
                         LocalPostListView(
-                            title: "Blocked posts", removeActionLabel: "Unblock",
+                            title: String(localized: "Blocked posts"), removeActionLabel: String(localized: "Unblock"),
                             store: appContainer.blockedPostsStore, appContainer: appContainer,
                             onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                             onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) }

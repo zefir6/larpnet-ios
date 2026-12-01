@@ -16,9 +16,9 @@ struct TermsDocument {
     }
 
     static let fallback = TermsDocument(
-        title: "Terms of Use",
+        title: String(localized: "Terms of Use"),
         blocks: [.paragraph(
-            "Larpnet has zero tolerance for objectionable content or abusive users. Report or block from any post or profile's menu."
+            String(localized: "Larpnet has zero tolerance for objectionable content or abusive users. Report or block from any post or profile's menu.")
         )]
     )
 

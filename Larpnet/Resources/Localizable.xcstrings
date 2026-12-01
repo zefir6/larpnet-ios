@@ -1,0 +1,3865 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "#%@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "#%@"
+          }
+        }
+      }
+    },
+    "%@ is ready. Switch to it to add a photo and a description.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe: %@. Przełącz się, żeby dodać zdjęcie i opis."
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld followers": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld follower"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld followers"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwujący"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwujących"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwujących"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwującego"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld following": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld following"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld following"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwowany"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwowanych"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwowanych"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld obserwowanego"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld new": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowa"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowe"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowych"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowej"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld new posts": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new post"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new posts"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowy wpis"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowe wpisy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowych wpisów"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nowego wpisu"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld posts": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld post"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld posts"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld wpis"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld wpisy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld wpisów"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld wpisu"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld replies": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld reply"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld replies"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld odpowiedź"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld odpowiedzi"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld odpowiedzi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld odpowiedzi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld selected": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld selected"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wybrano: %lld"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wybrano: %lld"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wybrano: %lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Wybrano: %lld"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld votes": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld vote"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld votes"
+                }
+              }
+            }
+          }
+        },
+        "pl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld głos"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld głosy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld głosów"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld głosu"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld%%": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld%%"
+          }
+        }
+      }
+    },
+    "%lld.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld."
+          }
+        }
+      }
+    },
+    "%lldd": {
+      "comment": "days ago, short",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld d"
+          }
+        }
+      }
+    },
+    "%lldh": {
+      "comment": "hours ago, short",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld godz."
+          }
+        }
+      }
+    },
+    "%lldm": {
+      "comment": "minutes ago, short",
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
+          }
+        }
+      }
+    },
+    "+ Add person": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+ Dodaj osobę"
+          }
+        }
+      }
+    },
+    "99+": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "99+"
+          }
+        }
+      }
+    },
+    "@%@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "@%@"
+          }
+        }
+      }
+    },
+    "@%@ · %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "@%@ · %@"
+          }
+        }
+      }
+    },
+    "@user:server": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "@uzytkownik:serwer"
+          }
+        }
+      }
+    },
+    "A few words about you (optional)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilka słów o sobie (opcjonalnie)"
+          }
+        }
+      }
+    },
+    "A group has its own address on Larpnet. People follow it and its posts reach every member. You run it from your own account.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa ma własny adres na Larpnecie. Ludzie ją obserwują, a jej wpisy trafiają do wszystkich członków. Prowadzisz ją ze swojego konta."
+          }
+        }
+      }
+    },
+    "A page has its own address on Larpnet, for a larp, a team or an organisation. People follow it, and you post as the page from your own account.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona ma własny adres na Larpnecie – dla larpa, drużyny lub organizacji. Ludzie ją obserwują, a Ty piszesz jako strona ze swojego konta."
+          }
+        }
+      }
+    },
+    "A profile for a larp, team or organisation. People follow it and can write to it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil larpa, drużyny lub organizacji. Ludzie go obserwują i mogą do niego pisać."
+          }
+        }
+      }
+    },
+    "Accept": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akceptuj"
+          }
+        }
+      }
+    },
+    "Accept & follow back": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akceptuj i obserwuj"
+          }
+        }
+      }
+    },
+    "Account created. It now waits for approval by an admin -- you'll get an email when it's approved. The app logs you in by itself then.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto założone. Czeka teraz na zatwierdzenie przez administratora – dostaniesz e-mail, gdy to nastąpi. Aplikacja zaloguje Cię wtedy sama."
+          }
+        }
+      }
+    },
+    "Account created. It now waits for approval by an admin -- you'll get an email when it's approved. Then log in.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto założone. Czeka teraz na zatwierdzenie przez administratora – dostaniesz e-mail, gdy to nastąpi. Potem zaloguj się."
+          }
+        }
+      }
+    },
+    "Acting as **%@**": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Działasz jako **%@**"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktywne"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj"
+          }
+        }
+      }
+    },
+    "Add option": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj opcję"
+          }
+        }
+      }
+    },
+    "Add person": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj osobę"
+          }
+        }
+      }
+    },
+    "Add photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj zdjęcie"
+          }
+        }
+      }
+    },
+    "Add poll": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj ankietę"
+          }
+        }
+      }
+    },
+    "Add tag": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj tag"
+          }
+        }
+      }
+    },
+    "Additional details (optional)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodatkowe informacje (opcjonalnie)"
+          }
+        }
+      }
+    },
+    "Address": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres"
+          }
+        }
+      }
+    },
+    "After you confirm your address, an admin still has to approve the account.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Po potwierdzeniu adresu konto musi jeszcze zatwierdzić administrator."
+          }
+        }
+      }
+    },
+    "Album name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa albumu"
+          }
+        }
+      }
+    },
+    "Albums": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albumy"
+          }
+        }
+      }
+    },
+    "An announcements channel. People follow it and get its posts.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanał ogłoszeń. Ludzie go obserwują i dostają jego wpisy."
+          }
+        }
+      }
+    },
+    "Announcements": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogłoszenia"
+          }
+        }
+      }
+    },
+    "Announcements page": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona z ogłoszeniami"
+          }
+        }
+      }
+    },
+    "Anyone who follows the group becomes a member and can post.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każdy, kto obserwuje grupę, staje się jej członkiem i może pisać."
+          }
+        }
+      }
+    },
+    "At least %lld must stay in the bottom bar.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na dolnym pasku musi zostać co najmniej %lld."
+          }
+        }
+      }
+    },
+    "At least 8 characters": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co najmniej 8 znaków"
+          }
+        }
+      }
+    },
+    "Audience": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odbiorcy"
+          }
+        }
+      }
+    },
+    "Back to me": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć do siebie"
+          }
+        }
+      }
+    },
+    "Back to my account": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć do mojego konta"
+          }
+        }
+      }
+    },
+    "Best-effort background refresh -- iOS does not guarantee an interval.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odświeżanie w tle w miarę możliwości – iOS nie gwarantuje częstotliwości."
+          }
+        }
+      }
+    },
+    "Bio": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O mnie"
+          }
+        }
+      }
+    },
+    "Block @%@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokuj @%@"
+          }
+        }
+      }
+    },
+    "Block and report…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokuj i zgłoś…"
+          }
+        }
+      }
+    },
+    "Block post": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokuj wpis"
+          }
+        }
+      }
+    },
+    "Block this post?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokować ten wpis?"
+          }
+        }
+      }
+    },
+    "Blocked posts": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokowane wpisy"
+          }
+        }
+      }
+    },
+    "Blocked users": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zablokowani użytkownicy"
+          }
+        }
+      }
+    },
+    "Bong": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bong"
+          }
+        }
+      }
+    },
+    "Boosted by %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podbite przez %@"
+          }
+        }
+      }
+    },
+    "Bot account": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto bota"
+          }
+        }
+      }
+    },
+    "Bottom bar": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dolny pasek"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj"
+          }
+        }
+      }
+    },
+    "Category": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategoria"
+          }
+        }
+      }
+    },
+    "Change this in iOS Settings → Larpnet → Server. Takes effect the next time you log in.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmienisz to w Ustawieniach iOS → Larpnet → Serwer. Zadziała przy następnym logowaniu."
+          }
+        }
+      }
+    },
+    "Chat": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czat"
+          }
+        }
+      }
+    },
+    "Chat info": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informacje o czacie"
+          }
+        }
+      }
+    },
+    "Chat invitation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproszenie do czatu"
+          }
+        }
+      }
+    },
+    "Chat name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa czatu"
+          }
+        }
+      }
+    },
+    "Check now": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź teraz"
+          }
+        }
+      }
+    },
+    "Child safety standards": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardy ochrony dzieci"
+          }
+        }
+      }
+    },
+    "Choose specific people/groups": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz konkretne osoby/grupy"
+          }
+        }
+      }
+    },
+    "Clear all": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyczyść wszystko"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij"
+          }
+        }
+      }
+    },
+    "Code from the email": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod z e-maila"
+          }
+        }
+      }
+    },
+    "Comment": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komentarz"
+          }
+        }
+      }
+    },
+    "Confirm": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Potwierdź"
+          }
+        }
+      }
+    },
+    "Contacts": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakty"
+          }
+        }
+      }
+    },
+    "Content warning": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostrzeżenie o treści"
+          }
+        }
+      }
+    },
+    "Continue to account deletion": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przejdź do usuwania konta"
+          }
+        }
+      }
+    },
+    "Copied": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skopiowano"
+          }
+        }
+      }
+    },
+    "Copy profile link": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj link do profilu"
+          }
+        }
+      }
+    },
+    "Couldn't change the encryption mode. Please try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się zmienić trybu szyfrowania. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Couldn't create it. Try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się utworzyć. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Couldn't create the account. Check your connection and try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się założyć konta. Sprawdź połączenie i spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Couldn't create the account. Try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się założyć konta. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Couldn't load image": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać obrazu"
+          }
+        }
+      }
+    },
+    "Couldn't load your groups and pages.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wczytać Twoich grup i stron."
+          }
+        }
+      }
+    },
+    "Couldn't open the login page. Try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się otworzyć strony logowania. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Couldn't open this link in the app": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się otworzyć tego linku w aplikacji"
+          }
+        }
+      }
+    },
+    "Couldn't process that photo.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się przetworzyć zdjęcia."
+          }
+        }
+      }
+    },
+    "Couldn't reach the server. Check your connection and try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak połączenia z serwerem. Sprawdź połączenie i spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Couldn't read that photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać zdjęcia"
+          }
+        }
+      }
+    },
+    "Couldn't read that photo.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odczytać zdjęcia."
+          }
+        }
+      }
+    },
+    "Couldn't send the email. Try again later.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wysłać e-maila. Spróbuj później."
+          }
+        }
+      }
+    },
+    "Couldn't start this conversation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się rozpocząć rozmowy"
+          }
+        }
+      }
+    },
+    "Couldn't switch. Try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się przełączyć. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Create": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz"
+          }
+        }
+      }
+    },
+    "Create account": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż konto"
+          }
+        }
+      }
+    },
+    "Create an account on the website": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Załóż konto na stronie"
+          }
+        }
+      }
+    },
+    "Crop Photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przytnij zdjęcie"
+          }
+        }
+      }
+    },
+    "Decline": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odrzuć"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń"
+          }
+        }
+      }
+    },
+    "Delete Account": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń konto"
+          }
+        }
+      }
+    },
+    "Delete this conversation? You'll stop receiving its messages, and starting a new one with the same person begins a fresh conversation.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunąć tę rozmowę? Przestaniesz dostawać z niej wiadomości, a nowa rozmowa z tą samą osobą zacznie się od zera."
+          }
+        }
+      }
+    },
+    "Delete this photo?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunąć to zdjęcie?"
+          }
+        }
+      }
+    },
+    "Deleting your account permanently removes your profile, posts, and messages from the Larpnet server. This cannot be undone.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunięcie konta trwale usuwa Twój profil, wpisy i wiadomości z serwera Larpnetu. Tego nie da się cofnąć."
+          }
+        }
+      }
+    },
+    "Directory": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użytkownicy"
+          }
+        }
+      }
+    },
+    "Discoverable": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widoczny w katalogu"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamknij"
+          }
+        }
+      }
+    },
+    "Display name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa wyświetlana"
+          }
+        }
+      }
+    },
+    "Don't have an account yet?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie masz jeszcze konta?"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe"
+          }
+        }
+      }
+    },
+    "Double bong": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podwójny bong"
+          }
+        }
+      }
+    },
+    "Double glass (default)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Podwójne szkło (domyślny)"
+          }
+        }
+      }
+    },
+    "Drop and glass": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kropla i szkło"
+          }
+        }
+      }
+    },
+    "Edit Profile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edytuj profil"
+          }
+        }
+      }
+    },
+    "Email address": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres e-mail"
+          }
+        }
+      }
+    },
+    "Encryption: private. Only you know your chat history key -- administrators can't access it. You need to enter it on new devices.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szyfrowanie: prywatne. Tylko Ty znasz klucz do historii czatu – administratorzy nie mają do niego dostępu. Na nowych urządzeniach musisz go wpisać."
+          }
+        }
+      }
+    },
+    "Encryption: standard. Larpnet keeps your chat history key, so history works automatically on every device. Server administrators can technically access it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szyfrowanie: standardowe. Larpnet przechowuje klucz do historii czatu, więc historia działa sama na każdym urządzeniu. Administratorzy serwera mają do niego techniczny dostęp."
+          }
+        }
+      }
+    },
+    "Everyone": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszyscy"
+          }
+        }
+      }
+    },
+    "Everyone who follows you is followed back.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwujesz wszystkich, którzy obserwują Ciebie."
+          }
+        }
+      }
+    },
+    "Filter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtruj"
+          }
+        }
+      }
+    },
+    "Follow": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwuj"
+          }
+        }
+      }
+    },
+    "Follow back": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwuj też"
+          }
+        }
+      }
+    },
+    "Followed threads": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowane wątki"
+          }
+        }
+      }
+    },
+    "Followers": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwujący"
+          }
+        }
+      }
+    },
+    "Followers only": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko obserwujący"
+          }
+        }
+      }
+    },
+    "Following": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowani"
+          }
+        }
+      }
+    },
+    "For example: Larpy we Wrocławiu": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na przykład: Larpy we Wrocławiu"
+          }
+        }
+      }
+    },
+    "For example: Stowarzyszenie Larpowe Dragonia": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na przykład: Stowarzyszenie Larpowe Dragonia"
+          }
+        }
+      }
+    },
+    "For someone on another Matrix server.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dla kogoś z innego serwera Matrix."
+          }
+        }
+      }
+    },
+    "Full name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię i nazwisko"
+          }
+        }
+      }
+    },
+    "Full name (@handle)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię i nazwisko (@nazwa)"
+          }
+        }
+      }
+    },
+    "Generate a random key": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wygeneruj losowy klucz"
+          }
+        }
+      }
+    },
+    "Glass": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szkło"
+          }
+        }
+      }
+    },
+    "Group": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa"
+          }
+        }
+      }
+    },
+    "Group name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa grupy"
+          }
+        }
+      }
+    },
+    "Group: anyone can join": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa: każdy może dołączyć"
+          }
+        }
+      }
+    },
+    "Group: you accept members": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa: akceptujesz członków"
+          }
+        }
+      }
+    },
+    "Groups": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupy"
+          }
+        }
+      }
+    },
+    "Groups and pages": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupy i strony"
+          }
+        }
+      }
+    },
+    "Handle": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa (@)"
+          }
+        }
+      }
+    },
+    "Hidden posts": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryte wpisy"
+          }
+        }
+      }
+    },
+    "Hide post": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj wpis"
+          }
+        }
+      }
+    },
+    "Hides this post from your view and remembers it as blocked. This never notifies the poster.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukrywa ten wpis i zapamiętuje go jako zablokowany. Autor nie dostaje o tym powiadomienia."
+          }
+        }
+      }
+    },
+    "Home": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona główna"
+          }
+        }
+      }
+    },
+    "I clicked the link in the email": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link z e-maila otwarty"
+          }
+        }
+      }
+    },
+    "I understand this is permanent": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozumiem, że to nieodwracalne"
+          }
+        }
+      }
+    },
+    "I've saved the key": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz zapisany"
+          }
+        }
+      }
+    },
+    "If the account needs approval, an admin reads this.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeśli konto będzie wymagało zatwierdzenia, administrator to przeczyta."
+          }
+        }
+      }
+    },
+    "Info": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informacje"
+          }
+        }
+      }
+    },
+    "Invalid key or phrase.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieprawidłowy klucz lub fraza."
+          }
+        }
+      }
+    },
+    "Kind of page": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodzaj strony"
+          }
+        }
+      }
+    },
+    "Larpnet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larpnet"
+          }
+        }
+      }
+    },
+    "Larpnet has zero tolerance for objectionable content or abusive users. Report or block from any post or profile's menu.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larpnet nie toleruje szkodliwych treści ani nękania. Zgłaszaj lub blokuj z menu każdego wpisu lub profilu."
+          }
+        }
+      }
+    },
+    "Larpnet now remembers your chat history key for you, so you won't need to enter it again. To carry over your existing history, enter your old recovery key (or phrase) one last time. You can also do this later, or on another device where chat is already unlocked.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larpnet pamięta teraz za Ciebie klucz do historii czatu, więc nie musisz go już wpisywać. Żeby przenieść dotychczasową historię, wpisz stary klucz odzyskiwania (albo frazę) ostatni raz. Możesz to zrobić później albo na innym urządzeniu, na którym czat jest już odblokowany."
+          }
+        }
+      }
+    },
+    "Larpnet only": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tylko na Larpnecie"
+          }
+        }
+      }
+    },
+    "Larpnet uses it automatically on all your devices -- you never need to type it. It's only useful if you want to use another Matrix app (e.g. Element, as a \"Security Phrase\"). Don't share it with anyone.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larpnet używa jej automatycznie na wszystkich Twoich urządzeniach – nie musisz jej wpisywać. Przyda się tylko w innej aplikacji Matrix (np. w Elemencie jako „Security Phrase”). Nikomu jej nie podawaj."
+          }
+        }
+      }
+    },
+    "Larpnet will keep your chat history key again, so you won't need to enter it on new devices. Server administrators will technically be able to access your messages.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larpnet znów będzie przechowywać klucz do historii czatu, więc nie musisz go wpisywać na nowych urządzeniach. Administratorzy serwera będą mieli techniczny dostęp do Twoich wiadomości."
+          }
+        }
+      }
+    },
+    "Larpnet will stop keeping your chat history key -- administrators won't be able to access your new messages. You'll need to enter the key or phrase you choose now on every new device, and losing it means losing your history. Choose a random key or your own phrase.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larpnet przestanie przechowywać klucz do historii czatu – administratorzy nie będą mieli dostępu do Twoich nowych wiadomości. Wybrany teraz klucz lub frazę trzeba będzie wpisać na każdym nowym urządzeniu, a jej utrata oznacza utratę historii. Wybierz losowy klucz albo własną frazę."
+          }
+        }
+      }
+    },
+    "Later": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Później"
+          }
+        }
+      }
+    },
+    "Leave chat": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opuść czat"
+          }
+        }
+      }
+    },
+    "Likes, comments and follows need one more permission: sign in once more to allow notifications.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polubienia, komentarze i obserwacje wymagają jeszcze jednej zgody: zaloguj się ponownie, żeby włączyć powiadomienia."
+          }
+        }
+      }
+    },
+    "Log in": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się"
+          }
+        }
+      }
+    },
+    "Log out": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyloguj się"
+          }
+        }
+      }
+    },
+    "Lowercase letters, digits and _. It will be @%@@%@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Małe litery, cyfry i _. Adres: @%@@%@"
+          }
+        }
+      }
+    },
+    "Manually approve followers": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ręcznie akceptuj obserwujących"
+          }
+        }
+      }
+    },
+    "Mark as read": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oznacz jako przeczytane"
+          }
+        }
+      }
+    },
+    "Matrix address": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adres Matrix"
+          }
+        }
+      }
+    },
+    "Media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multimedia"
+          }
+        }
+      }
+    },
+    "Message": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość"
+          }
+        }
+      }
+    },
+    "Message couldn't be decrypted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się odszyfrować wiadomości"
+          }
+        }
+      }
+    },
+    "Message sound": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dźwięk wiadomości"
+          }
+        }
+      }
+    },
+    "Messages": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomości"
+          }
+        }
+      }
+    },
+    "Moderation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moderacja"
+          }
+        }
+      }
+    },
+    "More": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Więcej"
+          }
+        }
+      }
+    },
+    "Move to Bottom Bar": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś na dolny pasek"
+          }
+        }
+      }
+    },
+    "Move to More": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś do Więcej"
+          }
+        }
+      }
+    },
+    "Move to Top Bar": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przenieś na górny pasek"
+          }
+        }
+      }
+    },
+    "Multiple choice": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybór wielokrotny"
+          }
+        }
+      }
+    },
+    "Mute": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wycisz"
+          }
+        }
+      }
+    },
+    "Muted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyciszone"
+          }
+        }
+      }
+    },
+    "Muted until %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyciszone do %@"
+          }
+        }
+      }
+    },
+    "Name or @nickname": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię lub @nazwa"
+          }
+        }
+      }
+    },
+    "New Album": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy album"
+          }
+        }
+      }
+    },
+    "New Post": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy wpis"
+          }
+        }
+      }
+    },
+    "New account": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowe konto"
+          }
+        }
+      }
+    },
+    "New chat": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowy czat"
+          }
+        }
+      }
+    },
+    "New group": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa grupa"
+          }
+        }
+      }
+    },
+    "New message": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa wiadomość"
+          }
+        }
+      }
+    },
+    "New page": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa strona"
+          }
+        }
+      }
+    },
+    "Next": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalej"
+          }
+        }
+      }
+    },
+    "No albums yet. Create one to start uploading photos.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie masz jeszcze albumów. Utwórz album, żeby dodawać zdjęcia."
+          }
+        }
+      }
+    },
+    "No blocked users.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikt nie jest zablokowany."
+          }
+        }
+      }
+    },
+    "No conversations yet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak rozmów"
+          }
+        }
+      }
+    },
+    "No email? Check your spam folder. Unconfirmed accounts are deleted after 48 hours.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie ma e-maila? Sprawdź folder ze spamem. Niepotwierdzone konta są usuwane po 48 godzinach."
+          }
+        }
+      }
+    },
+    "No followers yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikt Cię jeszcze nie obserwuje."
+          }
+        }
+      }
+    },
+    "No messages yet -- say hello": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak wiadomości – przywitaj się"
+          }
+        }
+      }
+    },
+    "No one found": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikogo nie znaleziono"
+          }
+        }
+      }
+    },
+    "No pending follow requests.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak próśb o obserwowanie."
+          }
+        }
+      }
+    },
+    "No photos in this album yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W tym albumie nie ma jeszcze zdjęć."
+          }
+        }
+      }
+    },
+    "No photos or videos in your posts yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W Twoich wpisach nie ma jeszcze zdjęć ani filmów."
+          }
+        }
+      }
+    },
+    "None selected": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikogo nie wybrano"
+          }
+        }
+      }
+    },
+    "Not approved yet. We'll log you in as soon as it is.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze nie zatwierdzone. Zalogujemy Cię, gdy tylko to nastąpi."
+          }
+        }
+      }
+    },
+    "Not built yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeszcze niegotowe."
+          }
+        }
+      }
+    },
+    "Not following back": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieobserwowani wzajemnie"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie teraz"
+          }
+        }
+      }
+    },
+    "Nothing here.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nic tu nie ma."
+          }
+        }
+      }
+    },
+    "Notifications": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia"
+          }
+        }
+      }
+    },
+    "Notifications on": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia włączone"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Open web settings": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz ustawienia w przeglądarce"
+          }
+        }
+      }
+    },
+    "Opening browser…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwieranie przeglądarki…"
+          }
+        }
+      }
+    },
+    "Opens the Larpnet server's account removal page, where you'll confirm your password to finish deleting your account.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwiera stronę usuwania konta na serwerze Larpnetu, gdzie potwierdzisz hasłem usunięcie konta."
+          }
+        }
+      }
+    },
+    "Option %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opcja %lld"
+          }
+        }
+      }
+    },
+    "Or enter your own phrase": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Albo wpisz własną frazę"
+          }
+        }
+      }
+    },
+    "Organisation page": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona organizacji"
+          }
+        }
+      }
+    },
+    "Other": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inne"
+          }
+        }
+      }
+    },
+    "Page": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strona"
+          }
+        }
+      }
+    },
+    "Page name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa strony"
+          }
+        }
+      }
+    },
+    "Participants": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uczestnicy"
+          }
+        }
+      }
+    },
+    "Passphrase…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fraza…"
+          }
+        }
+      }
+    },
+    "Password": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasło"
+          }
+        }
+      }
+    },
+    "Passwords don't match": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasła się różnią"
+          }
+        }
+      }
+    },
+    "People": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ludzie"
+          }
+        }
+      }
+    },
+    "People on Larpnet": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ludzie na Larpnecie"
+          }
+        }
+      }
+    },
+    "Phone's default sound": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Domyślny dźwięk telefonu"
+          }
+        }
+      }
+    },
+    "Photo is too large (server limit: %lld MB)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zdjęcie jest za duże (limit serwera: %lld MB)"
+          }
+        }
+      }
+    },
+    "Photos aren't supported on custom-audience posts yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisy do wybranych odbiorców nie obsługują jeszcze zdjęć."
+          }
+        }
+      }
+    },
+    "Pinch to zoom, drag to reposition": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozsuń palce, żeby powiększyć, przeciągnij, żeby przesunąć"
+          }
+        }
+      }
+    },
+    "Pluck": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szarpnięcie"
+          }
+        }
+      }
+    },
+    "Poll duration": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czas trwania ankiety"
+          }
+        }
+      }
+    },
+    "Post": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opublikuj"
+          }
+        }
+      }
+    },
+    "Post unavailable": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpis niedostępny"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prywatność"
+          }
+        }
+      }
+    },
+    "Private group": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupa prywatna"
+          }
+        }
+      }
+    },
+    "Profile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
+        }
+      }
+    },
+    "Public": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Publiczny"
+          }
+        }
+      }
+    },
+    "Publish": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opublikuj"
+          }
+        }
+      }
+    },
+    "Push notifications": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powiadomienia push"
+          }
+        }
+      }
+    },
+    "Question": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pytanie"
+          }
+        }
+      }
+    },
+    "Reason": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powód"
+          }
+        }
+      }
+    },
+    "Recent": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnie"
+          }
+        }
+      }
+    },
+    "Recovery key or phrase…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klucz odzyskiwania lub fraza…"
+          }
+        }
+      }
+    },
+    "Recovery phrase": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fraza odzyskiwania"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń"
+          }
+        }
+      }
+    },
+    "Repeat password": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Powtórz hasło"
+          }
+        }
+      }
+    },
+    "Reply": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiedz"
+          }
+        }
+      }
+    },
+    "Report": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś"
+          }
+        }
+      }
+    },
+    "Report @%@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś @%@"
+          }
+        }
+      }
+    },
+    "Report @%@…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś @%@…"
+          }
+        }
+      }
+    },
+    "Report abuse": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś nadużycie"
+          }
+        }
+      }
+    },
+    "Report post by @%@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś wpis @%@"
+          }
+        }
+      }
+    },
+    "Report post…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoś wpis…"
+          }
+        }
+      }
+    },
+    "Requested": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oczekuje"
+          }
+        }
+      }
+    },
+    "Requests": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prośby"
+          }
+        }
+      }
+    },
+    "Reset": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetuj"
+          }
+        }
+      }
+    },
+    "Reset recovery key": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetuj klucz odzyskiwania"
+          }
+        }
+      }
+    },
+    "Rising chime": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narastający dzwonek"
+          }
+        }
+      }
+    },
+    "Rule violation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naruszenie zasad"
+          }
+        }
+      }
+    },
+    "Safety": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezpieczeństwo"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz"
+          }
+        }
+      }
+    },
+    "Save it somewhere safe (e.g. a password manager) -- no one else, including the server administrator, knows it or can recover it. If you set your own phrase, you can use that instead of this key on another device.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisz go w bezpiecznym miejscu (np. w menedżerze haseł) – nikt inny, także administrator serwera, go nie zna ani nie odzyska. Jeśli ustawisz własną frazę, możesz jej użyć zamiast tego klucza na innym urządzeniu."
+          }
+        }
+      }
+    },
+    "Search": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj"
+          }
+        }
+      }
+    },
+    "Search accounts": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szukaj kont"
+          }
+        }
+      }
+    },
+    "Send": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij"
+          }
+        }
+      }
+    },
+    "Send failed (error %lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się wysłać (błąd %lld)"
+          }
+        }
+      }
+    },
+    "Send photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij zdjęcie"
+          }
+        }
+      }
+    },
+    "Send the email again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij e-mail ponownie"
+          }
+        }
+      }
+    },
+    "Sensitive media": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treści wrażliwe"
+          }
+        }
+      }
+    },
+    "Server": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serwer"
+          }
+        }
+      }
+    },
+    "Server returned an invalid avatar URL.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serwer zwrócił nieprawidłowy adres awatara."
+          }
+        }
+      }
+    },
+    "Set phrase": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustaw frazę"
+          }
+        }
+      }
+    },
+    "Set up recovery key": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustaw klucz odzyskiwania"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia"
+          }
+        }
+      }
+    },
+    "Short chime": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krótki dzwonek"
+          }
+        }
+      }
+    },
+    "Show content": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż zawartość"
+          }
+        }
+      }
+    },
+    "Show people as": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuj ludzi jako"
+          }
+        }
+      }
+    },
+    "Show recovery phrase": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż frazę odzyskiwania"
+          }
+        }
+      }
+    },
+    "Show timestamps in chat list": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuj godziny na liście czatów"
+          }
+        }
+      }
+    },
+    "Sign in": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się"
+          }
+        }
+      }
+    },
+    "Silent": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez dźwięku"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pomiń"
+          }
+        }
+      }
+    },
+    "Spam": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spam"
+          }
+        }
+      }
+    },
+    "Start chat": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rozpocznij czat"
+          }
+        }
+      }
+    },
+    "Submit": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyślij"
+          }
+        }
+      }
+    },
+    "Switch": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełącz"
+          }
+        }
+      }
+    },
+    "Switch back to standard mode": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wróć do trybu standardowego"
+          }
+        }
+      }
+    },
+    "Switch to %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełącz na %@"
+          }
+        }
+      }
+    },
+    "Switch to a group or page to post as it, change its photo and description, and accept new members in Contacts.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przełącz się na grupę lub stronę, żeby pisać jako ona, zmienić jej zdjęcie i opis oraz akceptować nowych członków w Kontaktach."
+          }
+        }
+      }
+    },
+    "Tags": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagi"
+          }
+        }
+      }
+    },
+    "Tap a sound to hear it. It plays for new chat messages; other notifications keep the phone's sound.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dotknij dźwięku, żeby go usłyszeć. Gra przy nowych wiadomościach na czacie; inne powiadomienia mają dźwięk telefonu."
+          }
+        }
+      }
+    },
+    "Terms of Use": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regulamin"
+          }
+        }
+      }
+    },
+    "That didn't work. Try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "This can't be undone.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tego nie da się cofnąć."
+          }
+        }
+      }
+    },
+    "This is a new device -- enter your recovery key (or phrase, if you set one) to read earlier messages. You can do this later -- new messages will work already.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To nowe urządzenie – wpisz klucz odzyskiwania (albo frazę, jeśli ją ustawiono), żeby czytać wcześniejsze wiadomości. Możesz to zrobić później – nowe wiadomości już działają."
+          }
+        }
+      }
+    },
+    "This is your login. Lowercase letters, digits and _. Your address: @name@%@. You choose the name others see in the next step.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tym będziesz się logować. Małe litery, cyfry i _. Twój adres: @nazwa@%@. Nazwę widoczną dla innych wybierzesz w następnym kroku."
+          }
+        }
+      }
+    },
+    "This key lets you read chat history on a new device. You can generate a random key or set your own, memorable phrase.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ten klucz pozwala czytać historię czatu na nowym urządzeniu. Możesz wygenerować losowy klucz albo ustawić własną frazę, łatwą do zapamiętania."
+          }
+        }
+      }
+    },
+    "This will remove access to chat history using the old key on new devices. This action cannot be undone.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To usunie dostęp do historii czatu za pomocą starego klucza na nowych urządzeniach. Tej operacji nie można odwrócić."
+          }
+        }
+      }
+    },
+    "Thread unavailable": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wątek niedostępny"
+          }
+        }
+      }
+    },
+    "To get notifications about likes, comments and follows, sign in once more to give the app permission. You can also do this later in Settings.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Żeby dostawać powiadomienia o polubieniach, komentarzach i obserwacjach, zaloguj się ponownie i daj aplikacji zgodę. Możesz to też zrobić później w Ustawieniach."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dzisiaj"
+          }
+        }
+      }
+    },
+    "Top-left bar": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Górny pasek"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spróbuj ponownie"
+          }
+        }
+      }
+    },
+    "Turn on notifications": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz powiadomienia"
+          }
+        }
+      }
+    },
+    "Turn on private mode": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Włącz tryb prywatny"
+          }
+        }
+      }
+    },
+    "Two tones": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dwa tony"
+          }
+        }
+      }
+    },
+    "Unblock": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj"
+          }
+        }
+      }
+    },
+    "Unfollow": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przestań obserwować"
+          }
+        }
+      }
+    },
+    "Unhide": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż"
+          }
+        }
+      }
+    },
+    "Unlisted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niewidoczny na liście"
+          }
+        }
+      }
+    },
+    "Unlock": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj"
+          }
+        }
+      }
+    },
+    "Unlock chat history": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odblokuj historię czatu"
+          }
+        }
+      }
+    },
+    "Unlock chat history on this device first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Najpierw odblokuj historię czatu na tym urządzeniu."
+          }
+        }
+      }
+    },
+    "Unmute": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłącz wyciszenie"
+          }
+        }
+      }
+    },
+    "Until I turn it back on": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dopóki nie włączę z powrotem"
+          }
+        }
+      }
+    },
+    "Uploading…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysyłanie…"
+          }
+        }
+      }
+    },
+    "Use Photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj zdjęcia"
+          }
+        }
+      }
+    },
+    "Username (login)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa użytkownika (login)"
+          }
+        }
+      }
+    },
+    "View profile": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobacz profil"
+          }
+        }
+      }
+    },
+    "Visibility": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widoczność"
+          }
+        }
+      }
+    },
+    "Vote": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Głosuj"
+          }
+        }
+      }
+    },
+    "Warning text": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treść ostrzeżenia"
+          }
+        }
+      }
+    },
+    "We sent a code to %@. Enter it below to confirm your address.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysłaliśmy kod na %@. Wpisz go poniżej, aby potwierdzić adres."
+          }
+        }
+      }
+    },
+    "We sent a new email. The previous code no longer works.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wysłaliśmy nowy e-mail. Poprzedni kod już nie działa."
+          }
+        }
+      }
+    },
+    "Who can join": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kto może dołączyć"
+          }
+        }
+      }
+    },
+    "Yes, switch": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tak, przełącz"
+          }
+        }
+      }
+    },
+    "Yesterday": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wczoraj"
+          }
+        }
+      }
+    },
+    "You accept each new member. Only members see the posts.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akceptujesz każdego nowego członka. Wpisy widzą tylko członkowie."
+          }
+        }
+      }
+    },
+    "You accept each new member. Posts are public.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akceptujesz każdego nowego członka. Wpisy są publiczne."
+          }
+        }
+      }
+    },
+    "You can also log in with it.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz go też używać do logowania."
+          }
+        }
+      }
+    },
+    "You can start uploading photos to it right away.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Możesz od razu dodawać do niego zdjęcia."
+          }
+        }
+      }
+    },
+    "You don't run any groups or pages yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie prowadzisz jeszcze żadnych grup ani stron."
+          }
+        }
+      }
+    },
+    "You're acting as %@. Posts, likes and your profile are now the group's; chat and notifications stay yours.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Działasz jako %@. Wpisy, polubienia i profil są teraz grupy; czat i powiadomienia zostają Twoje."
+          }
+        }
+      }
+    },
+    "You're acting as %@. Posts, likes and your profile are now the page's; chat and notifications stay yours.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Działasz jako %@. Wpisy, polubienia i profil są teraz strony; czat i powiadomienia zostają Twoje."
+          }
+        }
+      }
+    },
+    "You're not following any threads yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie obserwujesz jeszcze żadnych wątków."
+          }
+        }
+      }
+    },
+    "You're not following anyone yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikogo jeszcze nie obserwujesz."
+          }
+        }
+      }
+    },
+    "Your account is active. Log in with your username or email address.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto jest aktywne. Zaloguj się nazwą użytkownika lub adresem e-mail."
+          }
+        }
+      }
+    },
+    "Your account is ready. One more thing: how should others see you?": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto jest gotowe. Jeszcze jedno: jak mają Cię widzieć inni?"
+          }
+        }
+      }
+    },
+    "Your groups and pages": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje grupy i strony"
+          }
+        }
+      }
+    },
+    "Your name or nickname, shown next to your posts. You can change it later in your profile.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imię i nazwisko lub pseudonim, widoczne przy Twoich wpisach. Możesz je później zmienić w profilu."
+          }
+        }
+      }
+    },
+    "Your new account waits for approval by an admin. You'll be logged in here as soon as it's approved.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Twoje nowe konto czeka na zatwierdzenie przez administratora. Zalogujemy Cię tutaj, gdy tylko to nastąpi."
+          }
+        }
+      }
+    },
+    "Your old key will stop working. Choose a new one -- random or your own phrase.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stary klucz przestanie działać. Wybierz nowy – losowy albo własną frazę."
+          }
+        }
+      }
+    },
+    "name": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nazwa"
+          }
+        }
+      }
+    },
+    "· Poll ended": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Ankieta zakończona"
+          }
+        }
+      }
+    },
+    "•": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "•"
+          }
+        }
+      }
+    },
+    "🎤 Voice message": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎤 Wiadomość głosowa"
+          }
+        }
+      }
+    },
+    "🎬 Video": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🎬 Film"
+          }
+        }
+      }
+    },
+    "📎 File": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📎 Plik"
+          }
+        }
+      }
+    },
+    "📷 Photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "📷 Zdjęcie"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}
