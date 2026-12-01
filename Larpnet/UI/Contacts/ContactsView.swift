@@ -82,7 +82,7 @@ struct ContactsView: View {
                 accountButton(account)
                 Spacer(minLength: 8)
                 if let relationship = viewModel.relationshipsByAccountId[account.id], !relationship.following {
-                    let label = relationship.requested ? "Requested" : "Follow back"
+                    let label = relationship.requested ? String(localized: "Requested") : String(localized: "Follow back")
                     Button(label) { viewModel.follow(account) }
                         .buttonStyle(.borderedProminent)
                         .controlSize(.small)
@@ -101,10 +101,10 @@ struct ContactsView: View {
 
     private var emptyMessage: String {
         switch viewModel.selectedFilter {
-        case .requests: "No pending follow requests."
-        case .following: "You're not following anyone yet."
-        case .followers: "No followers yet."
-        case .notFollowingBack: "Everyone who follows you is followed back."
+        case .requests: String(localized: "No pending follow requests.")
+        case .following: String(localized: "You're not following anyone yet.")
+        case .followers: String(localized: "No followers yet.")
+        case .notFollowingBack: String(localized: "Everyone who follows you is followed back.")
         }
     }
 }

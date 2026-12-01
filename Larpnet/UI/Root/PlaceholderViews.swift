@@ -26,7 +26,7 @@ struct ThreadPlaceholderView: View {
 
 struct ProfilePlaceholderView: View {
     let accountId: String?
-    var body: some View { ComingSoonView(title: accountId ?? "Profile") }
+    var body: some View { ComingSoonView(title: accountId ?? String(localized: "Profile")) }
 }
 
 struct SearchPlaceholderView: View {

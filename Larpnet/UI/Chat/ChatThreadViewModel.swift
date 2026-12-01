@@ -130,16 +130,16 @@ final class ChatThreadViewModel {
         do {
             guard let data = try await item.loadTransferable(type: Data.self),
                   let picked = UIImage(data: data) else {
-                errorMessage = "Couldn't read that photo"
+                errorMessage = String(localized: "Couldn't read that photo")
                 return
             }
             guard let encoded = UploadImageEncoder.jpeg(from: picked, maxSide: Self.maxImageSide) else {
-                errorMessage = "Couldn't read that photo"
+                errorMessage = String(localized: "Couldn't read that photo")
                 return
             }
             let jpeg = encoded.jpeg
             if let limit = try? await appContainer.matrixClientStore.maxUploadSize(), jpeg.count > limit {
-                errorMessage = "Photo is too large (server limit: \(limit / 1_000_000) MB)"
+                errorMessage = String(localized: "Photo is too large (server limit: \(limit / 1_000_000) MB)")
                 return
             }
             try await handle.sendImage(

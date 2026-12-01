@@ -42,10 +42,10 @@ struct RegisterView: View {
                             Button("Close") { dismiss() }
                         }
                     } else {
-                        finished("Account created. It now waits for approval by an admin -- you'll get an email when it's approved. Then log in.")
+                        finished(String(localized: "Account created. It now waits for approval by an admin -- you'll get an email when it's approved. Then log in."))
                     }
                 case .logIn:
-                    finished("Your account is active. Log in with your username or email address.")
+                    finished(String(localized: "Your account is active. Log in with your username or email address."))
                 case .displayName:
                     displayNameSections
                 case .loggedIn:
@@ -101,7 +101,7 @@ struct RegisterView: View {
             SecureField("Repeat password", text: $viewModel.passwordRepeat)
                 .textContentType(.newPassword)
         } footer: {
-            Text(viewModel.passwordsMatch ? "At least 8 characters" : "Passwords don't match")
+            Text(viewModel.passwordsMatch ? String(localized: "At least 8 characters") : String(localized: "Passwords don't match"))
                 .foregroundStyle(viewModel.passwordsMatch ? Color.secondary : Color.red)
         }
         Section {

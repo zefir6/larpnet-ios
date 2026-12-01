@@ -134,7 +134,7 @@ struct ThreadView: View {
                     Button {
                         viewModel.toggleCollapsed(id: item.status.id)
                     } label: {
-                        Text("\(item.hiddenDescendantCount) repl\(item.hiddenDescendantCount == 1 ? "y" : "ies")")
+                        Text("\(item.hiddenDescendantCount) replies")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .padding(.leading, 16)

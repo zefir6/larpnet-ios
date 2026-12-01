@@ -11,7 +11,7 @@ struct NewPostsBanner: View {
 
     var body: some View {
         Button(action: onTap) {
-            Text("\(count) new post\(count == 1 ? "" : "s")")
+            Text("\(count) new posts")
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 8)

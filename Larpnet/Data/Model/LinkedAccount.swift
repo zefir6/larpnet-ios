@@ -31,30 +31,30 @@ struct LinkedAccount: Codable, Hashable, Identifiable {
 
         var title: String {
             switch self {
-            case .group: "Group: anyone can join"
-            case .groupRestricted: "Group: you accept members"
-            case .groupPrivate: "Private group"
-            case .page: "Organisation page"
-            case .newsPage: "Announcements page"
+            case .group: String(localized: "Group: anyone can join")
+            case .groupRestricted: String(localized: "Group: you accept members")
+            case .groupPrivate: String(localized: "Private group")
+            case .page: String(localized: "Organisation page")
+            case .newsPage: String(localized: "Announcements page")
             }
         }
 
         var shortTitle: String {
             switch self {
-            case .group, .groupRestricted: "Group"
-            case .groupPrivate: "Private group"
-            case .page: "Page"
-            case .newsPage: "Announcements"
+            case .group, .groupRestricted: String(localized: "Group")
+            case .groupPrivate: String(localized: "Private group")
+            case .page: String(localized: "Page")
+            case .newsPage: String(localized: "Announcements")
             }
         }
 
         var explanation: String {
             switch self {
-            case .group: "Anyone who follows the group becomes a member and can post."
-            case .groupRestricted: "You accept each new member. Posts are public."
-            case .groupPrivate: "You accept each new member. Only members see the posts."
-            case .page: "A profile for a larp, team or organisation. People follow it and can write to it."
-            case .newsPage: "An announcements channel. People follow it and get its posts."
+            case .group: String(localized: "Anyone who follows the group becomes a member and can post.")
+            case .groupRestricted: String(localized: "You accept each new member. Posts are public.")
+            case .groupPrivate: String(localized: "You accept each new member. Only members see the posts.")
+            case .page: String(localized: "A profile for a larp, team or organisation. People follow it and can write to it.")
+            case .newsPage: String(localized: "An announcements channel. People follow it and get its posts.")
             }
         }
     }

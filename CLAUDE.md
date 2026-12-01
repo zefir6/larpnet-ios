@@ -38,3 +38,19 @@ with 5 test accounts' passwords hardcoded in plaintext directly in the Swift sou
 never committed to history; keep it that way). If a UI test genuinely needs credentials, follow
 `ScreenshotVariantsUITests.swift`/`LoginFlowUITests.swift`'s pattern instead: read them from
 `LARPNET_TEST_USERNAME`/`LARPNET_TEST_PASSWORD` environment variables, never hardcode them.
+
+## Languages (English + Polish)
+
+The app follows the phone's language: Polish phones get Polish, everything else English (the
+source language). All UI text lives in `Larpnet/Resources/Localizable.xcstrings` (also bundled
+into the notification extension, for its notification texts).
+
+- A literal passed straight to `Text`/`Button`/`Label`/`Section`/`navigationTitle`/`TextField`
+  is localized automatically. Text that travels as a `String` first -- view-model error messages,
+  enum titles, helper functions, ternaries -- must be `String(localized: "...")`, or SwiftUI
+  shows it verbatim in English.
+- Every new string needs its Polish translation in the catalog (match the Android app's
+  wording in `larpnet-android/app/src/main/res/values/strings.xml`). Counts use plural
+  variations (`one`/`few`/`many`/`other` in Polish); never build plurals with `count == 1 ? "" : "s"`.
+- To check: build, then launch with `-AppleLanguages "(pl)"` (e.g. `xcrun simctl launch <udid>
+  pl.larpnet.ios -AppleLanguages "(pl)"`).

@@ -63,7 +63,7 @@ final class EditProfileViewModel {
         Task {
             guard let data = try? await item.loadTransferable(type: Data.self),
                   let image = UIImage(data: data) else {
-                errorMessage = "Couldn't read that photo."
+                errorMessage = String(localized: "Couldn't read that photo.")
                 return
             }
             imageToCrop = image
@@ -81,7 +81,7 @@ final class EditProfileViewModel {
             errorMessage = nil
             defer { isUploadingAvatar = false }
             guard let jpeg = UploadImageEncoder.jpeg(from: croppedImage)?.jpeg else {
-                errorMessage = "Couldn't process that photo."
+                errorMessage = String(localized: "Couldn't process that photo.")
                 return
             }
             // Captured *before* the upload call, bypassing every cache (this loader's and
@@ -97,7 +97,7 @@ final class EditProfileViewModel {
                     data: jpeg, mimeType: "image/jpeg", filename: "avatar.jpg"
                 )
                 guard let newURL = URL(string: account.avatar) else {
-                    errorMessage = "Server returned an invalid avatar URL."
+                    errorMessage = String(localized: "Server returned an invalid avatar URL.")
                     return
                 }
                 if let previousBytes {

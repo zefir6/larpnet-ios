@@ -210,7 +210,7 @@ final class ComposeViewModel {
             guard let data = try? await item.loadTransferable(type: Data.self),
                   let image = UIImage(data: data),
                   let jpegData = UploadImageEncoder.jpeg(from: image)?.jpeg else {
-                errorMessage = "Couldn't read that photo."
+                errorMessage = String(localized: "Couldn't read that photo.")
                 return
             }
             let pendingId = UUID()

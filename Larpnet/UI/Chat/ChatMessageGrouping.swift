@@ -84,8 +84,8 @@ struct ChatMessageGrouping {
     /// "Today" / "Yesterday" / a localized date, for the day-separator pill.
     static func dayLabel(for date: Date, relativeTo now: Date = Date()) -> String {
         let calendar = Calendar.current
-        if calendar.isDateInToday(date) { return "Today" }
-        if calendar.isDateInYesterday(date) { return "Yesterday" }
+        if calendar.isDateInToday(date) { return String(localized: "Today") }
+        if calendar.isDateInYesterday(date) { return String(localized: "Yesterday") }
         let formatter = DateFormatter()
         formatter.dateFormat = calendar.isDate(date, equalTo: now, toGranularity: .year) ? "d MMMM" : "d MMMM yyyy"
         return formatter.string(from: date)

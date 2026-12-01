@@ -8,7 +8,7 @@ struct PollComposeSection: View {
     var body: some View {
         ForEach(Array(viewModel.pollOptions.indices), id: \.self) { index in
             HStack {
-                TextField("Option \(index + 1)", text: optionBinding(index))
+                TextField(String(localized: "Option \(index + 1)"), text: optionBinding(index))
                 if viewModel.pollOptions.count > ComposeViewModel.minPollOptions {
                     Button {
                         viewModel.removePollOption(at: index)

@@ -294,8 +294,8 @@ private struct ChatEncryptionRows: View {
             if let encryption, encryption.isStandard || encryption.isPrivate {
                 Text(
                     encryption.isStandard
-                        ? "Encryption: standard. Larpnet keeps your chat history key, so history works automatically on every device. Server administrators can technically access it."
-                        : "Encryption: private. Only you know your chat history key -- administrators can't access it. You need to enter it on new devices."
+                        ? String(localized: "Encryption: standard. Larpnet keeps your chat history key, so history works automatically on every device. Server administrators can technically access it.")
+                        : String(localized: "Encryption: private. Only you know your chat history key -- administrators can't access it. You need to enter it on new devices.")
                 )
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -370,7 +370,7 @@ private struct ChatEncryptionRows: View {
         } catch let error as MatrixClientStore.DeviceLockedError {
             errorMessage = error.localizedDescription
         } catch {
-            errorMessage = "Couldn't change the encryption mode. Please try again."
+            errorMessage = String(localized: "Couldn't change the encryption mode. Please try again.")
         }
         encryption = store.encryptionInfo
     }
@@ -387,9 +387,7 @@ private struct RecoveryPhraseView: View {
             Form {
                 Section {
                     Text(
-                        "Larpnet uses it automatically on all your devices -- you never need to " +
-                        "type it. It's only useful if you want to use another Matrix app (e.g. " +
-                        "Element, as a \"Security Phrase\"). Don't share it with anyone."
+                        "Larpnet uses it automatically on all your devices -- you never need to type it. It's only useful if you want to use another Matrix app (e.g. Element, as a \"Security Phrase\"). Don't share it with anyone."
                     )
                     .font(.footnote)
                     .foregroundStyle(.secondary)
