@@ -115,11 +115,11 @@ final class RegisterViewModel {
                 }
             } catch let failure as RegistrationAPI.Failure {
                 message = Message(
-                    text: failure.message ?? "Couldn't create the account. Try again.",
+                    text: failure.message ?? String(localized: "Couldn't create the account. Try again."),
                     useWebsite: failure.code == "attestation_failed"
                 )
             } catch {
-                message = Message(text: "Couldn't create the account. Check your connection and try again.")
+                message = Message(text: String(localized: "Couldn't create the account. Check your connection and try again."))
             }
         }
     }
@@ -146,10 +146,10 @@ final class RegisterViewModel {
                 }
             } catch let failure as RegistrationAPI.Failure {
                 code = ""
-                message = Message(text: failure.message ?? "That didn't work. Try again.")
+                message = Message(text: failure.message ?? String(localized: "That didn't work. Try again."))
                 if failure.status == 410 { step = .form }
             } catch {
-                message = Message(text: "Couldn't reach the server. Check your connection and try again.")
+                message = Message(text: String(localized: "Couldn't reach the server. Check your connection and try again."))
             }
         }
     }
@@ -166,11 +166,11 @@ final class RegisterViewModel {
                 _ = try await appContainer.registrationAPI(baseURL: baseURL).resend(
                     clientId: clientId, clientSecret: clientSecret, id: id
                 )
-                message = Message(text: "We sent a new email. The previous code no longer works.", isInfo: true)
+                message = Message(text: String(localized: "We sent a new email. The previous code no longer works."), isInfo: true)
             } catch let failure as RegistrationAPI.Failure {
-                message = Message(text: failure.message ?? "Couldn't send the email. Try again later.")
+                message = Message(text: failure.message ?? String(localized: "Couldn't send the email. Try again later."))
             } catch {
-                message = Message(text: "Couldn't reach the server. Check your connection and try again.")
+                message = Message(text: String(localized: "Couldn't reach the server. Check your connection and try again."))
             }
         }
     }

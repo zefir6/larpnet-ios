@@ -7,9 +7,9 @@ enum RelativeTime {
         let seconds = max(0, now.timeIntervalSince(date))
         switch seconds {
         case ..<60: return "now"
-        case ..<3600: return "\(Int(seconds / 60))m"
-        case ..<86400: return "\(Int(seconds / 3600))h"
-        case ..<(86400 * 7): return "\(Int(seconds / 86400))d"
+        case ..<3600: return String(localized: "\(Int(seconds / 60))m", comment: "minutes ago, short")
+        case ..<86400: return String(localized: "\(Int(seconds / 3600))h", comment: "hours ago, short")
+        case ..<(86400 * 7): return String(localized: "\(Int(seconds / 86400))d", comment: "days ago, short")
         default:
             let formatter = DateFormatter()
             formatter.dateFormat = "d MMM"

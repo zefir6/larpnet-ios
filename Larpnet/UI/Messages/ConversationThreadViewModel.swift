@@ -53,7 +53,7 @@ final class ConversationThreadViewModel {
                 draft = ""
                 errorMessage = nil
             case .failed(let code):
-                errorMessage = "Send failed (error \(code))"
+                errorMessage = String(localized: "Send failed (error \(code))")
             }
         } catch {
             errorMessage = String(describing: error)

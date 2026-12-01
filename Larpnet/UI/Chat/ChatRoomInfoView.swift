@@ -34,9 +34,9 @@ struct ChatRoomInfoView: View {
             }
             Section("Notifications") {
                 HStack {
-                    Text(viewModel.muted ? ChatMute.label(until: viewModel.mutedUntil) : "Notifications on")
+                    Text(viewModel.muted ? ChatMute.label(until: viewModel.mutedUntil) : String(localized: "Notifications on"))
                     Spacer()
-                    Menu(viewModel.muted ? "Unmute" : "Mute") {
+                    Menu(viewModel.muted ? String(localized: "Unmute") : String(localized: "Mute")) {
                         ChatMuteMenuItems(
                             muted: viewModel.muted,
                             onMute: { duration in Task { await viewModel.mute(for: duration) } },

@@ -17,8 +17,8 @@ struct ComposeView: View {
 
     private static let visibilities = ["public", "unlisted", "private", "local"]
     private static let visibilityLabels = [
-        "public": "Public", "unlisted": "Unlisted", "private": "Followers only",
-        "local": "Larpnet only",
+        "public": String(localized: "Public"), "unlisted": String(localized: "Unlisted"), "private": String(localized: "Followers only"),
+        "local": String(localized: "Larpnet only"),
     ]
 
     var body: some View {
@@ -125,7 +125,7 @@ struct ComposeView: View {
                     }
                 }
             }
-            .navigationTitle(viewModel.replyToId == nil ? "New Post" : "Reply")
+            .navigationTitle(viewModel.replyToId == nil ? String(localized: "New Post") : String(localized: "Reply"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -158,6 +158,6 @@ struct ComposeView: View {
 
     private var audienceSummary: String {
         let count = viewModel.selectedCircleIds.count + viewModel.selectedAccountIds.count
-        return count == 0 ? "None selected" : "\(count) selected"
+        return count == 0 ? String(localized: "None selected") : String(localized: "\(count) selected")
     }
 }

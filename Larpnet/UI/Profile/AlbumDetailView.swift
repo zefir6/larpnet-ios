@@ -48,7 +48,7 @@ struct AlbumDetailView: View {
                         .padding(.top, 40)
                 }
                 if viewModel.isUploading {
-                    ProgressView("Uploading\u{2026}").padding()
+                    ProgressView(String(localized: "Uploading\u{2026}")).padding()
                 }
                 if let errorMessage = viewModel.errorMessage {
                     Text(errorMessage)

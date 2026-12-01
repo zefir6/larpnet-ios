@@ -21,16 +21,16 @@ enum AppDestination: String, CaseIterable, Identifiable, Codable {
 
     var label: String {
         switch self {
-        case .home: "Home"
+        case .home: String(localized: "Home")
         case .local: "Larpnet"
-        case .directory: "Directory"
-        case .notifications: "Notifications"
-        case .settings: "Settings"
-        case .profile: "Profile"
-        case .albums: "Albums"
-        case .media: "Media"
-        case .contacts: "Contacts"
-        case .chat: "Chat"
+        case .directory: String(localized: "Directory")
+        case .notifications: String(localized: "Notifications")
+        case .settings: String(localized: "Settings")
+        case .profile: String(localized: "Profile")
+        case .albums: String(localized: "Albums")
+        case .media: String(localized: "Media")
+        case .contacts: String(localized: "Contacts")
+        case .chat: String(localized: "Chat")
         }
     }
 

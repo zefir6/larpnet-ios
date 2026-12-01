@@ -16,10 +16,10 @@ final class ContactsViewModel {
 
         var label: String {
             switch self {
-            case .requests: "Requests"
-            case .following: "Following"
-            case .followers: "Followers"
-            case .notFollowingBack: "Not following back"
+            case .requests: String(localized: "Requests")
+            case .following: String(localized: "Following")
+            case .followers: String(localized: "Followers")
+            case .notFollowingBack: String(localized: "Not following back")
             }
         }
     }

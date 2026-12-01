@@ -47,10 +47,10 @@ struct RecoveryKeyView: View {
 
     private var title: String {
         switch viewModel.mode {
-        case .setup: return "Set up recovery key"
-        case .reset: return "Reset recovery key"
-        case .restore: return "Unlock chat history"
-        case .makePrivate: return "Turn on private mode"
+        case .setup: return String(localized: "Set up recovery key")
+        case .reset: return String(localized: "Reset recovery key")
+        case .restore: return String(localized: "Unlock chat history")
+        case .makePrivate: return String(localized: "Turn on private mode")
         }
     }
 
@@ -93,14 +93,11 @@ struct RecoveryKeyView: View {
     private var chooseExplanation: String {
         switch viewModel.mode {
         case .reset:
-            return "Your old key will stop working. Choose a new one -- random or your own phrase."
+            return String(localized: "Your old key will stop working. Choose a new one -- random or your own phrase.")
         case .makePrivate:
-            return "Larpnet will stop keeping your chat history key -- administrators won't be " +
-                "able to access your new messages. You'll need to enter the key or phrase you " +
-                "choose now on every new device, and losing it means losing your history. " +
-                "Choose a random key or your own phrase."
+            return String(localized: "Larpnet will stop keeping your chat history key -- administrators won't be able to access your new messages. You'll need to enter the key or phrase you choose now on every new device, and losing it means losing your history. Choose a random key or your own phrase.")
         case .setup, .restore:
-            return "This key lets you read chat history on a new device. You can generate a random key or set your own, memorable phrase."
+            return String(localized: "This key lets you read chat history on a new device. You can generate a random key or set your own, memorable phrase.")
         }
     }
 
@@ -109,9 +106,7 @@ struct RecoveryKeyView: View {
         Form {
             Section {
                 Text(
-                    "Save it somewhere safe (e.g. a password manager) -- no one else, including " +
-                    "the server administrator, knows it or can recover it. If you set your own " +
-                    "phrase, you can use that instead of this key on another device."
+                    "Save it somewhere safe (e.g. a password manager) -- no one else, including the server administrator, knows it or can recover it. If you set your own phrase, you can use that instead of this key on another device."
                 )
                 .font(.footnote)
                 .foregroundStyle(.secondary)
@@ -131,13 +126,8 @@ struct RecoveryKeyView: View {
             Section {
                 Text(
                     viewModel.legacy
-                        ? "Larpnet now remembers your chat history key for you, so you won't need " +
-                          "to enter it again. To carry over your existing history, enter your old " +
-                          "recovery key (or phrase) one last time. You can also do this later, or " +
-                          "on another device where chat is already unlocked."
-                        : "This is a new device -- enter your recovery key (or phrase, if you set one) " +
-                          "to read earlier messages. You can do this later -- new messages will work " +
-                          "already."
+                        ? String(localized: "Larpnet now remembers your chat history key for you, so you won't need to enter it again. To carry over your existing history, enter your old recovery key (or phrase) one last time. You can also do this later, or on another device where chat is already unlocked.")
+                        : String(localized: "This is a new device -- enter your recovery key (or phrase, if you set one) to read earlier messages. You can do this later -- new messages will work already.")
                 )
                 .font(.footnote)
                 .foregroundStyle(.secondary)
