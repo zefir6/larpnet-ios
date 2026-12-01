@@ -95,17 +95,22 @@ struct ChatImageViewer: View {
     let appContainer: AppContainer
     @Environment(\.dismiss) private var dismiss
     @State private var full: UIImage?
+    @State private var zoomed = false
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            Color.black.ignoresSafeArea()
-            if let shown = full ?? preview {
-                ZoomableImageView {
-                    Image(uiImage: shown).resizable().aspectRatio(contentMode: .fit)
+            Group {
+                if let shown = full ?? preview {
+                    ZoomableImageView(onZoomChange: { zoomed = $0 }) {
+                        Image(uiImage: shown).resizable().aspectRatio(contentMode: .fit)
+                    }
+                } else {
+                    Color.clear
                 }
-                // Centred: the ZStack is top-trailing for the close button.
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            // Centred: the ZStack is top-trailing for the close button.
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .swipeToDismiss(isEnabled: !zoomed) { dismiss() }
             Button {
                 dismiss()
             } label: {
@@ -117,6 +122,7 @@ struct ChatImageViewer: View {
             .padding()
         }
         .statusBarHidden()
+        .presentationBackground(.clear)
         .task {
             if let data = try? await appContainer.matrixClientStore.chatImage(image) {
                 full = UIImage(data: data)
