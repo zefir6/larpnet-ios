@@ -14,6 +14,7 @@ struct MediaGalleryView: View {
     let context: MediaGalleryContext
     @Environment(\.dismiss) private var dismiss
     @State private var currentIndex: Int
+    @State private var zoomed = false
 
     init(context: MediaGalleryContext) {
         self.context = context
@@ -22,17 +23,16 @@ struct MediaGalleryView: View {
 
     var body: some View {
         ZStack(alignment: .topTrailing) {
-            Color.black.ignoresSafeArea()
-
             TabView(selection: $currentIndex) {
                 ForEach(Array(context.attachments.enumerated()), id: \.offset) { index, media in
-                    ZoomableImageView {
+                    ZoomableImageView(onZoomChange: { zoomed = $0 }) {
                         RemoteImage(url: URL(string: media.url), contentMode: .fit)
                     }
                     .tag(index)
                 }
             }
             .tabViewStyle(.page(indexDisplayMode: context.attachments.count > 1 ? .always : .never))
+            .swipeToDismiss(isEnabled: !zoomed) { dismiss() }
 
             Button {
                 dismiss()
@@ -45,6 +45,7 @@ struct MediaGalleryView: View {
             .padding()
         }
         .statusBarHidden()
+        .presentationBackground(.clear)
     }
 }
 
@@ -53,6 +54,8 @@ struct MediaGalleryView: View {
 /// this is a "show the whole image" context, not a thumbnail crop. Also used by chat images
 /// (`ChatImageViewer`), whose bytes come from the Matrix SDK rather than a URL.
 struct ZoomableImageView<Content: View>: View {
+    /// Told when the photo zooms in or back out -- viewers turn swipe-to-close off while zoomed.
+    var onZoomChange: (Bool) -> Void = { _ in }
     @ViewBuilder let content: Content
     @State private var scale: CGFloat = 1
     @State private var lastScale: CGFloat = 1
@@ -88,6 +91,7 @@ struct ZoomableImageView<Content: View>: View {
                     .onEnded { _ in lastOffset = offset },
                 including: scale > 1 ? .all : .subviews
             )
+            .onChange(of: scale > 1) { _, isZoomed in onZoomChange(isZoomed) }
             .onTapGesture(count: 2) {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
                     if scale > 1 {

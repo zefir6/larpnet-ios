@@ -137,6 +137,8 @@ struct StatusCard: View {
                                         attachments: displayed.mediaAttachments, initialIndex: index
                                     )
                                 }
+                                .accessibilityAddTraits(.isButton)
+                                .accessibilityIdentifier("post-media")
                         }
                     }
                 }
