@@ -2790,6 +2790,16 @@
         }
       }
     },
+    "Post hidden": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpis ukryty"
+          }
+        }
+      }
+    },
     "Post unavailable": {
       "localizations": {
         "pl": {
@@ -3230,6 +3240,16 @@
         }
       }
     },
+    "Settings → Hidden posts": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia → Ukryte wpisy"
+          }
+        }
+      }
+    },
     "Short chime": {
       "localizations": {
         "pl": {
@@ -3566,6 +3586,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odblokuj"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofnij"
           }
         }
       }

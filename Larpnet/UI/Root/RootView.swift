@@ -51,6 +51,38 @@ struct RootView: View {
             appContainer.linkStore.open(url, fromOutside: false)
             return .handled
         })
+        // Right after hiding a post: undo, and where to find it later.
+        .overlay(alignment: .bottom) {
+            if let hidden = appContainer.hiddenPostsStore.justAdded {
+                HStack(spacing: 12) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Post hidden").font(.subheadline.weight(.semibold))
+                        Text("Settings → Hidden posts").font(.caption).foregroundStyle(.white.opacity(0.75))
+                    }
+                    Spacer()
+                    Button("Undo") {
+                        appContainer.hiddenPostsStore.remove(hidden)
+                        appContainer.hiddenPostsStore.justAdded = nil
+                    }
+                    .bold()
+                    .foregroundStyle(Color(red: 0.94, green: 0.75, blue: 1))
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(Color.black.opacity(0.85), in: RoundedRectangle(cornerRadius: 12))
+                .padding(.horizontal, 16)
+                .padding(.bottom, 90)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+                .task(id: hidden) {
+                    try? await Task.sleep(for: .seconds(8))
+                    if appContainer.hiddenPostsStore.justAdded == hidden {
+                        withAnimation { appContainer.hiddenPostsStore.justAdded = nil }
+                    }
+                }
+            }
+        }
+        .animation(.default, value: appContainer.hiddenPostsStore.justAdded)
         .overlay(alignment: .top) {
             if appContainer.linkStore.isResolving {
                 ProgressView()
