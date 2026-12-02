@@ -493,6 +493,15 @@ struct RootView: View {
                             onEnterMatrixAddress: { address in
                                 path.wrappedValue.removeLast()
                                 path.wrappedValue.append(.chatThread(.matrixId(address)))
+                            },
+                            onCreateGroup: { name, accounts in
+                                let roomId = try await appContainer.matrixClientStore.createGroupRoom(
+                                    name: name, nicknames: accounts.map(\.username)
+                                )
+                                let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+                                let title = trimmed.isEmpty ? accounts.map(\.displayName).joined(separator: ", ") : trimmed
+                                path.wrappedValue.removeLast()
+                                path.wrappedValue.append(.chatThread(.room(id: roomId, name: title)))
                             }
                         )
                     case .chatThread(let target):

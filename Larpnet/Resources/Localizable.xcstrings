@@ -660,6 +660,16 @@
         }
       }
     },
+    "Add group photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj zdjęcie grupy"
+          }
+        }
+      }
+    },
     "Add option": {
       "localizations": {
         "pl": {
@@ -980,12 +990,32 @@
         }
       }
     },
+    "Cancel reply": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anuluj odpowiedź"
+          }
+        }
+      }
+    },
     "Category": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Kategoria"
+          }
+        }
+      }
+    },
+    "Change group photo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zmień zdjęcie grupy"
           }
         }
       }
@@ -1160,6 +1190,16 @@
         }
       }
     },
+    "Copy": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiuj"
+          }
+        }
+      }
+    },
     "Copy profile link": {
       "localizations": {
         "pl": {
@@ -1206,6 +1246,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie udało się założyć konta. Spróbuj ponownie."
+          }
+        }
+      }
+    },
+    "Couldn't create the group. Try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się utworzyć grupy. Spróbuj ponownie."
           }
         }
       }
@@ -1346,6 +1396,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Załóż konto na stronie"
+          }
+        }
+      }
+    },
+    "Create group (%lld)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utwórz grupę (%lld)"
           }
         }
       }
@@ -1726,6 +1786,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nazwa grupy"
+          }
+        }
+      }
+    },
+    "Group name (optional)": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa grupy (opcjonalnie)"
           }
         }
       }
@@ -2840,6 +2910,26 @@
         }
       }
     },
+    "Replying to %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiadasz: %@"
+          }
+        }
+      }
+    },
+    "Replying to yourself": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiadasz sobie"
+          }
+        }
+      }
+    },
     "Report": {
       "localizations": {
         "pl": {
@@ -2905,7 +2995,7 @@
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oczekuje"
+            "value": "Oczekujesz na potwierdzenie"
           }
         }
       }
@@ -3356,6 +3446,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wątek niedostępny"
+          }
+        }
+      }
+    },
+    "Tick at least two people.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaznacz co najmniej dwie osoby."
           }
         }
       }

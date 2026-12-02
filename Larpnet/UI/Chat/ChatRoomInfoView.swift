@@ -1,7 +1,9 @@
+import PhotosUI
 import SwiftUI
 
 struct ChatRoomInfoView: View {
     @State private var viewModel: ChatRoomInfoViewModel
+    @State private var pickedPhoto: PhotosPickerItem?
     let onAddMember: () -> Void
     let onLeft: () -> Void
     let onOpenProfile: (String) -> Void
@@ -23,6 +25,25 @@ struct ChatRoomInfoView: View {
         List {
             if viewModel.isGroup {
                 Section {
+                    HStack(spacing: 12) {
+                        MatrixAvatarView(
+                            avatarUrl: viewModel.avatarUrl, name: viewModel.rawName.isEmpty ? "?" : viewModel.rawName,
+                            size: 56, userId: nil, appContainer: appContainer
+                        )
+                        PhotosPicker(selection: $pickedPhoto, matching: .images) {
+                            Text(viewModel.avatarUrl == nil ? "Add group photo" : "Change group photo")
+                        }
+                        .disabled(viewModel.isBusy)
+                    }
+                    .onChange(of: pickedPhoto) { _, item in
+                        guard let item else { return }
+                        pickedPhoto = nil
+                        Task {
+                            if let data = try? await item.loadTransferable(type: Data.self) {
+                                await viewModel.setPhoto(data)
+                            }
+                        }
+                    }
                     TextField("Chat name", text: $viewModel.nameInput)
                     Button("Save") { Task { await viewModel.rename() } }
                         .disabled(

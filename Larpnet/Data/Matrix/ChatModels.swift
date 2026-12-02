@@ -53,6 +53,26 @@ struct ChatMessage: Identifiable, Sendable, Hashable {
     let isUndecryptable: Bool
     /// Set for an `m.image` message; `body` is then its caption (usually empty).
     var image: ChatImage? = nil
+    /// The message this one replies to (Matrix `m.in_reply_to`), shown quoted above the text.
+    var replyTo: ChatReplyPreview? = nil
+    /// Emoji reactions (`m.reaction`), in the order the SDK reports them.
+    var reactions: [ChatReaction] = []
+}
+
+/// The quoted message above a reply. `body` is a one-line preview; nil `senderName` while the
+/// SDK is still fetching the original.
+struct ChatReplyPreview: Sendable, Hashable {
+    let eventId: String
+    let senderName: String?
+    let body: String
+}
+
+/// One emoji under a message: how many people used it and whether you did (tapping toggles yours).
+struct ChatReaction: Sendable, Hashable, Identifiable {
+    let key: String
+    let count: Int
+    let mine: Bool
+    var id: String { key }
 }
 
 /// An image message's media, display-ready -- loaded via `MatrixClientStore.chatImage(_:)`.
