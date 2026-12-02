@@ -507,7 +507,7 @@ final class MatrixClientStore {
         // their bare mxid localpart whenever they haven't set a Matrix displayname yet (the
         // common case for anyone who's never opened chat themselves), instead of the full name
         // the room list already knows how to show.
-        let handle = ChatTimelineHandle(timeline: timeline) { [weak self] userId, fallbackDisplayName in
+        let handle = ChatTimelineHandle(timeline: timeline, ownUserId: try? client.userId()) { [weak self] userId, fallbackDisplayName in
             self?.resolvedName(userId: userId, fallbackDisplayName: fallbackDisplayName) ?? (fallbackDisplayName ?? userId)
         }
         await handle.start()
@@ -540,6 +540,30 @@ final class MatrixClientStore {
             roomId: roomId, rawName: room.rawName() ?? "", isGroup: members.count != 1, members: members,
             avatarUrl: room.avatarUrl()
         )
+    }
+
+    /// Group photo: uploads `jpeg` as the room avatar (`m.room.avatar`).
+    func setRoomAvatar(roomId: String, jpeg: Data, width: Int, height: Int) async throws {
+        let client = try await ensureClient()
+        guard let room = try client.getRoom(roomId: roomId) else { throw MatrixError.roomNotFound }
+        let info = ImageInfo(
+            height: UInt64(height), width: UInt64(width), mimetype: "image/jpeg", size: UInt64(jpeg.count),
+            thumbnailInfo: nil, thumbnailSource: nil, blurhash: nil, isAnimated: false
+        )
+        try await room.uploadAvatar(mimeType: "image/jpeg", data: jpeg, mediaInfo: info)
+    }
+
+    /// A new encrypted group conversation with `nicknames` (Friendica nicknames) invited. Not a
+    /// DM (`isDirect: false`), so it never shows up as someone's 1:1 chat.
+    func createGroupRoom(name: String?, nicknames: [String]) async throws -> String {
+        let client = try await ensureClient()
+        guard let serverName else { throw MatrixError.malformedIdentity }
+        let trimmed = name?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return try await client.createRoom(request: CreateRoomParameters(
+            name: trimmed?.isEmpty == false ? trimmed : nil, isEncrypted: true, isDirect: false,
+            visibility: .private, preset: .privateChat,
+            invite: nicknames.map { "@\($0.lowercased()):\(serverName)" }
+        ))
     }
 
     func renameRoom(roomId: String, name: String) async throws {
@@ -1241,8 +1265,11 @@ final class ChatTimelineHandle {
     private let continuation: AsyncStream<[ChatMessage]>.Continuation
     let messages: AsyncStream<[ChatMessage]>
 
-    init(timeline: Timeline, resolveDisplayName: @escaping (String, String?) -> String) {
+    private let ownUserId: String?
+
+    init(timeline: Timeline, ownUserId: String?, resolveDisplayName: @escaping (String, String?) -> String) {
         self.timeline = timeline
+        self.ownUserId = ownUserId
         self.resolveDisplayName = resolveDisplayName
         var continuation: AsyncStream<[ChatMessage]>.Continuation!
         self.messages = AsyncStream { continuation = $0 }
@@ -1283,6 +1310,16 @@ final class ChatTimelineHandle {
 
     func send(text: String) async throws {
         _ = try await timeline.send(msg: messageEventContentFromMarkdown(md: text))
+    }
+
+    /// A reply to `eventId` (`m.in_reply_to`); other Matrix clients show it quoted too.
+    func sendReply(text: String, to eventId: String) async throws {
+        _ = try await timeline.sendReply(msg: messageEventContentFromMarkdown(md: text), eventId: eventId)
+    }
+
+    /// Adds `key` (an emoji) to the message, or takes yours back if you already reacted with it.
+    func toggleReaction(eventId: String, key: String) async throws {
+        _ = try await timeline.toggleReaction(itemId: .eventId(eventId: eventId), key: key)
     }
 
     /// Sends an already-encoded JPEG as `m.image`. The SDK uploads it (encrypted, in an
@@ -1351,6 +1388,13 @@ final class ChatTimelineHandle {
         case .redacted: return nil
         default: return nil
         }
+        let replyTo = msgLike.inReplyTo.map(replyPreview(from:))
+        let reactions = msgLike.reactions.map { reaction in
+            ChatReaction(
+                key: reaction.key, count: reaction.senders.count,
+                mine: ownUserId.map { own in reaction.senders.contains { $0.senderId == own } } ?? false
+            )
+        }
         var sdkDisplayName: String?
         var avatarUrl: String?
         if case .ready(let displayName, _, let profileAvatarUrl, _, _) = event.senderProfile {
@@ -1365,7 +1409,30 @@ final class ChatTimelineHandle {
             senderDisplayName: event.isOwn ? nil : resolveDisplayName(event.sender, sdkDisplayName),
             senderAvatarUrl: event.isOwn ? nil : avatarUrl,
             isUndecryptable: isUndecryptable,
-            image: image
+            image: image,
+            replyTo: replyTo,
+            reactions: reactions
+        )
+    }
+
+    private func replyPreview(from details: InReplyToDetails) -> ChatReplyPreview {
+        guard case .ready(let content, let sender, let senderProfile, _, _) = details.event() else {
+            return ChatReplyPreview(eventId: details.eventId(), senderName: nil, body: "…")
+        }
+        var profileName: String?
+        if case .ready(let displayName, _, _, _, _) = senderProfile, displayName?.isEmpty == false {
+            profileName = displayName
+        }
+        var body = ""
+        if case .msgLike(let msgLike) = content, case .message(let message) = msgLike.kind {
+            switch message.msgType {
+            case .image: body = String(localized: "📷 Photo")
+            default: body = message.body
+            }
+        }
+        let firstLine = body.split(separator: "\n", omittingEmptySubsequences: true).first.map(String.init) ?? body
+        return ChatReplyPreview(
+            eventId: details.eventId(), senderName: resolveDisplayName(sender, profileName), body: firstLine
         )
     }
 }

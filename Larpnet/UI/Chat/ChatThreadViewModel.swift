@@ -38,6 +38,8 @@ final class ChatThreadViewModel {
     private(set) var isSending = false
     var draft: String = ""
     var errorMessage: String?
+    /// The message the next send replies to (chosen from a message's long-press menu).
+    var replyingTo: ChatMessage?
 
     /// No room to send into at all (as opposed to a room that loaded fine but a later `send()`
     /// failed) -- `ChatThreadView` uses this to show a clear failure state and hide the
@@ -112,9 +114,24 @@ final class ChatThreadViewModel {
         isSending = true
         defer { isSending = false }
         do {
-            try await handle.send(text: draft)
+            if let replyEventId = replyingTo?.eventId {
+                try await handle.sendReply(text: draft, to: replyEventId)
+            } else {
+                try await handle.send(text: draft)
+            }
             draft = ""
+            replyingTo = nil
             errorMessage = nil
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    /// Adds `key` to `message`, or removes yours. Only for messages the server already has.
+    func toggleReaction(_ message: ChatMessage, key: String) async {
+        guard let handle, let eventId = message.eventId else { return }
+        do {
+            try await handle.toggleReaction(eventId: eventId, key: key)
         } catch {
             errorMessage = String(describing: error)
         }

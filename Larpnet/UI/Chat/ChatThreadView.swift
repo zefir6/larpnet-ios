@@ -109,6 +109,9 @@ struct ChatThreadView: View {
             // Hidden rather than just disabled when there's no room to send into at all --
             // a visible-but-grayed composer still reads as "this will work once you type
             // something", which isn't true here.
+            if !viewModel.failedToLoad, let replying = viewModel.replyingTo {
+                replyBar(replying)
+            }
             if !viewModel.failedToLoad {
                 HStack {
                     PhotosPicker(selection: $pickedPhoto, matching: .images) {
@@ -258,14 +261,26 @@ struct ChatThreadView: View {
                 undecryptableNote
             } else {
                 let bubbleColor: Color = isOwn ? Color.accentColor.opacity(0.2) : Color.secondary.opacity(0.15)
-                if let image = message.image {
-                    ChatImageView(image: image, appContainer: appContainer)
-                }
-                if message.image == nil || !message.body.isEmpty {
-                    Text(message.body)
+                Group {
+                    if let image = message.image {
+                        VStack(alignment: isOwn ? .trailing : .leading, spacing: 4) {
+                            if let reply = message.replyTo { replyQuote(reply) }
+                            ChatImageView(image: image, appContainer: appContainer)
+                        }
+                    }
+                    if message.image == nil || !message.body.isEmpty {
+                        VStack(alignment: .leading, spacing: 4) {
+                            if let reply = message.replyTo, message.image == nil { replyQuote(reply) }
+                            Text(message.body)
+                        }
                         .padding(8)
                         .background(bubbleColor, in: RoundedRectangle(cornerRadius: 16))
                         .frame(maxWidth: 280, alignment: isOwn ? .trailing : .leading)
+                    }
+                }
+                .contextMenu { messageMenu(message) }
+                if !message.reactions.isEmpty {
+                    reactionsRow(message)
                 }
             }
             if isLastInCluster {
@@ -276,6 +291,102 @@ struct ChatThreadView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: isOwn ? .trailing : .leading)
+    }
+
+    private static let quickReactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"]
+
+    /// Long-press menu: quick reactions (two rows of three), reply, copy.
+    @ViewBuilder
+    private func messageMenu(_ message: ChatMessage) -> some View {
+        if message.eventId != nil {
+            ControlGroup {
+                ForEach(Self.quickReactions.prefix(3), id: \.self) { key in
+                    Button(key) { Task { await viewModel.toggleReaction(message, key: key) } }
+                }
+            }
+            .controlGroupStyle(.compactMenu)
+            ControlGroup {
+                ForEach(Self.quickReactions.suffix(3), id: \.self) { key in
+                    Button(key) { Task { await viewModel.toggleReaction(message, key: key) } }
+                }
+            }
+            .controlGroupStyle(.compactMenu)
+            Button {
+                viewModel.replyingTo = message
+            } label: {
+                Label("Reply", systemImage: "arrowshape.turn.up.left")
+            }
+        }
+        if !message.body.isEmpty {
+            Button {
+                UIPasteboard.general.string = message.body
+            } label: {
+                Label("Copy", systemImage: "doc.on.doc")
+            }
+        }
+    }
+
+    /// The quoted original above a reply's text.
+    private func replyQuote(_ reply: ChatReplyPreview) -> some View {
+        HStack(spacing: 6) {
+            RoundedRectangle(cornerRadius: 1.5).fill(LarpnetTheme.accent).frame(width: 3)
+            VStack(alignment: .leading, spacing: 1) {
+                if let senderName = reply.senderName {
+                    Text(senderName).font(.caption.weight(.semibold)).foregroundStyle(LarpnetTheme.accent)
+                }
+                Text(reply.body).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    /// Emoji chips under a message; yours are highlighted, tapping one toggles yours.
+    private func reactionsRow(_ message: ChatMessage) -> some View {
+        HStack(spacing: 4) {
+            ForEach(message.reactions) { reaction in
+                Button {
+                    Task { await viewModel.toggleReaction(message, key: reaction.key) }
+                } label: {
+                    HStack(spacing: 2) {
+                        Text(reaction.key)
+                        if reaction.count > 1 {
+                            Text("\(reaction.count)").font(.caption2.weight(.medium))
+                        }
+                    }
+                    .font(.footnote)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(
+                        reaction.mine ? LarpnetTheme.accent.opacity(0.25) : Color.secondary.opacity(0.12),
+                        in: Capsule()
+                    )
+                    .overlay(Capsule().strokeBorder(reaction.mine ? LarpnetTheme.accent : .clear, lineWidth: 1))
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+
+    /// Above the composer while replying: who and what, with a button to cancel.
+    private func replyBar(_ message: ChatMessage) -> some View {
+        HStack(spacing: 8) {
+            RoundedRectangle(cornerRadius: 1.5).fill(LarpnetTheme.accent).frame(width: 3, height: 32)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(message.isOwn ? String(localized: "Replying to yourself") : String(localized: "Replying to \(message.senderDisplayName ?? "")"))
+                    .font(.caption.weight(.semibold))
+                Text(message.image != nil && message.body.isEmpty ? String(localized: "📷 Photo") : message.body)
+                    .font(.caption).foregroundStyle(.secondary).lineLimit(1)
+            }
+            Spacer()
+            Button {
+                viewModel.replyingTo = nil
+            } label: {
+                Image(systemName: "xmark.circle.fill").foregroundStyle(.secondary)
+            }
+            .accessibilityLabel("Cancel reply")
+        }
+        .padding(.horizontal)
+        .padding(.top, 6)
     }
 
     /// Deliberately not a colored bubble like a real message -- a plain inline note (small,

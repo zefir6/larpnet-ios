@@ -227,8 +227,9 @@ struct RootView: View {
                     }
                 }
             case .directory:
-                DirectoryView(
-                    appContainer: appContainer,
+                // People: everyone, your follows/followers, friends of friends, requests.
+                ContactsView(
+                    appContainer: appContainer, filters: ContactsViewModel.Filter.people,
                     onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) }
                 )
                 .navigationTitle("Directory")
@@ -493,6 +494,15 @@ struct RootView: View {
                             onEnterMatrixAddress: { address in
                                 path.wrappedValue.removeLast()
                                 path.wrappedValue.append(.chatThread(.matrixId(address)))
+                            },
+                            onCreateGroup: { name, accounts in
+                                let roomId = try await appContainer.matrixClientStore.createGroupRoom(
+                                    name: name, nicknames: accounts.map(\.username)
+                                )
+                                let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+                                let title = trimmed.isEmpty ? accounts.map(\.displayName).joined(separator: ", ") : trimmed
+                                path.wrappedValue.removeLast()
+                                path.wrappedValue.append(.chatThread(.room(id: roomId, name: title)))
                             }
                         )
                     case .chatThread(let target):

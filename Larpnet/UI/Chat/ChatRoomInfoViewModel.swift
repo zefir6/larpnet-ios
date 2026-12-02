@@ -17,6 +17,8 @@ final class ChatRoomInfoViewModel {
     /// When a timed mute ends; nil when permanent or not muted.
     private(set) var mutedUntil: Date?
     var nameInput = ""
+    /// The group's `mxc://` photo, nil when it has none.
+    private(set) var avatarUrl: String?
     var errorMessage: String?
 
     let roomId: String
@@ -36,6 +38,7 @@ final class ChatRoomInfoViewModel {
             isGroup = info.isGroup
             rawName = info.rawName
             nameInput = info.rawName
+            avatarUrl = info.avatarUrl
             (muted, mutedUntil) = await appContainer.matrixClientStore.muteState(roomId: roomId)
             errorMessage = nil
         } catch {
@@ -52,6 +55,28 @@ final class ChatRoomInfoViewModel {
             try await appContainer.matrixClientStore.renameRoom(roomId: roomId, name: trimmed)
             rawName = trimmed
             errorMessage = nil
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    /// Group photo: re-encoded like any upload (sRGB JPEG, here at most 1024 px), then set as
+    /// the room avatar. Reloads to show it.
+    func setPhoto(_ data: Data) async {
+        guard let encoded = UploadImageEncoder.jpeg(from: data, maxSide: 1024) else {
+            errorMessage = String(localized: "Couldn't read that photo.")
+            return
+        }
+        isBusy = true
+        defer { isBusy = false }
+        do {
+            try await appContainer.matrixClientStore.setRoomAvatar(
+                roomId: roomId, jpeg: encoded.jpeg, width: Int(encoded.size.width), height: Int(encoded.size.height)
+            )
+            errorMessage = nil
+            // The room's avatar comes back with the next sync, a moment after the upload.
+            try? await Task.sleep(for: .seconds(2))
+            await load()
         } catch {
             errorMessage = String(describing: error)
         }
