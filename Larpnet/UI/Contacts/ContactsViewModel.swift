@@ -10,18 +10,30 @@ import Foundation
 @Observable
 final class ContactsViewModel {
     enum Filter: String, CaseIterable, Identifiable {
-        case requests, following, followers, notFollowingBack
+        /// The local directory (everyone on Larpnet but you).
+        case everyone
+        case following, followers
+        /// Followed by the people you follow, and not by you yet.
+        case suggested
+        case requests, notFollowingBack
 
         var id: String { rawValue }
 
         var label: String {
             switch self {
+            case .everyone: String(localized: "Everyone")
             case .requests: String(localized: "Requests")
             case .following: String(localized: "Following")
             case .followers: String(localized: "Followers")
+            case .suggested: String(localized: "Friends of friends")
             case .notFollowingBack: String(localized: "Not following back")
             }
         }
+
+        /// The Users tab: everything, everyone first.
+        static let people: [Filter] = [.everyone, .following, .followers, .suggested, .requests, .notFollowingBack]
+        /// The Contacts screen (More): your own connections, requests first.
+        static let contacts: [Filter] = [.requests, .following, .followers, .notFollowingBack]
     }
 
     private struct SegmentState {
@@ -32,24 +44,43 @@ final class ContactsViewModel {
         var loadedOnce = false
     }
 
-    var selectedFilter: Filter = .requests
+    var selectedFilter: Filter
     private(set) var relationshipsByAccountId: [String: Relationship] = [:]
+    /// For "Friends of friends": who among the people you follow follows each suggestion.
+    private(set) var suggestedVia: [String: [String]] = [:]
+    /// Pending follow requests, loaded up front so the Users tab shows the Requests chip only
+    /// when there are any.
+    private(set) var requestCount = 0
     var errorMessage: String?
 
     private let appContainer: AppContainer
     private var segments: [Filter: SegmentState] = [:]
 
-    init(appContainer: AppContainer) {
+    init(appContainer: AppContainer, initialFilter: Filter = .requests) {
         self.appContainer = appContainer
+        self.selectedFilter = initialFilter
     }
 
     var accounts: [Account] {
+        let own = appContainer.currentAccountStore.accountId
+        let list: [Account]
         switch selectedFilter {
         case .notFollowingBack:
-            return (segments[.followers]?.accounts ?? [])
+            list = (segments[.followers]?.accounts ?? [])
                 .filter { relationshipsByAccountId[$0.id]?.following != true }
         default:
-            return segments[selectedFilter]?.accounts ?? []
+            list = segments[selectedFilter]?.accounts ?? []
+        }
+        // You aren't someone to find or follow.
+        return list.filter { $0.id != own }
+    }
+
+    func loadRequestCount() async {
+        guard let api = try? appContainer.friendicaAPI(),
+              let page = try? await api.followRequests(maxId: nil) else { return }
+        requestCount = page.items.count
+        if segments[.requests]?.loadedOnce != true {
+            segments[.requests] = SegmentState(accounts: page.items, nextMaxId: page.nextMaxId, loadedOnce: true)
         }
     }
 
@@ -104,6 +135,13 @@ final class ContactsViewModel {
 
     private func page(for filter: Filter, api: FriendicaAPIClient, maxId: String?) async throws -> Page<Account> {
         switch filter {
+        case .everyone:
+            // The directory pages by offset, not max_id: the offset rides in `nextMaxId`.
+            let offset = Int(maxId ?? "") ?? 0
+            let items = try await api.directory(offset: offset, limit: 40)
+            return Page(items: items, nextMaxId: items.count < 40 ? nil : String(offset + items.count), prevMinId: nil)
+        case .suggested:
+            return Page(items: try await friendsOfFriends(api: api), nextMaxId: nil, prevMinId: nil)
         case .requests:
             return try await api.followRequests(maxId: maxId)
         case .following:
@@ -119,9 +157,46 @@ final class ContactsViewModel {
         }
     }
 
+    /// Who the people you follow follow, that you don't follow yet, most-followed first.
+    /// Looks at up to 25 of your follows (one request each, run together).
+    private func friendsOfFriends(api: FriendicaAPIClient) async throws -> [Account] {
+        guard let own = appContainer.currentAccountStore.accountId else { return [] }
+        var following: [Account] = []
+        var maxId: String?
+        repeat {
+            let page = try await api.following(id: own, maxId: maxId)
+            following.append(contentsOf: page.items)
+            maxId = page.nextMaxId
+        } while maxId != nil && following.count < 200
+        let followingIds = Set(following.map(\.id))
+        let sample = Array(following.filter { !$0.acct.contains("@") }.prefix(25))
+        let theirs = await withTaskGroup(of: (Account, [Account]).self) { group in
+            for friend in sample {
+                group.addTask { (friend, (try? await api.following(id: friend.id, maxId: nil).items) ?? []) }
+            }
+            var all: [(Account, [Account])] = []
+            for await result in group { all.append(result) }
+            return all
+        }
+        var candidates: [String: Account] = [:]
+        var via: [String: [String]] = [:]
+        for (friend, accounts) in theirs {
+            for account in accounts where account.id != own && !followingIds.contains(account.id) {
+                candidates[account.id] = account
+                via[account.id, default: []].append(friend.displayName.isEmpty ? friend.username : friend.displayName)
+            }
+        }
+        suggestedVia = via
+        return candidates.values.sorted {
+            let (a, b) = (via[$0.id]?.count ?? 0, via[$1.id]?.count ?? 0)
+            return a != b ? a > b : $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending
+        }
+    }
+
     func unfollow(_ account: Account) {
         segments[.following]?.accounts.removeAll { $0.id == account.id }
         relationshipsByAccountId[account.id]?.following = false
+        relationshipsByAccountId[account.id]?.requested = false
         Task {
             guard let api = try? appContainer.friendicaAPI() else { return }
             _ = try? await api.unfollow(id: account.id)
@@ -163,5 +238,6 @@ final class ContactsViewModel {
 
     private func removeRequest(_ account: Account) {
         segments[.requests]?.accounts.removeAll { $0.id == account.id }
+        requestCount = max(0, requestCount - 1)
     }
 }

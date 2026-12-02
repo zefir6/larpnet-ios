@@ -74,6 +74,8 @@ final class ChatRoomInfoViewModel {
                 roomId: roomId, jpeg: encoded.jpeg, width: Int(encoded.size.width), height: Int(encoded.size.height)
             )
             errorMessage = nil
+            // The room's avatar comes back with the next sync, a moment after the upload.
+            try? await Task.sleep(for: .seconds(2))
             await load()
         } catch {
             errorMessage = String(describing: error)
