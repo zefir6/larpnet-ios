@@ -1660,6 +1660,16 @@
         }
       }
     },
+    "Followed by %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwują: %@"
+          }
+        }
+      }
+    },
     "Followed threads": {
       "localizations": {
         "pl": {
@@ -1726,6 +1736,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dla kogoś z innego serwera Matrix."
+          }
+        }
+      }
+    },
+    "Friends of friends": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Znajomi znajomych"
           }
         }
       }
@@ -2446,6 +2466,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "W Twoich wpisach nie ma jeszcze zdjęć ani filmów."
+          }
+        }
+      }
+    },
+    "No suggestions yet. Follow a few people first.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na razie brak propozycji. Najpierw zaobserwuj kilka osób."
           }
         }
       }

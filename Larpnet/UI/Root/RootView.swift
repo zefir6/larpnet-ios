@@ -227,8 +227,9 @@ struct RootView: View {
                     }
                 }
             case .directory:
-                DirectoryView(
-                    appContainer: appContainer,
+                // People: everyone, your follows/followers, friends of friends, requests.
+                ContactsView(
+                    appContainer: appContainer, filters: ContactsViewModel.Filter.people,
                     onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) }
                 )
                 .navigationTitle("Directory")
