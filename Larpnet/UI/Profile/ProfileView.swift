@@ -18,6 +18,7 @@ struct ProfileView: View {
     let onOpenHashtag: (String) -> Void
     let onOpenAlbums: () -> Void
     let onOpenChat: (String) -> Void
+    let onOpenContacts: (String, ProfileContactsTab) -> Void
 
     init(
         accountId: String?, appContainer: AppContainer,
@@ -27,7 +28,8 @@ struct ProfileView: View {
         onEditProfile: @escaping () -> Void,
         onOpenHashtag: @escaping (String) -> Void = { _ in },
         onOpenAlbums: @escaping () -> Void = {},
-        onOpenChat: @escaping (String) -> Void = { _ in }
+        onOpenChat: @escaping (String) -> Void = { _ in },
+        onOpenContacts: @escaping (String, ProfileContactsTab) -> Void = { _, _ in }
     ) {
         _viewModel = State(initialValue: ProfileViewModel(accountId: accountId, appContainer: appContainer))
         self.appContainer = appContainer
@@ -38,6 +40,7 @@ struct ProfileView: View {
         self.onOpenHashtag = onOpenHashtag
         self.onOpenAlbums = onOpenAlbums
         self.onOpenChat = onOpenChat
+        self.onOpenContacts = onOpenContacts
     }
 
     var body: some View {
@@ -60,13 +63,35 @@ struct ProfileView: View {
                     }
                     HTMLContentView(html: account.note)
                         .font(.subheadline)
+                    if let fields = viewModel.details?.fields, !fields.isEmpty {
+                        ProfileDetailsSection(fields: fields)
+                            .padding(.top, 4)
+                    }
+                    // Followers/following open the contact lists (web: the profile's "Kontakty"
+                    // tab), unless the person hides their contacts.
+                    let contactsVisible = viewModel.details?.contactsVisible ?? true
                     HStack(spacing: 16) {
                         Text("\(account.statusesCount) posts")
-                        Text("\(account.followersCount) followers")
-                        Text("\(account.followingCount) following")
+                        if contactsVisible {
+                            Button { onOpenContacts(account.id, .followers) } label: {
+                                Text("\(account.followersCount) followers")
+                            }
+                            Button { onOpenContacts(account.id, .following) } label: {
+                                Text("\(account.followingCount) following")
+                            }
+                        } else {
+                            Text("\(account.followersCount) followers")
+                            Text("\(account.followingCount) following")
+                        }
                     }
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .buttonStyle(.plain)
+                    if !contactsVisible {
+                        Text("Contacts hidden")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
 
                     if viewModel.isOwnProfile {
                         HStack {
@@ -173,6 +198,25 @@ struct ProfileView: View {
                 }
             }
         )
+    }
+}
+
+/// Birthday, location, homepage, custom fields... -- the web profile's "Profil" tab.
+private struct ProfileDetailsSection: View {
+    let fields: [ProfileDetails.Field]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(Array(fields.enumerated()), id: \.offset) { _, field in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(verbatim: field.name)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    HTMLContentView(html: field.value)
+                        .font(.subheadline)
+                }
+            }
+        }
     }
 }
 

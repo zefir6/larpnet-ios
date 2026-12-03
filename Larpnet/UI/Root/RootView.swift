@@ -295,7 +295,8 @@ struct RootView: View {
                     onReply: { composeContext = ComposeContext(replyToId: $0.id) },
                     onEditProfile: { path.wrappedValue.append(.editProfile) },
                     onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) },
-                    onOpenAlbums: { path.wrappedValue.append(.destination(.albums)) }
+                    onOpenAlbums: { path.wrappedValue.append(.destination(.albums)) },
+                    onOpenContacts: { path.wrappedValue.append(.profileContacts(accountId: $0, tab: $1)) }
                 )
             case .albums:
                 AlbumsView(
@@ -433,7 +434,8 @@ struct RootView: View {
                 onEditProfile: { path.wrappedValue.append(.editProfile) },
                 onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) },
                 onOpenAlbums: { path.wrappedValue.append(.destination(.albums)) },
-                onOpenChat: { path.wrappedValue.append(.chatThread(.nickname($0))) }
+                onOpenChat: { path.wrappedValue.append(.chatThread(.nickname($0))) },
+                onOpenContacts: { path.wrappedValue.append(.profileContacts(accountId: $0, tab: $1)) }
             )
         case .hashtag(let tag):
             TimelineView(
@@ -477,7 +479,13 @@ struct RootView: View {
                             onEditProfile: { path.wrappedValue.append(.editProfile) },
                             onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) },
                             onOpenAlbums: { path.wrappedValue.append(.destination(.albums)) },
-                            onOpenChat: { path.wrappedValue.append(.chatThread(.nickname($0))) }
+                            onOpenChat: { path.wrappedValue.append(.chatThread(.nickname($0))) },
+                            onOpenContacts: { path.wrappedValue.append(.profileContacts(accountId: $0, tab: $1)) }
+                        )
+                    case .profileContacts(let accountId, let tab):
+                        ProfileContactsView(
+                            accountId: accountId, tab: tab, appContainer: appContainer,
+                            onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) }
                         )
                     case .editProfile:
                         EditProfileView(appContainer: appContainer, onSaved: {})
