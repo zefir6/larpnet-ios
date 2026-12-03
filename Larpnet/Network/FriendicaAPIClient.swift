@@ -110,6 +110,12 @@ final class FriendicaAPIClient: Sendable {
         return try await sendPaged(path: "api/v1/accounts/\(id)/following", query: query)
     }
 
+    /// Larpnet: birthday, location, homepage, custom fields... and whether the person's contacts
+    /// are visible (`LarpnetProfile.php`).
+    func profileDetails(id: String) async throws -> ProfileDetails {
+        try await send(path: "api/v1/larpnet/accounts/\(id)/profile")
+    }
+
     /// Pending incoming follow requests -- people who want to follow this (locked) account.
     /// Friendica implements the standard Mastodon `follow_requests` endpoints
     /// (`src/Module/Api/Mastodon/FollowRequests.php`); returns plain `Account`s, Link-header paged.

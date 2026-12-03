@@ -1160,6 +1160,16 @@
         }
       }
     },
+    "Contacts hidden": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakty ukryte"
+          }
+        }
+      }
+    },
     "Content warning": {
       "localizations": {
         "pl": {
@@ -2476,6 +2486,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Na razie brak propozycji. Najpierw zaobserwuj kilka osób."
+          }
+        }
+      }
+    },
+    "Nobody here yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikogo tu jeszcze nie ma."
           }
         }
       }

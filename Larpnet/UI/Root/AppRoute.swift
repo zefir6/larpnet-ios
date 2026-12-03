@@ -8,6 +8,8 @@ import Foundation
 enum AppRoute: Hashable {
     case thread(statusId: String)
     case profile(accountId: String?)
+    /// A profile's followers and following, from the counts on the profile.
+    case profileContacts(accountId: String, tab: ProfileContactsTab)
     case editProfile
     case search
     case messages
