@@ -1,0 +1,16 @@
+name: Release notes check
+
+on:
+  pull_request:
+    branches: [test, main]
+
+permissions:
+  contents: read
+
+jobs:
+  whatsnew:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Release notes name the current version
+        run: ./scripts/check-whatsnew.sh

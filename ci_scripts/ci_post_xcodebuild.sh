@@ -19,6 +19,11 @@
 # `build` action and a later `archive` action in the same workflow show up
 # as two distinct checks rather than one overwriting the other.
 #
+# The description ends with "build <CI_BUILD_NUMBER>". .github/workflows/promote.yml and
+# appstore.yml react to these statuses, and appstore.yml parses that number to pick the exact
+# App Store Connect build: dev, test and main all upload builds with the same version string, so
+# the version alone can't tell them apart. Keep the "build <n>" suffix if you change the text.
+#
 # Requires a GitHub personal access token with "Commit statuses: write"
 # (fine-grained, scoped to this repo) or the classic `repo:status` scope,
 # stored as a SECRET environment variable named GITHUB_STATUS_TOKEN in this
@@ -45,10 +50,10 @@ fi
 
 if [ "${CI_XCODEBUILD_EXIT_CODE:-1}" = "0" ]; then
   STATE="success"
-  DESCRIPTION="Xcode Cloud ${CI_XCODEBUILD_ACTION:-build} succeeded"
+  DESCRIPTION="Xcode Cloud ${CI_XCODEBUILD_ACTION:-build} succeeded, build ${CI_BUILD_NUMBER:-?}"
 else
   STATE="failure"
-  DESCRIPTION="Xcode Cloud ${CI_XCODEBUILD_ACTION:-build} failed (exit ${CI_XCODEBUILD_EXIT_CODE:-?})"
+  DESCRIPTION="Xcode Cloud ${CI_XCODEBUILD_ACTION:-build} failed (exit ${CI_XCODEBUILD_EXIT_CODE:-?}), build ${CI_BUILD_NUMBER:-?}"
 fi
 
 curl -sS -o /dev/null -X POST \
