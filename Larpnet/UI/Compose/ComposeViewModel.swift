@@ -245,8 +245,9 @@ final class ComposeViewModel {
         do {
             let api = try appContainer.friendicaAPI()
             let body = textToPublish
+            let posted: Status
             if isCustomAudience {
-                _ = try await api.postStatusWithACL(
+                posted = try await api.postStatusWithACL(
                     status: body,
                     title: isSpoilerEnabled ? spoilerText : nil,
                     inReplyToId: replyToId,
@@ -254,7 +255,7 @@ final class ComposeViewModel {
                     circleIds: Array(selectedCircleIds)
                 )
             } else {
-                _ = try await api.postStatus(
+                posted = try await api.postStatus(
                     status: body,
                     inReplyToId: replyToId,
                     visibility: visibility,
@@ -267,6 +268,7 @@ final class ComposeViewModel {
                 )
             }
             for tag in tagsToPublish { appContainer.recentTagsStore.recordUsed(tag) }
+            NotificationCenter.default.post(name: .larpnetStatusPosted, object: posted)
             return true
         } catch {
             errorMessage = String(describing: error)
