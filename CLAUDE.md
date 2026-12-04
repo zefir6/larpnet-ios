@@ -6,15 +6,18 @@
 and `LarpnetNotificationServiceExtension`; they must match) -- follow **one** version line that only
 ever goes up, shared by internal TestFlight builds and App Store releases:
 
-- Every push/merge to `test` (Xcode Cloud's internal-testing track): bump the minor component of
+- Every merge to `dev` (the internal-testing track): bump the minor component of
   `MARKETING_VERSION` (e.g. 1.34 -> 1.35), so every internal build carries its own distinct
   version. Also bump `CURRENT_PROJECT_VERSION` by 1 to keep local builds distinct, but note that
   **Xcode Cloud assigns the build number itself** (its own running counter -- e.g. builds 42/43
   for version 1.34), so the build number App Store Connect/TestFlight shows never comes from
   `project.yml`; only the version does. Run `xcodegen generate` afterward to regenerate the
   gitignored `Larpnet.xcodeproj` with the new values.
-- An App Store release off `main` ships **whatever version `test` is already at** -- never
-  renumber for a release, and never compute "next minor past what's live on the App Store".
+- `test` (external TestFlight) and `main` (App Store) ship **whatever version `dev` is already
+  at** -- never renumber for a promotion, and never compute "next minor past what's live on the
+  App Store".
+- Once a version is live on the App Store, Apple closes it: no more uploads with that version.
+  The dev bump rule keeps dev past it; if a dev build is ever rejected for this, bump again.
 
 Never decrease either number, and never reuse a version number that was already uploaded. This
 rule exists because of 2026-10-14: a release was renumbered to "next past the live App Store
@@ -25,6 +28,32 @@ branches to 1.34 (36).
 **Server-side chat version gate:** friendica-larpnet's `larpnet_matrix_outdated_app_min_version()`
 rejects chat login from iOS builds in the range [1.8, 1.31) -- old builds from before standard
 encryption mode. Never number a build inside 1.8-1.30 again, or chat will refuse to log it in.
+
+## Branches and releases
+
+Three tracks, each releasing automatically when Xcode Cloud finishes an archive:
+
+| Branch | Xcode Cloud workflow | Build goes to |
+|---|---|---|
+| `dev` | Larpnet \| Dev | TestFlight internal group |
+| `test` | Larpnet \| Test | TestFlight external group (Beta App Review) |
+| `main` | Larpnet \| Default | App Store review, released automatically after approval |
+
+- Feature PRs target **`dev`**. Bump the version in the PR (see Versioning).
+- `.github/workflows/promote.yml`: a green dev archive is merged into `test` automatically (if
+  the release notes check passes). A green test archive opens or refreshes a `test -> main` PR.
+  **Merging to main needs the user's OK.**
+- `.github/workflows/appstore.yml` + `scripts/asc_submit.py`: a green main archive is submitted
+  for App Store review (any older submission still waiting is cancelled and replaced). Manual
+  run: Actions -> App Store -> Run workflow with the Xcode Cloud build number (dry run by default).
+- Both workflows react to the `xcode-cloud/<workflow>/archive` commit statuses that
+  `ci_scripts/ci_post_xcodebuild.sh` posts, and `status` workflows always run from `main`'s copy
+  of the file. Changes to them only take effect once they reach main.
+- **Release notes:** `TestFlight/WhatToTest.pl.txt` and `WhatToTest.en-US.txt` are the single
+  source. Xcode Cloud attaches them to every TestFlight upload, and asc_submit.py copies them into
+  the App Store "What's New". The first line must name the current version (`Co nowego w 1.72:` /
+  `What's new in 1.72:`); `scripts/check-whatsnew.sh` enforces it. Update both files in the same PR
+  that bumps the version, written for users, not as a commit log.
 
 ## Test account credentials
 

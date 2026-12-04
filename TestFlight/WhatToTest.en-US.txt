@@ -1,0 +1,5 @@
+What's new in 1.72:
+- Profile: tap "Followers" or "Following" to see that person's contacts
+- Profiles show more: birthday, location, website, Matrix, tags and custom fields
+- After hiding a post you can undo it; hidden posts are in Settings → Hidden posts
+- Chat: conversation invites open as invites instead of an empty chat
