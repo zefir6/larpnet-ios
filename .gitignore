@@ -18,3 +18,6 @@ xcuserdata/
 # LARPNET_TEST_USERNAME/LARPNET_TEST_PASSWORD env vars). Confirmed never committed -- keep it
 # that way.
 LarpnetUITests/TestServerSeedUITests.swift
+
+# Python bytecode from scripts/
+__pycache__/
