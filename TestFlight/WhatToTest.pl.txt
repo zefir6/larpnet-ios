@@ -1,0 +1,5 @@
+Co nowego w 1.72:
+- Profil: dotknij „Obserwujący” lub „Obserwowani”, żeby zobaczyć kontakty tej osoby
+- Profil pokazuje więcej informacji: urodziny, miejscowość, stronę www, Matrix, tagi i własne pola
+- Po ukryciu wpisu pojawia się „Cofnij”, a ukryte wpisy znajdziesz w Ustawieniach → Ukryte wpisy
+- Czat: zaproszenia do rozmów otwierają się jako zaproszenia, a nie pusta rozmowa

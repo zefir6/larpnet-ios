@@ -1,0 +1,113 @@
+name: Promote
+
+# Moves a green build one track forward:
+#   dev  archive succeeded -> merge dev into test (external TestFlight), automatically
+#   test archive succeeded -> open/refresh a test -> main PR (App Store); a human merges it
+#
+# Triggered by the commit statuses ci_scripts/ci_post_xcodebuild.sh posts from Xcode Cloud
+# ("xcode-cloud/<workflow>/archive"). Those come from a personal access token, so they do trigger
+# workflows. `status` workflows always run from the default branch (main), so changes to this
+# file only take effect once they reach main.
+#
+# PRs opened with GITHUB_TOKEN don't trigger other workflows, so whatsnew-check.yml won't run on
+# them -- the release-notes check runs here instead, before merging or in the PR body.
+
+on:
+  status:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    if: >-
+      github.event.state == 'success' &&
+      startsWith(github.event.context, 'xcode-cloud/') &&
+      endsWith(github.event.context, '/archive')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHA: ${{ github.event.sha }}
+      BRANCHES: ${{ join(github.event.branches.*.name, ' ') }}
+    steps:
+      - name: Which track built this commit
+        id: track
+        run: |
+          # event.branches = branches whose HEAD is this commit. Only act on a build of the
+          # branch's current HEAD, so an older build finishing late never promotes stale code.
+          from=""; to=""
+          for b in $BRANCHES; do
+            case "$b" in
+              dev)  from=dev;  to=test ;;
+              test) from=test; to=main ;;
+            esac
+          done
+          echo "from=$from" >> "$GITHUB_OUTPUT"
+          echo "to=$to" >> "$GITHUB_OUTPUT"
+          echo "Commit $SHA is HEAD of: ${BRANCHES:-nothing}; promoting: ${from:-nothing}${to:+ -> $to}"
+
+      - uses: actions/checkout@v7
+        if: steps.track.outputs.from != ''
+        with:
+          ref: ${{ github.event.sha }}
+
+      - name: Release notes check
+        id: notes
+        if: steps.track.outputs.from != ''
+        run: |
+          if out=$(./scripts/check-whatsnew.sh 2>&1); then ok=true; else ok=false; fi
+          echo "$out"
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          { echo 'out<<EOF'; echo "$out"; echo EOF; } >> "$GITHUB_OUTPUT"
+
+      - name: Open or refresh PR
+        id: pr
+        if: steps.track.outputs.from != ''
+        env:
+          FROM: ${{ steps.track.outputs.from }}
+          TO: ${{ steps.track.outputs.to }}
+          NOTES_OK: ${{ steps.notes.outputs.ok }}
+          NOTES_OUT: ${{ steps.notes.outputs.out }}
+        run: |
+          version=$(sed -n 's/^ *MARKETING_VERSION: "\(.*\)"/\1/p' project.yml | head -n 1)
+          if [ "$TO" = test ]; then
+            title="Release $version to external testers (dev → test)"
+          else
+            title="Release $version to the App Store (test → main)"
+          fi
+          if [ "$NOTES_OK" = true ]; then
+            check="✅ Release notes OK for $version."
+          else
+            check="❌ Release notes check failed -- update TestFlight/WhatToTest.*.txt on dev:"$'\n```\n'"$NOTES_OUT"$'\n```'
+          fi
+          body=$(printf '%s\n\n%s\n\n%s\n\n%s\n' \
+            "Opened automatically by promote.yml after Xcode Cloud built \`$FROM\` at $SHA." \
+            "$check" \
+            "**What's new (en-US)**"$'\n```\n'"$(cat TestFlight/WhatToTest.en-US.txt)"$'\n```' \
+            "$( [ "$TO" = main ] && echo 'Merging this submits the main build for App Store review, released automatically after approval (appstore.yml).' || echo 'Merged automatically when the release notes check passes; test builds go to external TestFlight testers.')")
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --base "$TO" --head "$FROM" --state open --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          else
+            ahead=$(gh api "repos/$GITHUB_REPOSITORY/compare/$TO...$SHA" --jq .ahead_by)
+            if [ "$ahead" = 0 ]; then
+              echo "$TO already contains $SHA; nothing to promote."
+              exit 0
+            fi
+            pr=$(gh pr create --repo "$GITHUB_REPOSITORY" --base "$TO" --head "$FROM" --title "$title" --body "$body" | sed 's#.*/##')
+          fi
+          echo "number=$pr" >> "$GITHUB_OUTPUT"
+          echo "PR #$pr: $title" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Merge dev into test
+        if: steps.track.outputs.to == 'test' && steps.notes.outputs.ok == 'true' && steps.pr.outputs.number != ''
+        run: |
+          # --match-head-commit: refuse if dev moved on since this build; that newer commit's own
+          # build will promote it.
+          gh pr merge "${{ steps.pr.outputs.number }}" --repo "$GITHUB_REPOSITORY" --merge --match-head-commit "$SHA"
+          echo "Merged into test." >> "$GITHUB_STEP_SUMMARY"
