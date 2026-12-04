@@ -8,6 +8,8 @@ import Foundation
 final class ProfileViewModel {
     private(set) var account: Account?
     private(set) var relationship: Relationship?
+    /// Nil until loaded, or when the server is too old for it (then nothing extra shows).
+    private(set) var details: ProfileDetails?
     private(set) var statuses: [Status] = []
     private(set) var isLoading = false
     var errorMessage: String?
@@ -44,6 +46,12 @@ final class ProfileViewModel {
                 appContainer.currentAccountStore.set(resolvedAccount.id)
             }
             account = resolvedAccount
+            // Extra profile data: never fails the screen.
+            Task { [weak self] in
+                if let details = try? await api.profileDetails(id: resolvedAccount.id) {
+                    self?.details = details
+                }
+            }
             let page = try await api.getAccountStatuses(id: resolvedAccount.id)
             statuses = page.items
             nextMaxId = page.nextMaxId

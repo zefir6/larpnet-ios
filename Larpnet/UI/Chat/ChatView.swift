@@ -127,7 +127,16 @@ private struct ChatRoomRow: View {
             MatrixAvatarView(avatarUrl: room.avatarUrl, name: room.name, userId: room.peerUserId, appContainer: appContainer)
             VStack(alignment: .leading, spacing: 2) {
                 Text(room.name).font(.body.weight(hasUnread ? .semibold : .medium)).lineLimit(1)
-                if let preview = room.preview {
+                if room.isInvite {
+                    Group {
+                        if let inviterName = room.inviterName {
+                            Text("\(inviterName) invited you to this conversation")
+                        } else {
+                            Text("Conversation invite")
+                        }
+                    }
+                    .font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                } else if let preview = room.preview {
                     Text(preview).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                 }
             }

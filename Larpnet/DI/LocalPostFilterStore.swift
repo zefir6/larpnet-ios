@@ -26,10 +26,15 @@ final class LocalPostFilterStore {
         ids = Self.parse(tokenStore.stringList(for: key))
     }
 
+    /// The post just hidden/blocked, for the "Post hidden · Undo" message (`RootView`);
+    /// cleared when that message goes away.
+    var justAdded: String?
+
     func add(_ id: String) {
         guard !ids.contains(id) else { return }
         ids.insert(id, at: 0)
         persist()
+        justAdded = id
     }
 
     func remove(_ id: String) {

@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ invited you to this conversation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zaprasza cię do tej rozmowy"
+          }
+        }
+      }
+    },
     "%@ is ready. Switch to it to add a photo and a description.": {
       "localizations": {
         "pl": {
@@ -1160,6 +1170,16 @@
         }
       }
     },
+    "Contacts hidden": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontakty ukryte"
+          }
+        }
+      }
+    },
     "Content warning": {
       "localizations": {
         "pl": {
@@ -1176,6 +1196,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Przejdź do usuwania konta"
+          }
+        }
+      }
+    },
+    "Conversation invite": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproszenie do rozmowy"
           }
         }
       }
@@ -1970,6 +2000,16 @@
         }
       }
     },
+    "Join": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołącz"
+          }
+        }
+      }
+    },
     "Kind of page": {
       "localizations": {
         "pl": {
@@ -2480,6 +2520,16 @@
         }
       }
     },
+    "Nobody here yet.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nikogo tu jeszcze nie ma."
+          }
+        }
+      }
+    },
     "None selected": {
       "localizations": {
         "pl": {
@@ -2786,6 +2836,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opublikuj"
+          }
+        }
+      }
+    },
+    "Post hidden": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpis ukryty"
           }
         }
       }
@@ -3230,6 +3290,16 @@
         }
       }
     },
+    "Settings → Hidden posts": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ustawienia → Ukryte wpisy"
+          }
+        }
+      }
+    },
     "Short chime": {
       "localizations": {
         "pl": {
@@ -3566,6 +3636,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odblokuj"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cofnij"
           }
         }
       }
