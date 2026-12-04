@@ -1340,6 +1340,16 @@
         }
       }
     },
+    "Couldn't publish the post": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się opublikować wpisu"
+          }
+        }
+      }
+    },
     "Couldn't reach the server. Check your connection and try again.": {
       "localizations": {
         "pl": {
@@ -1776,6 +1786,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Znajomi znajomych"
+          }
+        }
+      }
+    },
+    "Full editor": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pełny edytor"
           }
         }
       }
@@ -3826,6 +3846,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kto może dołączyć"
+          }
+        }
+      }
+    },
+    "Write a reply…": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Napisz odpowiedź…"
           }
         }
       }
