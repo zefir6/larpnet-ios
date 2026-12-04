@@ -28,6 +28,21 @@ struct ChatRoom: Identifiable, Sendable, Hashable {
     var muted: Bool = false
     /// When a timed mute ends; nil when permanent or not muted.
     var mutedUntil: Date?
+    /// An invite not accepted yet (one from another server, or a local one whose auto-join
+    /// failed): the row shows `inviterName` instead of a preview, and opening it offers
+    /// Join / Decline (see `MatrixClientStore.pendingInvite(roomId:)`).
+    var isInvite: Bool = false
+    var inviterName: String?
+}
+
+/// A room this account is invited to but hasn't joined: `roomName` is the room's own name from
+/// the invite (a DM invite has none, so then the inviter's name), `isLocal` whether the inviter
+/// is on this homeserver (those are joined without asking, see `acceptLocalInvites`).
+struct ChatInvite: Sendable, Hashable {
+    let roomId: String
+    let roomName: String
+    let inviterName: String?
+    let isLocal: Bool
 }
 
 /// One message in a room's timeline -- `ChatTimelineHandle`'s output shape.

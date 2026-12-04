@@ -13,6 +13,7 @@ struct ChatThreadView: View {
     @State private var newestSeen: Date?
     @State private var pickedPhoto: PhotosPickerItem?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dismiss) private var dismiss
     private let appContainer: AppContainer
     let onOpenInfo: (String) -> Void
     /// nil where the thread is shown outside a navigation stack (the notification sheet).
@@ -32,6 +33,65 @@ struct ChatThreadView: View {
     }
 
     var body: some View {
+        // The load and lifecycle hooks sit out here, not on `thread`: switching between the
+        // invite prompt and the thread must not count as the screen going away.
+        content
+            .task { await viewModel.load() }
+            .onAppear { viewModel.setVisible(scenePhase == .active) }
+            .onChange(of: scenePhase) { _, phase in viewModel.setVisible(phase == .active) }
+            .onDisappear {
+                viewModel.setVisible(false)
+                viewModel.close()
+            }
+            .onChange(of: viewModel.declined) { _, declined in if declined { dismiss() } }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if let invite = viewModel.invite {
+            invitePrompt(invite)
+                .navigationTitle(invite.roomName)
+                .navigationBarTitleDisplayMode(.inline)
+        } else {
+            thread
+        }
+    }
+
+    /// An invite not accepted yet: who invited you, and Join / Decline. Shown instead of the
+    /// timeline and composer, which only work once the room is joined.
+    private func invitePrompt(_ invite: ChatInvite) -> some View {
+        VStack(spacing: 12) {
+            Text(invite.roomName).font(.title2.weight(.semibold)).multilineTextAlignment(.center)
+            Group {
+                if let inviterName = invite.inviterName {
+                    Text("\(inviterName) invited you to this conversation")
+                } else {
+                    Text("Conversation invite")
+                }
+            }
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            if viewModel.isAnsweringInvite {
+                ProgressView().padding(.top, 12)
+            } else {
+                HStack(spacing: 12) {
+                    Button("Decline") { Task { await viewModel.declineInvite() } }
+                        .buttonStyle(.bordered)
+                    Button("Join") { Task { await viewModel.acceptInvite() } }
+                        .buttonStyle(.borderedProminent)
+                        .tint(LarpnetTheme.accent)
+                }
+                .padding(.top, 12)
+            }
+            if let errorMessage = viewModel.errorMessage {
+                Text(errorMessage).font(.caption).foregroundStyle(.red).multilineTextAlignment(.center)
+            }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var thread: some View {
         VStack(spacing: 0) {
             ScrollViewReader { scrollProxy in
                 ScrollView {
@@ -187,13 +247,6 @@ struct ChatThreadView: View {
                     Button("Info") { onOpenInfo(roomId) }
                 }
             }
-        }
-        .task { await viewModel.load() }
-        .onAppear { viewModel.setVisible(scenePhase == .active) }
-        .onChange(of: scenePhase) { _, phase in viewModel.setVisible(phase == .active) }
-        .onDisappear {
-            viewModel.setVisible(false)
-            viewModel.close()
         }
     }
 

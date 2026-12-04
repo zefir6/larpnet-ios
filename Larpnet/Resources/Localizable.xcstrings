@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ invited you to this conversation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ zaprasza cię do tej rozmowy"
+          }
+        }
+      }
+    },
     "%@ is ready. Switch to it to add a photo and a description.": {
       "localizations": {
         "pl": {
@@ -1190,6 +1200,16 @@
         }
       }
     },
+    "Conversation invite": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaproszenie do rozmowy"
+          }
+        }
+      }
+    },
     "Copied": {
       "localizations": {
         "pl": {
@@ -1976,6 +1996,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieprawidłowy klucz lub fraza."
+          }
+        }
+      }
+    },
+    "Join": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dołącz"
           }
         }
       }

@@ -40,12 +40,18 @@ final class ChatThreadViewModel {
     var errorMessage: String?
     /// The message the next send replies to (chosen from a message's long-press menu).
     var replyingTo: ChatMessage?
+    /// Set while this room is an invite not accepted yet: the screen shows Join / Decline
+    /// instead of the timeline and composer, which can't work before joining.
+    private(set) var invite: ChatInvite?
+    private(set) var isAnsweringInvite = false
+    /// The invite was declined: the screen goes back.
+    private(set) var declined = false
 
     /// No room to send into at all (as opposed to a room that loaded fine but a later `send()`
     /// failed) -- `ChatThreadView` uses this to show a clear failure state and hide the
     /// composer, rather than the misleading "empty, ready to type" look a bare `errorMessage`
     /// next to a still-active composer gives.
-    var failedToLoad: Bool { !isLoading && roomId == nil && errorMessage != nil }
+    var failedToLoad: Bool { !isLoading && roomId == nil && errorMessage != nil && invite == nil }
 
     private let target: ChatThreadTarget
     private let appContainer: AppContainer
@@ -88,25 +94,75 @@ final class ChatThreadViewModel {
                 // name the room list shows (full name by default).
                 roomName = await appContainer.matrixClientStore.roomDisplayName(roomId: resolvedRoomId) ?? roomName
             }
-            roomId = resolvedRoomId
-            if isVisible { setVisible(true) }
-            let info = try? await appContainer.matrixClientStore.roomInfo(roomId: resolvedRoomId)
-            isGroup = info?.isGroup ?? false
-            let peer = isGroup ? nil : info?.members.first
-            avatarUrl = info?.avatarUrl ?? peer?.avatarUrl
-            peerUserId = peer?.userId
-            let newHandle = try await appContainer.matrixClientStore.openTimeline(roomId: resolvedRoomId)
-            handle = newHandle
-            messagesTask = Task { [weak self] in
-                for await snapshot in newHandle.messages {
-                    self?.messages = snapshot
-                    self?.markReadIfVisible()
+            // Opened from a notification (or a remote invite in the list): an invited room has no
+            // timeline we can read or send to until it's joined. Local invites are joined
+            // straight away, same policy as the room list's acceptLocalInvites.
+            if let pending = await appContainer.matrixClientStore.pendingInvite(roomId: resolvedRoomId) {
+                roomName = pending.roomName
+                var joined = false
+                if pending.isLocal {
+                    joined = (try? await appContainer.matrixClientStore.acceptInvite(roomId: resolvedRoomId)) != nil
                 }
+                guard joined else {
+                    invite = pending
+                    return
+                }
+                roomName = await appContainer.matrixClientStore.roomDisplayName(roomId: resolvedRoomId) ?? roomName
             }
-            errorMessage = nil
+            try await openRoom(resolvedRoomId)
         } catch {
             errorMessage = String(describing: error)
         }
+    }
+
+    /// Join: accept the invite, then load the room as usual.
+    func acceptInvite() async {
+        guard let pending = invite else { return }
+        isAnsweringInvite = true
+        defer { isAnsweringInvite = false }
+        do {
+            try await appContainer.matrixClientStore.acceptInvite(roomId: pending.roomId)
+            roomName = await appContainer.matrixClientStore.roomDisplayName(roomId: pending.roomId) ?? roomName
+            invite = nil
+            isLoading = true
+            defer { isLoading = false }
+            try await openRoom(pending.roomId)
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    /// Decline: leave the invited room; the screen then goes back.
+    func declineInvite() async {
+        guard let pending = invite else { return }
+        isAnsweringInvite = true
+        defer { isAnsweringInvite = false }
+        do {
+            try await appContainer.matrixClientStore.leaveRoom(roomId: pending.roomId)
+            declined = true
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    /// Loads a joined room's header and live timeline.
+    private func openRoom(_ resolvedRoomId: String) async throws {
+        roomId = resolvedRoomId
+        if isVisible { setVisible(true) }
+        let info = try? await appContainer.matrixClientStore.roomInfo(roomId: resolvedRoomId)
+        isGroup = info?.isGroup ?? false
+        let peer = isGroup ? nil : info?.members.first
+        avatarUrl = info?.avatarUrl ?? peer?.avatarUrl
+        peerUserId = peer?.userId
+        let newHandle = try await appContainer.matrixClientStore.openTimeline(roomId: resolvedRoomId)
+        handle = newHandle
+        messagesTask = Task { [weak self] in
+            for await snapshot in newHandle.messages {
+                self?.messages = snapshot
+                self?.markReadIfVisible()
+            }
+        }
+        errorMessage = nil
     }
 
     func send() async {
