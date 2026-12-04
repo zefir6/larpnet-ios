@@ -88,6 +88,10 @@ struct ThreadView: View {
             }
         }
         .task { await viewModel.load() }
+        .onReceive(NotificationCenter.default.publisher(for: .larpnetStatusPosted)) { note in
+            guard let parent = (note.object as? Status)?.inReplyToId, viewModel.threadIds.contains(parent) else { return }
+            Task { await viewModel.load(quiet: true) }
+        }
         .postModerationHost(
             onHidePost: { id in
                 appContainer.hiddenPostsStore.add(id)

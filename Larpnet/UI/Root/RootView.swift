@@ -28,6 +28,13 @@ struct RootView: View {
     /// Back stack inside the sheet an opened link (LinkStore) shows.
     @State private var linkPath: [AppRoute] = []
     @State private var composeContext: ComposeContext?
+    /// Reply opens the small `ReplySheetView`; its draft survives closing the sheet, for the
+    /// same post. "Full editor" parks the draft in `expandReplyTo`, which opens `ComposeView`
+    /// once the reply sheet has finished dismissing.
+    @State private var replyTarget: Status?
+    @State private var replyDraft = ""
+    @State private var replyDraftFor: String?
+    @State private var expandReplyTo: ComposeContext?
     @State private var showClassicPushPrompt = false
 
     var body: some View {
@@ -142,6 +149,12 @@ struct RootView: View {
         )) { context in
             ComposeView(context: context, appContainer: appContainer, onPosted: {})
         }
+        .sheet(item: Binding(
+            get: { appContainer.classicPushStore.pendingStatusId == nil ? replyTarget : nil },
+            set: { replyTarget = $0 }
+        ), onDismiss: openExpandedReply) { status in
+            replySheet(for: status)
+        }
         // A tapped chat notification -- presented over whatever tab is showing, so it works
         // wherever (or whether) Chat sits in the user's navigation layout.
         .sheet(item: Binding(
@@ -173,7 +186,7 @@ struct RootView: View {
                     statusId: pending.id, appContainer: appContainer,
                     onOpenThread: { pushedThreadPath.append(.thread(statusId: $0.id)) },
                     onOpenProfile: { pushedThreadPath.append(.profile(accountId: $0)) },
-                    onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                    onReply: { startReply($0) },
                     onOpenHashtag: { pushedThreadPath.append(.hashtag($0)) }
                 )
                 .id(pending.id)
@@ -187,7 +200,44 @@ struct RootView: View {
             .sheet(item: $composeContext) { context in
                 ComposeView(context: context, appContainer: appContainer, onPosted: {})
             }
+            .sheet(item: $replyTarget, onDismiss: openExpandedReply) { status in
+                replySheet(for: status)
+            }
         }
+    }
+
+    private func startReply(_ status: Status) {
+        if replyDraftFor != status.id {
+            replyDraftFor = status.id
+            replyDraft = ""
+        }
+        replyTarget = status
+    }
+
+    private func replySheet(for status: Status) -> some View {
+        ReplySheetView(
+            replyTo: status, appContainer: appContainer, draft: $replyDraft,
+            onExpand: {
+                expandReplyTo = ComposeContext(replyToId: status.id, initialText: replyDraft.isEmpty ? nil : replyDraft)
+                clearReplyDraft()
+                replyTarget = nil
+            },
+            onPosted: {
+                clearReplyDraft()
+                replyTarget = nil
+            }
+        )
+    }
+
+    private func clearReplyDraft() {
+        replyDraft = ""
+        replyDraftFor = nil
+    }
+
+    private func openExpandedReply() {
+        guard let context = expandReplyTo else { return }
+        expandReplyTo = nil
+        composeContext = context
     }
 
     /// Maps a destination living in the bottom bar to *its own* dedicated path binding -- fixed
@@ -224,7 +274,7 @@ struct RootView: View {
                     kind: .home, appContainer: appContainer,
                     onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                     onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                    onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                    onReply: { startReply($0) },
                     onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) }
                 )
                 .navigationTitle("Home")
@@ -246,7 +296,7 @@ struct RootView: View {
                     kind: .local, appContainer: appContainer,
                     onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                     onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                    onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                    onReply: { startReply($0) },
                     onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) }
                 )
                 .navigationTitle("Larpnet")
@@ -292,7 +342,7 @@ struct RootView: View {
                     accountId: nil, appContainer: appContainer,
                     onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                     onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                    onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                    onReply: { startReply($0) },
                     onEditProfile: { path.wrappedValue.append(.editProfile) },
                     onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) },
                     onOpenAlbums: { path.wrappedValue.append(.destination(.albums)) },
@@ -422,7 +472,7 @@ struct RootView: View {
                 statusId: statusId, appContainer: appContainer,
                 onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                 onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                onReply: { startReply($0) },
                 onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) }
             )
         case .profile(let accountId):
@@ -430,7 +480,7 @@ struct RootView: View {
                 accountId: accountId, appContainer: appContainer,
                 onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                 onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                onReply: { startReply($0) },
                 onEditProfile: { path.wrappedValue.append(.editProfile) },
                 onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) },
                 onOpenAlbums: { path.wrappedValue.append(.destination(.albums)) },
@@ -442,7 +492,7 @@ struct RootView: View {
                 kind: .hashtag(tag), appContainer: appContainer,
                 onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                 onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                onReply: { startReply($0) },
                 onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) }
             )
             .navigationTitle("#\(tag)")
@@ -467,7 +517,7 @@ struct RootView: View {
                             statusId: statusId, appContainer: appContainer,
                             onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                             onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                            onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                            onReply: { startReply($0) },
                             onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) }
                         )
                     case .profile(let accountId):
@@ -475,7 +525,7 @@ struct RootView: View {
                             accountId: accountId, appContainer: appContainer,
                             onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                             onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                            onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                            onReply: { startReply($0) },
                             onEditProfile: { path.wrappedValue.append(.editProfile) },
                             onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) },
                             onOpenAlbums: { path.wrappedValue.append(.destination(.albums)) },
@@ -603,7 +653,7 @@ struct RootView: View {
                             kind: .hashtag(tag), appContainer: appContainer,
                             onOpenThread: { path.wrappedValue.append(.thread(statusId: $0.id)) },
                             onOpenProfile: { path.wrappedValue.append(.profile(accountId: $0)) },
-                            onReply: { composeContext = ComposeContext(replyToId: $0.id) },
+                            onReply: { startReply($0) },
                             onOpenHashtag: { path.wrappedValue.append(.hashtag($0)) }
                         )
                         .navigationTitle("#\(tag)")
