@@ -248,6 +248,17 @@ final class MatrixClientStore {
         await acceptLocalInvites(client)
         var result: [ChatRoom] = []
         let mutes = await muteStates(client)
+        for room in client.rooms() where room.membership() == .invited && !joiningInvites.contains(room.id()) {
+            // Still an invite after acceptLocalInvites: from another server, or the join failed.
+            // Listed so it can be accepted rather than only reachable from a notification.
+            let inviter = try? await room.inviter()
+            result.append(ChatRoom(
+                id: room.id(), name: await displayName(for: room), preview: nil,
+                timestamp: await preview(for: room).1, unreadCount: 0, avatarUrl: room.avatarUrl(),
+                peerUserId: nil, isInvite: true,
+                inviterName: inviter.map { resolvedName(userId: $0.userId, fallbackDisplayName: $0.displayName) }
+            ))
+        }
         for room in client.rooms() where room.membership() == .joined {
             let name = await displayName(for: room)
             let (previewText, timestamp) = await preview(for: room)
@@ -1024,6 +1035,26 @@ final class MatrixClientStore {
         ((try? await room.roomInfo().notificationCount).map(Int.init)) ?? 0
     }
 
+    /// The invite for `roomId` when this account is invited but hasn't joined, else nil.
+    func pendingInvite(roomId: String) async -> ChatInvite? {
+        guard let client = try? await ensureClient(), let room = try? client.getRoom(roomId: roomId),
+              room.membership() == .invited else { return nil }
+        let inviter = try? await room.inviter()
+        return ChatInvite(
+            roomId: roomId,
+            roomName: await displayName(for: room),
+            inviterName: inviter.map { resolvedName(userId: $0.userId, fallbackDisplayName: $0.displayName) },
+            isLocal: inviter.map { Self.serverName(fromMxid: $0.userId) == serverName && serverName != nil } ?? false
+        )
+    }
+
+    /// Joins `roomId` (accepting its invite).
+    func acceptInvite(roomId: String) async throws {
+        let client = try await ensureClient()
+        guard let room = try client.getRoom(roomId: roomId) else { throw MatrixError.roomNotFound }
+        try await room.join()
+    }
+
     /// The same name the room list shows for `roomId` -- for a thread opened from a
     /// notification, which only knows the room id.
     func roomDisplayName(roomId: String) async -> String? {
@@ -1178,6 +1209,11 @@ final class MatrixClientStore {
     /// else its members' resolved names -- not the SDK's computed name, which is built from the
     /// (here always empty, see `otherMemberIds(of:)`) heroes and so ends up as bare localparts.
     private func displayName(for room: Room) async -> String {
+        // A room with its own name is a group: use the name even when only one other member is
+        // known -- an invite shows us only the inviter, and a group of two has one other member,
+        // so both were named after that person and looked like a DM (toperz, 2026-12-04).
+        // Direct chats keep the partner's name, even if someone named them.
+        if let raw = room.rawName(), !raw.isEmpty, !((try? await room.isDirect()) ?? false) { return raw }
         let others = await otherMemberIds(of: room)
         if others.count == 1 {
             let peer = others[0]
