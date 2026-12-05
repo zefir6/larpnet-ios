@@ -45,7 +45,13 @@ final class ThreadViewModel {
         return appContainer.followedThreadsStore.isFollowing(id: rootStatusId)
     }
 
-    func load() async {
+    /// Every post id in the loaded thread: a reply posted to any of them reloads it (see
+    /// `ThreadView`'s `.larpnetStatusPosted` handler).
+    private(set) var threadIds: Set<String> = []
+
+    /// `quiet`: refresh in place after a reply was posted -- collapsed branches stay collapsed
+    /// and a failed fetch keeps what's shown.
+    func load(quiet: Bool = false) async {
         isLoading = true
         defer { isLoading = false }
         do {
@@ -58,14 +64,15 @@ final class ThreadViewModel {
             ancestors = context.ancestors.sorted { $0.createdAt < $1.createdAt }
             tree = ThreadBuilder.buildTree(focus: status, descendants: context.descendants)
             totalDescendantCount = context.descendants.count
-            collapsedIds = []
+            threadIds = Set(([status] + context.ancestors + context.descendants).map(\.id))
+            if !quiet { collapsedIds = [] }
             refreshDescendants()
             if let rootStatusId, appContainer.followedThreadsStore.isFollowing(id: rootStatusId) {
                 appContainer.followedThreadsStore.markSeen(id: rootStatusId, replyCount: totalDescendantCount)
             }
             errorMessage = nil
         } catch {
-            errorMessage = String(describing: error)
+            if !quiet { errorMessage = String(describing: error) }
         }
     }
 
