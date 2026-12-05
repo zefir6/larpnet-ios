@@ -72,6 +72,10 @@ struct ChatMessage: Identifiable, Sendable, Hashable {
     var replyTo: ChatReplyPreview? = nil
     /// Emoji reactions (`m.reaction`), in the order the SDK reports them.
     var reactions: [ChatReaction] = []
+    /// @mention links in the message's HTML, shown highlighted (see `ChatMentions`).
+    var mentionLinks: [ChatMentionLink] = []
+    /// The message mentions you (`m.mentions`, which includes replies to you).
+    var mentionsMe = false
 }
 
 /// The quoted message above a reply. `body` is a one-line preview; nil `senderName` while the
