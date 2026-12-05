@@ -37,6 +37,16 @@ final class ChatThreadViewModel {
     private(set) var isLoading = false
     private(set) var isSending = false
     var draft: String = ""
+    /// The room's people for @mentions, and the ones picked from the suggestions since the last
+    /// send (see `ChatMentions.build`).
+    private(set) var mentionCandidates: [MentionCandidate] = []
+    private var pickedMentions: [MentionCandidate] = []
+    /// People offered for an "@query" at the end of the draft (SwiftUI's `TextField` gives no
+    /// caret position on iOS 17, so only the end counts -- where you are while typing).
+    var mentionSuggestions: [MentionCandidate] {
+        guard let open = ChatMentions.openQuery(draft) else { return [] }
+        return ChatMentions.search(mentionCandidates, query: open.query)
+    }
     var errorMessage: String?
     /// The message the next send replies to (chosen from a message's long-press menu).
     var replyingTo: ChatMessage?
@@ -145,24 +155,33 @@ final class ChatThreadViewModel {
         }
     }
 
-    /// Loads a joined room's header and live timeline.
+    /// Loads a joined room's header and live timeline. The timeline shows as soon as the SDK has
+    /// any of it; older history is fetched in the background, and the spinner only stays while
+    /// there's nothing at all and that fetch hasn't finished (tracker #21: it used to wait for
+    /// three back-pagination pages, without a time limit, before showing anything).
     private func openRoom(_ resolvedRoomId: String) async throws {
         roomId = resolvedRoomId
         if isVisible { setVisible(true) }
-        let info = try? await appContainer.matrixClientStore.roomInfo(roomId: resolvedRoomId)
-        isGroup = info?.isGroup ?? false
-        let peer = isGroup ? nil : info?.members.first
-        avatarUrl = info?.avatarUrl ?? peer?.avatarUrl
-        peerUserId = peer?.userId
-        let newHandle = try await appContainer.matrixClientStore.openTimeline(roomId: resolvedRoomId)
+        // Header, group flag and @mention candidates: not needed to show messages.
+        Task { [weak self] in
+            guard let self, let info = try? await appContainer.matrixClientStore.roomInfo(roomId: resolvedRoomId) else { return }
+            isGroup = info.isGroup
+            let peer = isGroup ? nil : info.members.first
+            mentionCandidates = ChatMentions.candidates(info.members)
+            avatarUrl = info.avatarUrl ?? peer?.avatarUrl
+            peerUserId = peer?.userId
+        }
+        let newHandle = try await appContainer.matrixClientStore.openTimeline(roomId: resolvedRoomId, loadHistory: false)
         handle = newHandle
         messagesTask = Task { [weak self] in
             for await snapshot in newHandle.messages {
                 self?.messages = snapshot
+                if !snapshot.isEmpty { self?.isLoading = false }
                 self?.markReadIfVisible()
             }
         }
         errorMessage = nil
+        await newHandle.loadInitialHistory()
     }
 
     func send() async {
@@ -170,17 +189,26 @@ final class ChatThreadViewModel {
         isSending = true
         defer { isSending = false }
         do {
+            let mentions = ChatMentions.build(draft, picked: pickedMentions, candidates: mentionCandidates)
             if let replyEventId = replyingTo?.eventId {
-                try await handle.sendReply(text: draft, to: replyEventId)
+                try await handle.sendReply(text: draft, to: replyEventId, mentions: mentions, repliedToSender: replyingTo?.senderId)
             } else {
-                try await handle.send(text: draft)
+                try await handle.send(text: draft, mentions: mentions)
             }
             draft = ""
+            pickedMentions = []
             replyingTo = nil
             errorMessage = nil
         } catch {
             errorMessage = String(describing: error)
         }
+    }
+
+    /// Puts "@Name " in place of the open "@query" and remembers who was meant.
+    func acceptMention(_ candidate: MentionCandidate) {
+        guard let text = ChatMentions.accept(candidate, in: draft) else { return }
+        pickedMentions.append(candidate)
+        draft = text
     }
 
     /// Adds `key` to `message`, or removes yours. Only for messages the server already has.

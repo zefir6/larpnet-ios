@@ -1,4 +1,3 @@
-What's new in 1.73:
-- Replying to a post opens a small panel: see who you are answering, type and send
-- "Full editor" moves the draft into the full composer (visibility, pictures, tags, polls)
-- A sent reply shows up in the open thread straight away
+What's new in 1.75:
+- Chat: a conversation opens straight away, even when the server is slow to load older messages - no more endless loading spinner
+- (from 1.74) "Reply" puts the cursor in the message box; @mentions
