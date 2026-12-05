@@ -155,25 +155,33 @@ final class ChatThreadViewModel {
         }
     }
 
-    /// Loads a joined room's header and live timeline.
+    /// Loads a joined room's header and live timeline. The timeline shows as soon as the SDK has
+    /// any of it; older history is fetched in the background, and the spinner only stays while
+    /// there's nothing at all and that fetch hasn't finished (tracker #21: it used to wait for
+    /// three back-pagination pages, without a time limit, before showing anything).
     private func openRoom(_ resolvedRoomId: String) async throws {
         roomId = resolvedRoomId
         if isVisible { setVisible(true) }
-        let info = try? await appContainer.matrixClientStore.roomInfo(roomId: resolvedRoomId)
-        isGroup = info?.isGroup ?? false
-        let peer = isGroup ? nil : info?.members.first
-        mentionCandidates = ChatMentions.candidates(info?.members ?? [])
-        avatarUrl = info?.avatarUrl ?? peer?.avatarUrl
-        peerUserId = peer?.userId
-        let newHandle = try await appContainer.matrixClientStore.openTimeline(roomId: resolvedRoomId)
+        // Header, group flag and @mention candidates: not needed to show messages.
+        Task { [weak self] in
+            guard let self, let info = try? await appContainer.matrixClientStore.roomInfo(roomId: resolvedRoomId) else { return }
+            isGroup = info.isGroup
+            let peer = isGroup ? nil : info.members.first
+            mentionCandidates = ChatMentions.candidates(info.members)
+            avatarUrl = info.avatarUrl ?? peer?.avatarUrl
+            peerUserId = peer?.userId
+        }
+        let newHandle = try await appContainer.matrixClientStore.openTimeline(roomId: resolvedRoomId, loadHistory: false)
         handle = newHandle
         messagesTask = Task { [weak self] in
             for await snapshot in newHandle.messages {
                 self?.messages = snapshot
+                if !snapshot.isEmpty { self?.isLoading = false }
                 self?.markReadIfVisible()
             }
         }
         errorMessage = nil
+        await newHandle.loadInitialHistory()
     }
 
     func send() async {
