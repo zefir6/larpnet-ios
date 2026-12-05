@@ -11,6 +11,8 @@ struct ChatThreadView: View {
     /// reset/clear rebuilds the whole list, and counting those as new made the banner climb
     /// ("25 nowych", growing) with nothing unread (seen on Android, same logic here).
     @State private var newestSeen: Date?
+    /// The message box; Reply focuses it.
+    @FocusState private var messageFocused: Bool
     @State private var pickedPhoto: PhotosPickerItem?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
@@ -172,6 +174,9 @@ struct ChatThreadView: View {
             if !viewModel.failedToLoad, let replying = viewModel.replyingTo {
                 replyBar(replying)
             }
+            if !viewModel.failedToLoad, !viewModel.mentionSuggestions.isEmpty {
+                mentionSuggestions
+            }
             if !viewModel.failedToLoad {
                 HStack {
                     PhotosPicker(selection: $pickedPhoto, matching: .images) {
@@ -182,6 +187,8 @@ struct ChatThreadView: View {
                     .accessibilityLabel("Send photo")
                     TextField("Message", text: $viewModel.draft)
                         .textFieldStyle(.roundedBorder)
+                        .focused($messageFocused)
+                        .accessibilityIdentifier("chat_message_input")
                     Button("Send") { Task { await viewModel.send() } }
                         .disabled(viewModel.isSending || viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
@@ -307,6 +314,50 @@ struct ChatThreadView: View {
         }
     }
 
+    /// The body with @mentions in bold accent; a mention of a Larpnet account links to its
+    /// profile (handled by the bubble's `openURL`).
+    private func messageText(_ message: ChatMessage) -> AttributedString {
+        guard !message.mentionLinks.isEmpty else { return AttributedString(message.body) }
+        var out = AttributedString()
+        for segment in ChatMentions.split(message.body, links: message.mentionLinks) {
+            var part = AttributedString(segment.text)
+            if let userId = segment.userId {
+                part.foregroundColor = LarpnetTheme.accent
+                part.inlinePresentationIntent = .stronglyEmphasized
+                if onOpenProfile != nil, let nickname = appContainer.matrixClientStore.friendicaNickname(userId: userId),
+                   let url = URL(string: "larpnet-mention://\(nickname)") {
+                    part.link = url
+                }
+            }
+            out += part
+        }
+        return out
+    }
+
+    /// "@" suggestions above the composer: the room's people matching what was typed.
+    private var mentionSuggestions: some View {
+        VStack(spacing: 0) {
+            ForEach(viewModel.mentionSuggestions) { person in
+                Button {
+                    viewModel.acceptMention(person)
+                } label: {
+                    HStack {
+                        Text(person.name).foregroundStyle(.primary)
+                        Spacer()
+                        Text("@" + person.localpart).font(.caption).foregroundStyle(.secondary)
+                    }
+                    .padding(.horizontal)
+                    .padding(.vertical, 10)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("mention_suggestion")
+                Divider()
+            }
+        }
+        .background(.regularMaterial)
+    }
+
     @ViewBuilder
     private func messageBubble(_ message: ChatMessage, isOwn: Bool, isLastInCluster: Bool) -> some View {
         VStack(alignment: isOwn ? .trailing : .leading, spacing: 2) {
@@ -324,10 +375,22 @@ struct ChatThreadView: View {
                     if message.image == nil || !message.body.isEmpty {
                         VStack(alignment: .leading, spacing: 4) {
                             if let reply = message.replyTo, message.image == nil { replyQuote(reply) }
-                            Text(message.body)
+                            Text(messageText(message))
+                                .environment(\.openURL, OpenURLAction { url in
+                                    // larpnet-mention://<nickname>: a mention of a Larpnet account.
+                                    guard url.scheme == "larpnet-mention", let nickname = url.host else { return .systemAction }
+                                    onOpenProfile?(nickname)
+                                    return .handled
+                                })
                         }
                         .padding(8)
                         .background(bubbleColor, in: RoundedRectangle(cornerRadius: 16))
+                        // A message that mentions you (or replies to you): accent ring.
+                        .overlay {
+                            if message.mentionsMe {
+                                RoundedRectangle(cornerRadius: 16).strokeBorder(LarpnetTheme.accent, lineWidth: 2)
+                            }
+                        }
                         .frame(maxWidth: 280, alignment: isOwn ? .trailing : .leading)
                     }
                 }
@@ -366,6 +429,12 @@ struct ChatThreadView: View {
             .controlGroupStyle(.compactMenu)
             Button {
                 viewModel.replyingTo = message
+                // Reply (tracker #19): into the message box with the keyboard up. After the
+                // context menu has gone, or its dismissal takes the focus back.
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(400))
+                    messageFocused = true
+                }
             } label: {
                 Label("Reply", systemImage: "arrowshape.turn.up.left")
             }
