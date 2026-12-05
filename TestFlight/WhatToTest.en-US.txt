@@ -1,4 +1,4 @@
-What's new in 1.73:
-- Replying to a post opens a small panel: see who you are answering, type and send
-- "Full editor" moves the draft into the full composer (visibility, pictures, tags, polls)
-- A sent reply shows up in the open thread straight away
+What's new in 1.74:
+- Chat: "Reply" puts the cursor in the message box and opens the keyboard right away
+- Chat: mentions - type @ and pick someone from the conversation; they see the message highlighted
+- Messages that mention you get a coloured frame, and mentions open the person's profile

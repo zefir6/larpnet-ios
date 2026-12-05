@@ -1344,13 +1344,23 @@ final class ChatTimelineHandle {
         try await timeline.sendReadReceipt(receiptType: .read, eventId: eventId)
     }
 
-    func send(text: String) async throws {
-        _ = try await timeline.send(msg: messageEventContentFromMarkdown(md: text))
+    /// `mentions`: @mentions found by `ChatMentions.build` -- sent as HTML links plus
+    /// `m.mentions`, which is always set (intentional mentions), with `alsoMention` (the author of
+    /// the message replied to) added, as the web client and Element do.
+    func send(text: String, mentions: OutgoingMentions? = nil) async throws {
+        _ = try await timeline.send(msg: content(text, mentions: mentions, alsoMention: nil))
     }
 
     /// A reply to `eventId` (`m.in_reply_to`); other Matrix clients show it quoted too.
-    func sendReply(text: String, to eventId: String) async throws {
-        _ = try await timeline.sendReply(msg: messageEventContentFromMarkdown(md: text), eventId: eventId)
+    func sendReply(text: String, to eventId: String, mentions: OutgoingMentions? = nil, repliedToSender: String? = nil) async throws {
+        _ = try await timeline.sendReply(msg: content(text, mentions: mentions, alsoMention: repliedToSender), eventId: eventId)
+    }
+
+    private func content(_ text: String, mentions: OutgoingMentions?, alsoMention: String?) -> RoomMessageEventContentWithoutRelation {
+        let base = mentions.map { messageEventContentFromHtml(body: text, htmlBody: $0.html) } ?? messageEventContentFromMarkdown(md: text)
+        var ids = mentions?.userIds ?? []
+        if let alsoMention, alsoMention != ownUserId, !ids.contains(alsoMention) { ids.append(alsoMention) }
+        return base.withMentions(mentions: Mentions(userIds: ids, room: false))
     }
 
     /// Adds `key` (an emoji) to the message, or takes yours back if you already reacted with it.
@@ -1405,11 +1415,21 @@ final class ChatTimelineHandle {
         var body: String
         let isUndecryptable: Bool
         var image: ChatImage?
+        var mentionLinks: [ChatMentionLink] = []
+        var mentionsMe = false
         switch msgLike.kind {
         case .message(let message):
             body = message.body
             isUndecryptable = false
             switch message.msgType {
+            case .text(let content):
+                if let formatted = content.formatted, formatted.format == .html {
+                    mentionLinks = ChatMentions.links(formatted.body)
+                }
+                if !event.isOwn, let ownUserId {
+                    mentionsMe = message.mentions.map { $0.userIds.contains(ownUserId) }
+                        ?? mentionLinks.contains { $0.userId == ownUserId }
+                }
             case .image(let content):
                 image = ChatImage(
                     sourceJson: content.source.toJson(),
@@ -1447,7 +1467,9 @@ final class ChatTimelineHandle {
             isUndecryptable: isUndecryptable,
             image: image,
             replyTo: replyTo,
-            reactions: reactions
+            reactions: reactions,
+            mentionLinks: mentionLinks,
+            mentionsMe: mentionsMe
         )
     }
 

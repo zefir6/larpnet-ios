@@ -1,4 +1,4 @@
-Co nowego w 1.73:
-- Odpowiedź na wpis otwiera mały panel: widać, komu odpowiadasz, wpisujesz tekst i wysyłasz
-- „Pełny edytor” przenosi szkic do pełnego edytora (widoczność, zdjęcia, tagi, ankiety)
-- Wysłana odpowiedź od razu pojawia się w otwartym wątku
+Co nowego w 1.74:
+- Czat: „Odpowiedz” od razu ustawia kursor w polu wiadomości i otwiera klawiaturę
+- Czat: wzmianki – wpisz @ i wybierz osobę z rozmowy; wspomniana osoba widzi wyróżnioną wiadomość
+- Wiadomości, które Cię wspominają, mają kolorową ramkę, a wzmianki prowadzą do profilu
