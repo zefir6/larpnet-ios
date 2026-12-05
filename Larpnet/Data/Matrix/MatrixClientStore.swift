@@ -509,7 +509,9 @@ final class MatrixClientStore {
         return roomId
     }
 
-    func openTimeline(roomId: String) async throws -> ChatTimelineHandle {
+    /// `loadHistory`: wait for the first back-pagination before returning (see
+    /// `ChatTimelineHandle.start(loadHistory:)`).
+    func openTimeline(roomId: String, loadHistory: Bool = true) async throws -> ChatTimelineHandle {
         let client = try await ensureClient()
         guard let room = try client.getRoom(roomId: roomId) else { throw MatrixError.roomNotFound }
         let timeline = try await room.timeline()
@@ -521,7 +523,7 @@ final class MatrixClientStore {
         let handle = ChatTimelineHandle(timeline: timeline, ownUserId: try? client.userId()) { [weak self] userId, fallbackDisplayName in
             self?.resolvedName(userId: userId, fallbackDisplayName: fallbackDisplayName) ?? (fallbackDisplayName ?? userId)
         }
-        await handle.start()
+        await handle.start(loadHistory: loadHistory)
         return handle
     }
 
@@ -1312,12 +1314,15 @@ final class ChatTimelineHandle {
         self.continuation = continuation
     }
 
-    func start() async {
+    /// Attaches the listener; with `loadHistory` also waits for `loadInitialHistory()`. The
+    /// thread screen passes false and loads history itself, so a slow page can't keep the
+    /// conversation behind a spinner (tracker #21, same fix as Android 0.48.0).
+    func start(loadHistory: Bool = true) async {
         let bridge = TimelineDiffBridge { [weak self] diffs in
             Task { @MainActor in self?.apply(diffs) }
         }
         listenerHandle = await timeline.addListener(listener: bridge)
-        await loadInitialHistory()
+        if loadHistory { await loadInitialHistory() }
     }
 
     /// `addListener` only delivers whatever's already cached locally for this room -- for a
@@ -1329,9 +1334,32 @@ final class ChatTimelineHandle {
     /// events) as a sane first-open depth, stopping early once the server reports the actual
     /// start of the room's timeline -- not gated on checking `items` afterward, since the
     /// listener delivers diffs asynchronously and could still be racing this call.
-    private func loadInitialHistory() async {
+    func loadInitialHistory() async {
         for _ in 0..<3 {
-            guard let hitStart = try? await timeline.paginateBackwards(numEvents: 30), !hitStart else { break }
+            // A page that takes longer than this is given up on (the timeline keeps whatever
+            // arrived); one stuck request used to hang the whole screen (tracker #21).
+            guard let hitStart = await paginatePage(timeout: .seconds(15)), !hitStart else { break }
+        }
+    }
+
+    /// One back-pagination page: whether the room's start was reached, or nil if it failed or
+    /// took longer than `timeout`. Not a task group: that would wait for the FFI call to return
+    /// even after cancelling it.
+    private func paginatePage(timeout: Duration) async -> Bool? {
+        let timeline = self.timeline
+        let once = ResumeOnce()
+        return await withCheckedContinuation { (continuation: CheckedContinuation<Bool?, Never>) in
+            let page = Task {
+                let hitStart = try? await timeline.paginateBackwards(numEvents: 30)
+                if once.claim() { continuation.resume(returning: hitStart) }
+            }
+            Task {
+                try? await Task.sleep(for: timeout)
+                if once.claim() {
+                    page.cancel()
+                    continuation.resume(returning: nil)
+                }
+            }
         }
     }
 
@@ -1542,4 +1570,18 @@ private final class RecoveryProgressBridge: EnableRecoveryProgressListener, Send
     private let handler: @Sendable (EnableRecoveryProgress) -> Void
     init(handler: @escaping @Sendable (EnableRecoveryProgress) -> Void) { self.handler = handler }
     func onUpdate(status: EnableRecoveryProgress) { handler(status) }
+}
+
+/// Lets exactly one of several racing tasks resume a continuation.
+private final class ResumeOnce: @unchecked Sendable {
+    private let lock = NSLock()
+    private var done = false
+
+    func claim() -> Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        if done { return false }
+        done = true
+        return true
+    }
 }

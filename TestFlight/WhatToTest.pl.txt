@@ -1,4 +1,3 @@
-Co nowego w 1.74:
-- Czat: „Odpowiedz” od razu ustawia kursor w polu wiadomości i otwiera klawiaturę
-- Czat: wzmianki – wpisz @ i wybierz osobę z rozmowy; wspomniana osoba widzi wyróżnioną wiadomość
-- Wiadomości, które Cię wspominają, mają kolorową ramkę, a wzmianki prowadzą do profilu
+Co nowego w 1.75:
+- Czat: rozmowa otwiera się od razu, nawet gdy serwer wolno doczytuje starsze wiadomości – koniec z wiszącym kółkiem ładowania
+- (z 1.74) „Odpowiedz” ustawia kursor w polu wiadomości; wzmianki przez @
