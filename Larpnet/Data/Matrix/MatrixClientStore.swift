@@ -27,9 +27,14 @@ enum MatrixError: Error {
 ///   Support` directory, so `NotificationServiceExtension` can reach the same store to decrypt
 ///   push notifications -- see that type's own doc comment for the one-time migration cost this
 ///   caused for anyone who installed before push notifications shipped.
-/// - `ClientBuilder`'s `autoEnableCrossSigning`/`autoEnableBackups` are deliberately left at
-///   their defaults (off) -- no interactive device-verification (SAS/emoji) UI, same policy as
-///   web (`addon/larpnet_matrix/CLAUDE.md`'s "Why there's no device-verification UI"). This does
+/// - `ClientBuilder.autoEnableCrossSigning` is ON (larpnet-ios #103, same as larpnet-android
+///   since 0.29.2): after login the SDK runs `bootstrap_cross_signing_if_needed`, which uploads
+///   cross-signing keys only when the account has *no* cross-signing identity on the server --
+///   the first-ever upload needs no UIA, which these JWT-only accounts don't have. Without it an
+///   account whose first chat client was this app got secret storage and a backup but no
+///   cross-signing (other clients couldn't verify it; FluffyChat: "Master pubkey key doesn't
+///   match"). It never replaces an existing identity. `autoEnableBackups` stays off, and there's
+///   no interactive device-verification (SAS/emoji) UI, same policy as web (`addon/larpnet_matrix/CLAUDE.md`'s "Why there's no device-verification UI"). This does
 ///   NOT mean no recovery key at all, though: the actual policy (see that same doc, updated once
 ///   web shipped user-chosen recovery passphrases) is "no *operator-derivable* key" -- a
 ///   recovery key/passphrase the user generates and holds themselves, never sent to or
@@ -128,7 +133,9 @@ final class MatrixClientStore {
             Self.discardEventCache(in: sessionDir)
             tokenStore.matrixEventCacheResetVersion = Self.matrixEventCacheResetVersion
         }
-        let newClient = try await MatrixClientConfig.builder(homeserver: identity.homeserver, sessionDir: sessionDir).build()
+        let newClient = try await MatrixClientConfig.builder(
+            homeserver: identity.homeserver, sessionDir: sessionDir, autoEnableCrossSigning: true
+        ).build()
         try await newClient.customLoginWithJwt(
             jwt: identity.token, initialDeviceName: "larpnet iOS", deviceId: deviceId()
         )
@@ -659,7 +666,10 @@ final class MatrixClientStore {
     }
 
     private func ensureEncryptionUnshared() async throws -> RecoveryPromptKind? {
-        try await ensureClient()
+        let client = try await ensureClient()
+        // Lets the post-login cross-signing bootstrap (see the type's doc) finish first, so
+        // enableRecovery() below stores the cross-signing keys in secret storage too.
+        await client.encryption().waitForE2eeInitializationTasks()
         guard let enc = encryptionInfo, enc.isStandard, let passphrase = enc.passphrase else {
             return try await recoveryPromptKind()
         }
@@ -686,17 +696,59 @@ final class MatrixClientStore {
         case .incomplete:
             do {
                 try await restoreRecovery(input: passphrase)
-                return nil
             } catch {
                 return .needsRestore
             }
+            await storeMissingCrossSigningSecrets(passphrase: passphrase)
+            return nil
         case .disabled:
             // Secret storage vanished server-side; recreate it under the same passphrase.
             _ = try await setUpRecovery(passphrase: passphrase)
             return nil
         default:
+            await storeMissingCrossSigningSecrets(passphrase: passphrase)
             return nil
         }
+    }
+
+    /// One-time repair for accounts whose first chat client was an app build without
+    /// `autoEnableCrossSigning` (before 1.76): their secret storage holds only the backup key, no
+    /// cross-signing keys. If this device has since bootstrapped cross-signing itself (see the
+    /// type's doc), it re-exports every secret it holds under the same server passphrase --
+    /// otherwise a new web/Android device restoring from secret storage would get no
+    /// cross-signing keys and could never create them (that needs UIA). Port of
+    /// larpnet-android's `storeMissingCrossSigningSecrets()`.
+    ///
+    /// Non-destructive: with backups already enabled locally, `enableRecovery()` skips the
+    /// backup entirely and only re-creates secret storage (see `resetRecovery`'s point 2), so
+    /// nothing here touches the key backup. Skipped unless this device is verified, i.e. holds
+    /// the cross-signing private keys -- a device without them would rewrite secret storage
+    /// with nothing new on every launch. Accounts whose identity was created elsewhere (web, or
+    /// the server's keyshare repair) already have the secret, so they're skipped too.
+    private func storeMissingCrossSigningSecrets(passphrase: String) async {
+        do {
+            let client = try await ensureClient()
+            let encryption = client.encryption()
+            let masterSecret = (try? await client.accountData(eventType: "m.cross_signing.master")) ?? nil
+            if masterSecret != nil { return }
+            guard await awaitVerified(encryption) else { return }
+            guard encryption.backupState() == .enabled else { return }
+            _ = try await encryption.enableRecovery(
+                waitForBackupsToUpload: true, passphrase: passphrase, progressListener: RecoveryProgressBridge { _ in }
+            )
+        } catch {
+            Self.encryptionLog.warning("storing cross-signing keys in secret storage failed: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// Right after the cross-signing bootstrap, `verificationState()` still reads unverified for
+    /// a moment (seen on Android on the first launch after upgrading) -- give it a few seconds.
+    private func awaitVerified(_ encryption: Encryption) async -> Bool {
+        for _ in 0..<20 {
+            if encryption.verificationState() == .verified { return true }
+            try? await Task.sleep(for: .milliseconds(500))
+        }
+        return encryption.verificationState() == .verified
     }
 
     /// Standard -> private. Drops the server's copy only AFTER the rotation succeeded (the
@@ -1005,6 +1057,7 @@ final class MatrixClientStore {
     }
 
     private static let pushLog = Logger(subsystem: "pl.larpnet.ios", category: "ChatPusher")
+    private static let encryptionLog = Logger(subsystem: "pl.larpnet.ios", category: "ChatEncryption")
 
     /// Called when the user turns off push notifications (Settings) without logging out
     /// entirely -- `clearSession()`'s own `logout()` call already removes every pusher for
