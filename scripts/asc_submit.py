@@ -109,10 +109,18 @@ def project_version():
     return versions.pop()
 
 
+def store_text(text):
+    """App Store Connect refuses characters outside the Basic Multilingual Plane (emoji such as
+    the lock) in "What's New" with HTTP 409 INVALID_CHARACTERS, though TestFlight accepts them.
+    Drop them, and the space left before them, so the TestFlight notes can keep their emoji."""
+    text = re.sub(r" ?[\U00010000-\U0010FFFF]", "", text)
+    return re.sub(r"[\uFE0F\u200D]", "", text)
+
+
 def release_notes():
     notes = {}
     for f in sorted((ROOT / "TestFlight").glob("WhatToTest.*.txt")):
-        notes[f.name[len("WhatToTest."):-len(".txt")]] = f.read_text(encoding="utf-8").strip()
+        notes[f.name[len("WhatToTest."):-len(".txt")]] = store_text(f.read_text(encoding="utf-8").strip())
     if "en-US" not in notes:
         fail("TestFlight/WhatToTest.en-US.txt is missing")
     return notes
