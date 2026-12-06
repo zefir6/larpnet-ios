@@ -2640,6 +2640,16 @@
         }
       }
     },
+    "Off: a notification only says who wrote and where, without the text. Whether text shows on the lock screen is set in iOS Settings → Notifications → Larpnet → Show Previews.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyłączone: powiadomienie pokazuje tylko, kto napisał i gdzie, bez treści. To, czy treść widać na ekranie blokady, ustawisz w Ustawieniach iOS → Powiadomienia → Larpnet → Pokazuj podglądy."
+          }
+        }
+      }
+    },
     "Open web settings": {
       "localizations": {
         "pl": {
@@ -3336,6 +3346,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pokaż zawartość"
+          }
+        }
+      }
+    },
+    "Show message text in notifications": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuj treść wiadomości w powiadomieniach"
           }
         }
       }

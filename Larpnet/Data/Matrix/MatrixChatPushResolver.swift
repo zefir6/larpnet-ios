@@ -19,19 +19,32 @@ enum MatrixChatPushResolver {
         let started = Date()
         var status: NotificationStatus?
         var path = "restored"
-        if let client = await restoredClient(tokenStore) {
+        var client = await restoredClient(tokenStore)
+        if let client {
             status = await notificationStatus(client, roomId: roomId, eventId: eventId)
         }
         // No saved session, or it no longer works (e.g. its token was replaced): log in instead.
         if status == nil {
             path = "login"
             do {
-                if let client = try await loggedInClient(tokenStore) {
+                client = try await loggedInClient(tokenStore)
+                if let client {
                     status = await notificationStatus(client, roomId: roomId, eventId: eventId)
                 }
             } catch {
                 log.error("room=\(roomId, privacy: .public) login failed: \(String(describing: error), privacy: .public)")
             }
+        }
+        // Still encrypted: the room key can arrive a moment after the push. Ask again a few
+        // times (well inside the extension's ~30 s) before settling for "New message".
+        var retries = 0
+        while let client, isStillEncrypted(status), retries < encryptedRetries {
+            retries += 1
+            try? await Task.sleep(for: .milliseconds(1500))
+            status = await notificationStatus(client, roomId: roomId, eventId: eventId) ?? status
+        }
+        if retries > 0 {
+            log.info("room=\(roomId, privacy: .public) event=\(eventId, privacy: .public) retried \(retries)x while encrypted, still=\(isStillEncrypted(status))")
         }
         let ms = Int(Date().timeIntervalSince(started) * 1000)
 
@@ -41,6 +54,17 @@ enum MatrixChatPushResolver {
         }
         log.info("room=\(roomId, privacy: .public) event=\(eventId, privacy: .public) decrypt=ok via=\(path, privacy: .public) ms=\(ms)")
         return preview
+    }
+
+    private static let encryptedRetries = 5
+
+    /// The event came back, but its room key hadn't arrived yet.
+    private static func isStillEncrypted(_ status: NotificationStatus?) -> Bool {
+        guard case .event(let item) = status, case .timeline(let event) = item.event,
+              let content = try? event.content(), case .messageLike(let messageLike) = content,
+              case .roomEncrypted = messageLike
+        else { return false }
+        return true
     }
 
     private static func notificationStatus(_ client: Client, roomId: String, eventId: String) async -> NotificationStatus? {

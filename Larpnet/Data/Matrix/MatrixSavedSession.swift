@@ -10,11 +10,15 @@ import MatrixRustSDK
 enum MatrixClientConfig {
     static let slidingSync: SlidingSyncVersionBuilder = .native
 
-    static func builder(homeserver: String, sessionDir: URL) -> ClientBuilder {
+    /// `autoEnableCrossSigning`: only for the main app's own client (`MatrixClientStore`), never
+    /// the notification extension's -- two processes must not race to create the account's
+    /// cross-signing identity.
+    static func builder(homeserver: String, sessionDir: URL, autoEnableCrossSigning: Bool = false) -> ClientBuilder {
         ClientBuilder()
             .homeserverUrl(url: homeserver)
             .sessionPaths(dataPath: sessionDir.path, cachePath: sessionDir.path)
             .slidingSyncVersionBuilder(versionBuilder: slidingSync)
+            .autoEnableCrossSigning(autoEnableCrossSigning: autoEnableCrossSigning)
     }
 }
 
