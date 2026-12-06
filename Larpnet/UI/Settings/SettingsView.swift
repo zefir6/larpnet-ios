@@ -11,6 +11,8 @@ struct SettingsView: View {
     @AppStorage(ChatNameDisplay.defaultsKey) private var chatNameDisplay = ChatNameDisplay.full.rawValue
     /// Re-read when the row reappears, i.e. on coming back from `ChatSoundPickerView`.
     @State private var chatSoundLabel = ChatSound.current.label
+    /// In the App Group's defaults, where `NotificationServiceExtension` reads it (`ChatPreviewSetting`).
+    @AppStorage(ChatPreviewSetting.defaultsKey, store: ChatPreviewSetting.defaults) private var chatShowText = true
     let onLoggedOut: () -> Void
     private let appContainer: AppContainer
 
@@ -139,6 +141,11 @@ struct SettingsView: View {
                     LabeledContent("Message sound", value: chatSoundLabel)
                 }
                 .onAppear { chatSoundLabel = ChatSound.current.label }
+                Toggle("Show message text in notifications", isOn: $chatShowText)
+                    .accessibilityIdentifier("settings-chat-show-text")
+                Text("Off: a notification only says who wrote and where, without the text. Whether text shows on the lock screen is set in iOS Settings → Notifications → Larpnet → Show Previews.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
                 ChatEncryptionRows(appContainer: appContainer)
             }
 
