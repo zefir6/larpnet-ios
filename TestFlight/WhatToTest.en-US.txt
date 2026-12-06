@@ -1,3 +1,4 @@
-What's new in 1.75:
-- Chat: a conversation opens straight away, even when the server is slow to load older messages - no more endless loading spinner
-- (from 1.74) "Reply" puts the cursor in the message box; @mentions
+What's new in 1.76:
+- Settings → Chat: new "Show message text in notifications" switch. When off, a notification only says who wrote and where
+- When a message can't be decrypted yet, a notification shows the sender and "New message" instead of a bare lock 🔒
+- Chat: a new account gets cross-signing straight away, so other Matrix apps can verify it

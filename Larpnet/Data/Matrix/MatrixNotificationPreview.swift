@@ -48,7 +48,9 @@ enum MatrixNotificationPreview {
             if case .text(let content) = messageType { return content.body }
             return mediaLabel(for: messageType) ?? String(localized: "New message")
         case .roomEncrypted:
-            return "🔒"
+            // Room key not here yet (MatrixChatPushResolver already retried): who wrote and
+            // where, without a bare lock.
+            return String(localized: "New message")
         default:
             return nil
         }
