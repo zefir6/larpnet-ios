@@ -75,7 +75,8 @@ final class NotificationService: UNNotificationServiceExtension, @unchecked Send
 
         let mutated = bestAttemptContent ?? UNMutableNotificationContent()
         mutated.title = preview.title
-        mutated.body = preview.body
+        // Settings -> Chat "Show message text in notifications" (ChatPreviewSetting).
+        mutated.body = ChatPreviewSetting.showText ? preview.body : String(localized: "New message")
         deliver(mutated)
     }
 
