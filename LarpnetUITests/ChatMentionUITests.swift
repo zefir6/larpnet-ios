@@ -17,7 +17,7 @@ final class ChatMentionUITests: XCTestCase {
         guard chatTab.waitForExistence(timeout: 15) else { throw XCTSkip("No tab bar -- log in on the simulator first.") }
         chatTab.tap()
         // The tab may come back with the last room still open; then go back to the list first.
-        let input = app.textFields["chat_message_input"]
+        let input = app.descendants(matching: .any)["chat_message_input"]
         if input.waitForExistence(timeout: 3) {
             app.navigationBars.buttons.firstMatch.tap()
         }

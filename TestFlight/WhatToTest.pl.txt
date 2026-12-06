@@ -1,4 +1,5 @@
-Co nowego w 1.76:
+Co nowego w 1.77:
+- Czat: pole wiadomości jest wyższe i zaokrąglone, rośnie do sześciu linii zamiast przewijać tekst w bok; wysyłanie to teraz ikona strzałki
 - Ustawienia → Czat: nowy przełącznik „Pokazuj treść wiadomości w powiadomieniach”. Po wyłączeniu powiadomienie mówi tylko, kto napisał i gdzie
 - Gdy wiadomości nie da się jeszcze odszyfrować, powiadomienie pokazuje nadawcę i „Nowa wiadomość” zamiast samej kłódki 🔒
 - Czat: nowe konto od razu dostaje pełną weryfikację urządzeń (cross-signing), więc inne aplikacje Matrix mogą je zweryfikować
