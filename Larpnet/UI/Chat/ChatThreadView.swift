@@ -178,21 +178,36 @@ struct ChatThreadView: View {
                 mentionSuggestions
             }
             if !viewModel.failedToLoad {
-                HStack {
+                // Bottom-aligned so the photo and send buttons stay next to the last line while
+                // the message box grows (up to 6 lines, then it scrolls).
+                HStack(alignment: .bottom, spacing: 10) {
                     PhotosPicker(selection: $pickedPhoto, matching: .images) {
                         Image(systemName: "photo")
                             .font(.title3)
+                            .frame(width: 36, height: 42)
                     }
                     .disabled(viewModel.isSending || viewModel.roomId == nil)
                     .accessibilityLabel("Send photo")
-                    TextField("Message", text: $viewModel.draft)
-                        .textFieldStyle(.roundedBorder)
+                    TextField("Message", text: $viewModel.draft, axis: .vertical)
+                        .lineLimit(1...6)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 10)
+                        .frame(minHeight: 42)
+                        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 21))
+                        .overlay(RoundedRectangle(cornerRadius: 21).stroke(Color(.separator), lineWidth: 0.5))
                         .focused($messageFocused)
                         .accessibilityIdentifier("chat_message_input")
-                    Button("Send") { Task { await viewModel.send() } }
-                        .disabled(viewModel.isSending || viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    Button { Task { await viewModel.send() } } label: {
+                        Image(systemName: "arrow.up.circle.fill")
+                            .font(.system(size: 34))
+                            .frame(height: 42)
+                    }
+                    .tint(LarpnetTheme.accent)
+                    .disabled(viewModel.isSending || viewModel.draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                    .accessibilityLabel("Send")
                 }
-                .padding()
+                .padding(.horizontal)
+                .padding(.vertical, 8)
                 .overlay(alignment: .top) {
                     if viewModel.isSending { ProgressView().controlSize(.small) }
                 }

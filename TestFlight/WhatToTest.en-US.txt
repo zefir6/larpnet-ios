@@ -1,4 +1,5 @@
-What's new in 1.76:
+What's new in 1.77:
+- Chat: the message box is taller and rounded, and grows up to six lines instead of scrolling the text sideways; send is now an arrow icon
 - Settings → Chat: new "Show message text in notifications" switch. When off, a notification only says who wrote and where
 - When a message can't be decrypted yet, a notification shows the sender and "New message" instead of a bare lock 🔒
 - Chat: a new account gets cross-signing straight away, so other Matrix apps can verify it
