@@ -95,6 +95,7 @@ final class LinkStore {
     private func openInSafari(_ url: URL) {
         // `absoluteURL`: given a URL built `relativeTo:` the instance (Settings' account deletion
         // and web settings links), `open` reports success but Safari never shows.
-        UIApplication.shared.open(url.absoluteURL)
+        let host = tokenStore.instanceBaseURL.flatMap(URL.init(string:))?.host
+        UIApplication.shared.open(LinkRouter.markOpenedByApp(url.absoluteURL, instanceHost: host))
     }
 }
