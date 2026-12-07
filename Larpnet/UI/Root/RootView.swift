@@ -37,19 +37,34 @@ struct RootView: View {
     @State private var expandReplyTo: ComposeContext?
     @State private var showClassicPushPrompt = false
 
+    /// The tab shown; nil until the person picks one, which means Larpnet (the main feed, in
+    /// the middle of the bar) or the first tab when Larpnet isn't in the bar.
+    @State private var selectedTab: AnyHashable?
+
+    private var tabSelection: Binding<AnyHashable> {
+        Binding(
+            get: {
+                if let selectedTab { return selectedTab }
+                let bar = appContainer.navigationLayoutStore.bottomBar
+                return AnyHashable(bar.contains(.local) ? AppDestination.local : (bar.first ?? .local))
+            },
+            set: { selectedTab = $0 }
+        )
+    }
+
     var body: some View {
-        TabView {
+        TabView(selection: tabSelection) {
             ForEach(appContainer.navigationLayoutStore.bottomBar) { destination in
                 tabContent(for: destination)
                     .tabItem { Label(destination.label, systemImage: destination.systemImage) }
-                    .tag(destination)
+                    .tag(AnyHashable(destination))
                     .badge(destination == .chat ? appContainer.chatBadgeStore.totalUnreadCount : 0)
             }
             // Fixed last tab, bottom-right -- not itself reassignable to another zone, always
             // the catch-all for whatever destinations aren't in the bottom bar or top bar.
             tabStack(path: $morePath) { moreContent }
                 .tabItem { Label("More", systemImage: "ellipsis.circle") }
-                .tag("more")
+                .tag(AnyHashable("more"))
         }
         .tint(LarpnetTheme.accent)
         // Links tapped anywhere below (post bodies, profile bios): fediverse posts and
