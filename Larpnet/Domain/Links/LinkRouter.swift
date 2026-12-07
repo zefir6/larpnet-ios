@@ -61,6 +61,22 @@ enum LinkRouter {
     }
 
     /// True when `query` is a `user@host` handle rather than a URL.
+    /// A page of our own instance (`instanceHost`) opened in Safari gets `larpnet_app=ios`: the
+    /// website then knows the app is on this phone, and doesn't cover the page with its "Open in
+    /// the app" prompt (the app sent the person there). Other sites' links are left alone.
+    static func markOpenedByApp(_ url: URL, instanceHost: String?) -> URL {
+        guard let instanceHost,
+              let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
+              url.host?.lowercased() == instanceHost.lowercased(),
+              var components = URLComponents(url: url, resolvingAgainstBaseURL: true)
+        else { return url }
+        var items = components.queryItems ?? []
+        guard !items.contains(where: { $0.name == "larpnet_app" }) else { return url }
+        items.append(URLQueryItem(name: "larpnet_app", value: "ios"))
+        components.queryItems = items
+        return components.url ?? url
+    }
+
     static func isHandle(_ query: String) -> Bool {
         query.range(of: #"^@?[A-Za-z0-9_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"#, options: .regularExpression) != nil
     }

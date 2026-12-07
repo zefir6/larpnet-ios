@@ -51,6 +51,21 @@ final class LinkRouterTests: XCTestCase {
         XCTAssertEqual(route("larpnet://open"), .instancePage(nil))
     }
 
+    func testMarksOwnPagesOpenedInSafari() {
+        func mark(_ s: String) -> String {
+            LinkRouter.markOpenedByApp(URL(string: s)!, instanceHost: "larpnet.pl").absoluteString
+        }
+        XCTAssertEqual(mark("https://larpnet.pl/calendar"), "https://larpnet.pl/calendar?larpnet_app=ios")
+        XCTAssertEqual(mark("https://larpnet.pl/search?q=x"), "https://larpnet.pl/search?q=x&larpnet_app=ios")
+        XCTAssertEqual(mark("https://larpnet.pl/settings#profile"), "https://larpnet.pl/settings?larpnet_app=ios#profile")
+        XCTAssertEqual(mark("https://larpnet.pl/x?larpnet_app=ios"), "https://larpnet.pl/x?larpnet_app=ios")
+        XCTAssertEqual(mark("https://example.com/page"), "https://example.com/page")
+        XCTAssertEqual(
+            LinkRouter.markOpenedByApp(URL(string: "https://larpnet.pl/x")!, instanceHost: nil).absoluteString,
+            "https://larpnet.pl/x"
+        )
+    }
+
     func testHandles() {
         XCTAssertTrue(LinkRouter.isHandle("Gargron@mastodon.social"))
         XCTAssertFalse(LinkRouter.isHandle("https://mastodon.social/@Gargron"))
