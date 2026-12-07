@@ -116,11 +116,17 @@ struct ProfileView: View {
                             Button("Chat") { onOpenChat(account.username) }
                                 .buttonStyle(.bordered)
                         }
+                        if relationship.requested, !relationship.following {
+                            Text("This person approves new followers. Their posts appear in your feed once they accept.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
                 .larpnetCard()
-                .padding(.horizontal)
+                .padding(.horizontal, 6)
                 .padding(.top, 8)
             }
 

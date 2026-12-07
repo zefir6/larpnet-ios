@@ -54,7 +54,7 @@ enum AppDestination: String, CaseIterable, Identifiable, Codable {
     /// fixed "More" tab are real `TabView` tabs, and a 5-bar/6-total split trips UIKit's
     /// automatic tab-overflow collapse (see that constant's doc comment). Notifications isn't
     /// here at all -- it's the fixed top-right icon (see `customizableCases`), not a bar slot.
-    static let defaultBottomBar: [AppDestination] = [.local, .home, .chat, .directory]
+    static let defaultBottomBar: [AppDestination] = [.home, .chat, .local, .directory]
     /// Deliberately small -- real screen space next to the nav title. Profile lives here rather
     /// than in the bottom bar purely because the bar is capped at 4 (see above), not because
     /// it's lower-frequency than Settings.

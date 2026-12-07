@@ -148,7 +148,7 @@ struct StatusCard: View {
                 PollView(poll: poll) { choices in onVotePoll(displayed.id, choices) }
             }
 
-            HStack(spacing: 20) {
+            HStack(spacing: 8) {
                 actionButton(
                     count: nil, systemImage: "arrowshape.turn.up.left", isActive: false, tint: .secondary,
                     identifier: "reply-\(displayed.id)"
@@ -164,8 +164,8 @@ struct StatusCard: View {
                 ) { onToggleReblog(displayed.id) }
                 actionButton(
                     count: displayed.favouritesCount,
-                    systemImage: displayed.favourited ? "star.fill" : "star",
-                    isActive: displayed.favourited, tint: .yellow, identifier: "favourite-\(displayed.id)"
+                    systemImage: displayed.favourited ? "heart.fill" : "heart",
+                    isActive: displayed.favourited, tint: .pink, identifier: "favourite-\(displayed.id)"
                 ) { onToggleFavourite(displayed.id) }
                 actionButton(
                     count: nil,
@@ -279,12 +279,15 @@ struct StatusCard: View {
         Button(action: action) {
             HStack(spacing: 4) {
                 Image(systemName: systemImage)
+                    .font(.body)
                     .symbolEffect(.bounce, value: isActive)
                 if let count {
                     Text("\(count)")
+                        .font(.subheadline)
                 }
             }
-            .padding(.vertical, 12)
+            // At least 44x44 pt to tap (Apple's minimum): the small icons were easy to miss.
+            .frame(minWidth: 44, minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

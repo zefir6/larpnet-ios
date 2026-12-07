@@ -2800,6 +2800,16 @@
         }
       }
     },
+    "People you follow": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obserwowani"
+          }
+        }
+      }
+    },
     "Phone's default sound": {
       "localizations": {
         "pl": {
@@ -3566,6 +3576,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ten klucz pozwala czytać historię czatu na nowym urządzeniu. Możesz wygenerować losowy klucz albo ustawić własną frazę, łatwą do zapamiętania."
+          }
+        }
+      }
+    },
+    "This person approves new followers. Their posts appear in your feed once they accept.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ta osoba zatwierdza nowych obserwujących. Jej wpisy pojawią się u Ciebie, gdy przyjmie prośbę."
           }
         }
       }
