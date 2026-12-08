@@ -37,4 +37,9 @@ final class NavigationLayoutStoreTests: XCTestCase {
     func testParseOfEmptyStringIsEmpty() {
         XCTAssertEqual(NavigationLayoutStore.parse(""), [])
     }
+
+    func testDefaultBarStartsWithLarpnetAndChat() {
+        XCTAssertEqual(AppDestination.defaultBottomBar, [.local, .chat, .home, .directory])
+        XCTAssertFalse(NavigationLayoutStore.formerDefaultBottomBars.contains(AppDestination.defaultBottomBar))
+    }
 }

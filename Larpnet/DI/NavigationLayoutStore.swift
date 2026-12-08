@@ -30,6 +30,12 @@ final class NavigationLayoutStore {
     /// threshold.
     static let maximumBottomBarCount = 4
 
+    /// Default orders of earlier versions: until 1.78, and 1.79 (Larpnet in the middle).
+    nonisolated static let formerDefaultBottomBars: [[AppDestination]] = [
+        [.local, .home, .chat, .directory],
+        [.home, .chat, .local, .directory],
+    ]
+
     // `_v2` -- a fresh key namespace for the 3-zone shape. Old 2-zone data (`nav_bottom_bar`/
     // `nav_menu`) doesn't map cleanly onto 3 zones (there's no principled way to guess which
     // menu items should become the new top bar vs. More), so this deliberately does not attempt
@@ -39,6 +45,10 @@ final class NavigationLayoutStore {
     private static let bottomBarKey = "nav_bottom_bar_v2"
     private static let topBarKey = "nav_top_bar_v2"
     private static let moreKey = "nav_more_v2"
+    /// Set once this version's default order has been applied, so that somebody who then picks
+    /// a former default order on purpose keeps it.
+    private static let defaultOrderKey = "nav_default_order"
+    private static let defaultOrder = "1.80"
 
     init(tokenStore: TokenStore) {
         self.tokenStore = tokenStore
@@ -94,6 +104,8 @@ final class NavigationLayoutStore {
     }
 
     private static func readPersisted(_ tokenStore: TokenStore) -> ([AppDestination], [AppDestination], [AppDestination]) {
+        let isDefaultOrderApplied = tokenStore.stringList(for: defaultOrderKey) == defaultOrder
+        tokenStore.setStringList(defaultOrder, for: defaultOrderKey)
         if let barRaw = tokenStore.stringList(for: bottomBarKey),
            let topRaw = tokenStore.stringList(for: topBarKey),
            let moreRaw = tokenStore.stringList(for: moreKey) {
@@ -101,8 +113,10 @@ final class NavigationLayoutStore {
             let top = parse(topRaw)
             let more = parse(moreRaw)
             if isValidPartition(bar: bar, top: top, more: more) {
-                // The old default order (Larpnet first) becomes the new one, Larpnet in the middle.
-                if bar == [.local, .home, .chat, .directory] {
+                // A saved copy of an earlier default order becomes the current default.
+                if !isDefaultOrderApplied, formerDefaultBottomBars.contains(bar) {
+                    tokenStore.setStringList(
+                        AppDestination.defaultBottomBar.map(\.rawValue).joined(separator: ","), for: bottomBarKey)
                     return (AppDestination.defaultBottomBar, top, more)
                 }
                 return (bar, top, more)
