@@ -42,6 +42,12 @@ enum MatrixNotificationPreview {
     }
 
     private static func bodyFor(content: TimelineEventContent?) -> String? {
+        // An invite seen from a room we're already in: the homeserver accepts invites between
+        // Larpnet users at once (Synapse `auto_accept_invites`), so by the time the push is
+        // handled it's a state event, not `.invite`. Only an invite of our own is ever pushed.
+        if case .state(.roomMemberContent(_, .invite)) = content {
+            return String(localized: "Added you to a conversation")
+        }
         guard let content, case .messageLike(let messageLike) = content else { return nil }
         switch messageLike {
         case .roomMessage(let messageType, _):
