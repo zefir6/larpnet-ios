@@ -730,6 +730,16 @@
         }
       }
     },
+    "Added you to a conversation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaje Cię do rozmowy"
+          }
+        }
+      }
+    },
     "Additional details (optional)": {
       "localizations": {
         "pl": {
