@@ -1,4 +1,14 @@
-What's new in 1.76:
+What's new in 1.79:
+- Likes are hearts instead of stars
+- Bottom bar: Home, Chat, Larpnet (in the middle), People, More
+- Bigger buttons under posts, easier to hit
+- New chat: people you follow first, then everyone
+- Profile card as wide as the posts; a follow request explains it waits for approval
+
+What's new in 1.78:
+- Larpnet links (front page, streams, notifications, chat, posts, profiles) open in the app, including links from messengers and email
+- The Larpnet website in a phone's browser offers to open the page in the app when the app is installed
+- Chat: the message box is taller and rounded, and grows up to six lines instead of scrolling the text sideways; send is now an arrow icon
 - Settings → Chat: new "Show message text in notifications" switch. When off, a notification only says who wrote and where
 - When a message can't be decrypted yet, a notification shows the sender and "New message" instead of a bare lock 🔒
 - Chat: a new account gets cross-signing straight away, so other Matrix apps can verify it

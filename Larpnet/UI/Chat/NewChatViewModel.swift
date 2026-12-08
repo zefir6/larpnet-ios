@@ -11,7 +11,9 @@ final class NewChatViewModel {
     }
     /// Recent 1:1 partners, newest first (`MatrixClientStore.recentDirectChatNicknames()`).
     private(set) var recent: [Account] = []
-    /// Local directory, minus anyone already in `recent`.
+    /// People you follow or who follow you, minus anyone in `recent`, A-Z.
+    private(set) var contacts: [Account] = []
+    /// Local directory, minus anyone already in `recent` or `contacts`.
     private(set) var everyone: [Account] = []
     private(set) var searchResults: [Account] = []
     private(set) var isLoading = false
@@ -40,7 +42,7 @@ final class NewChatViewModel {
     var matches: [Account] {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return [] }
-        let local = (recent + everyone).filter {
+        let local = (recent + contacts + everyone).filter {
             $0.username.localizedCaseInsensitiveContains(trimmed)
                 || $0.displayName.localizedCaseInsensitiveContains(trimmed)
         }
@@ -76,9 +78,21 @@ final class NewChatViewModel {
         }
         let recentIds = Set(recentAccounts.map(\.id))
         recent = recentAccounts
-        everyone = directory
+        let connected = await connectedIds(ownId: ownId)
+        let sorted = directory
             .filter { !recentIds.contains($0.id) }
             .sorted { Self.sortName($0).localizedCaseInsensitiveCompare(Self.sortName($1)) == .orderedAscending }
+        contacts = sorted.filter { connected.contains($0.id) }
+        everyone = sorted.filter { !connected.contains($0.id) }
+    }
+
+    /// Ids of the people you follow and who follow you (first pages, enough to rank the list).
+    private func connectedIds(ownId: String?) async -> Set<String> {
+        guard let ownId, let api = try? appContainer.friendicaAPI() else { return [] }
+        async let following = try? api.following(id: ownId, maxId: nil)
+        async let followers = try? api.followers(id: ownId, maxId: nil)
+        let all = (await following?.items ?? []) + (await followers?.items ?? [])
+        return Set(all.map(\.id))
     }
 
     private func loadDirectory() async -> [Account] {

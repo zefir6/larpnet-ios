@@ -69,8 +69,13 @@ struct NewChatView: View {
                         ForEach(viewModel.recent) { accountRow($0) }
                     }
                 }
+                if !viewModel.contacts.isEmpty {
+                    Section("People you follow") {
+                        ForEach(viewModel.contacts) { accountRow($0) }
+                    }
+                }
                 if !viewModel.everyone.isEmpty {
-                    Section(viewModel.recent.isEmpty ? String(localized: "People on Larpnet") : String(localized: "Everyone")) {
+                    Section(viewModel.recent.isEmpty && viewModel.contacts.isEmpty ? String(localized: "People on Larpnet") : String(localized: "Everyone")) {
                         ForEach(viewModel.everyone) { accountRow($0) }
                     }
                 }

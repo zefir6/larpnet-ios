@@ -101,6 +101,10 @@ final class NavigationLayoutStore {
             let top = parse(topRaw)
             let more = parse(moreRaw)
             if isValidPartition(bar: bar, top: top, more: more) {
+                // The old default order (Larpnet first) becomes the new one, Larpnet in the middle.
+                if bar == [.local, .home, .chat, .directory] {
+                    return (AppDestination.defaultBottomBar, top, more)
+                }
                 return (bar, top, more)
             }
         }
