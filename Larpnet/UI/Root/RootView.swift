@@ -37,8 +37,8 @@ struct RootView: View {
     @State private var expandReplyTo: ComposeContext?
     @State private var showClassicPushPrompt = false
 
-    /// The tab shown; nil until the person picks one, which means Larpnet (the main feed, in
-    /// the middle of the bar) or the first tab when Larpnet isn't in the bar.
+    /// The tab shown; nil until the person picks one, which means Larpnet (the main
+    /// feed) or the first tab when Larpnet isn't in the bar.
     @State private var selectedTab: AnyHashable?
 
     private var tabSelection: Binding<AnyHashable> {
