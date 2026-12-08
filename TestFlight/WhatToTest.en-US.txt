@@ -1,3 +1,6 @@
+What's new in 1.81:
+- Chat: people on Larpnet are in a conversation straight away, with no invitation to accept. The notification says who added you
+
 What's new in 1.80:
 - Bottom bar: Larpnet, Chat, Home, People, More. Your own order, if you set one in Settings, stays
 
