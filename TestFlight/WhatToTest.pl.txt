@@ -1,3 +1,6 @@
+Co nowego w 1.80:
+- Dolny pasek: Larpnet, Czat, Strona główna, Użytkownicy, Więcej. Własna kolejność ustawiona w Ustawieniach zostaje
+
 Co nowego w 1.79:
 - Polubienia to serduszka zamiast gwiazdek
 - Dolny pasek: Strona główna, Czat, Larpnet (w środku), Użytkownicy, Więcej

@@ -1,3 +1,6 @@
+What's new in 1.80:
+- Bottom bar: Larpnet, Chat, Home, People, More. Your own order, if you set one in Settings, stays
+
 What's new in 1.79:
 - Likes are hearts instead of stars
 - Bottom bar: Home, Chat, Larpnet (in the middle), People, More
