@@ -1,3 +1,6 @@
+What's new in 1.82:
+- The Larpnet tab has views: "Larpnet" (posts started on Larpnet), "Everything" (also replies by Larpnet people to posts from outside Larpnet) and your own. Make your own with "+ Own view", as a channel in the website settings (tags, words, people, media)
+
 What's new in 1.81:
 - Chat: people on Larpnet are in a conversation straight away, with no invitation to accept. The notification says who added you
 

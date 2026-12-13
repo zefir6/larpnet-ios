@@ -20,6 +20,15 @@ final class TimelineViewModel {
     private(set) var isLoading = false
     private(set) var isLoadingMore = false
     var errorMessage: String?
+    /// Larpnet tab only: the chosen subview (`LarpnetSubview`) and the user's own channels.
+    private(set) var subview = LarpnetSubview.larpnet
+    private(set) var channels: [LarpnetSubviews.Channel] = []
+    private(set) var manageChannelsUrl: URL?
+
+    var showsSubviews: Bool {
+        if case .local = kind { return true }
+        return false
+    }
 
     private let kind: TimelineKind
     private let appContainer: AppContainer
@@ -46,7 +55,7 @@ final class TimelineViewModel {
         case .home:
             return try await api.homeTimeline(maxId: maxId, sinceId: sinceId)
         case .local:
-            return try await api.publicTimeline(maxId: maxId, sinceId: sinceId, local: true)
+            return try await api.publicTimeline(maxId: maxId, sinceId: sinceId, local: true, subview: subview)
         case .hashtag(let tag):
             return try await api.hashtagTimeline(tag: tag, maxId: maxId, sinceId: sinceId)
         }
@@ -62,10 +71,13 @@ final class TimelineViewModel {
 
     func loadInitial() async {
         guard statuses.isEmpty else { return }
+        await loadSubviews()
         isLoading = true
         defer { isLoading = false }
+        let requested = subview
         do {
             let page = try await fetchPage(maxId: nil)
+            guard requested == subview else { return }
             statuses = page.items
             nextMaxId = page.nextMaxId
             errorMessage = nil
@@ -75,8 +87,11 @@ final class TimelineViewModel {
     }
 
     func refresh() async {
+        await loadSubviews()
+        let requested = subview
         do {
             let page = try await fetchPage(maxId: nil)
+            guard requested == subview else { return }
             statuses = page.items
             nextMaxId = page.nextMaxId
             pendingNewPosts = []
@@ -90,11 +105,44 @@ final class TimelineViewModel {
         guard !isLoadingMore, let maxId = nextMaxId else { return }
         isLoadingMore = true
         defer { isLoadingMore = false }
+        let requested = subview
         do {
             let page = try await fetchPage(maxId: maxId)
+            guard requested == subview else { return }
             statuses.append(contentsOf: page.items)
             nextMaxId = page.nextMaxId
         } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    /// Larpnet tab: the user's channels, reloaded on pull-to-refresh so one just made on the web
+    /// shows up. A chosen channel deleted on the web falls back to the default.
+    private func loadSubviews() async {
+        guard showsSubviews, let subviews = try? await appContainer.friendicaAPI().larpnetSubviews() else { return }
+        channels = subviews.channels
+        manageChannelsUrl = subviews.manageUrl.flatMap(URL.init(string:))
+        if subview != LarpnetSubview.larpnet, subview != LarpnetSubview.all, !channels.contains(where: { $0.id == subview }) {
+            await select(subview: LarpnetSubview.larpnet)
+        }
+    }
+
+    func select(subview newValue: String) async {
+        guard newValue != subview else { return }
+        subview = newValue
+        statuses = []
+        pendingNewPosts = []
+        nextMaxId = nil
+        errorMessage = nil
+        isLoading = true
+        defer { isLoading = false }
+        do {
+            let page = try await fetchPage(maxId: nil)
+            guard newValue == subview else { return }
+            statuses = page.items
+            nextMaxId = page.nextMaxId
+        } catch {
+            guard newValue == subview else { return }
             errorMessage = String(describing: error)
         }
     }
@@ -122,9 +170,10 @@ final class TimelineViewModel {
 
     private func pollForNewPosts() async {
         guard let sinceId = statuses.first?.id else { return }
+        let requested = subview
         do {
             let page = try await fetchPage(maxId: nil, sinceId: sinceId)
-            guard !page.items.isEmpty else { return }
+            guard !page.items.isEmpty, requested == subview else { return }
             let knownIds = Set(pendingNewPosts.map(\.id))
             pendingNewPosts = page.items.filter { !knownIds.contains($0.id) } + pendingNewPosts
         } catch {
