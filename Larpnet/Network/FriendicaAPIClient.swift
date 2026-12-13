@@ -288,14 +288,23 @@ final class FriendicaAPIClient: Sendable {
         try await sendPaged(path: "api/v1/timelines/home", query: pagingQuery(maxId: maxId, sinceId: sinceId, limit: limit))
     }
 
+    /// `subview`: Larpnet tab subview (`LarpnetSubview`), only sent with `local == true`.
     func publicTimeline(
-        maxId: String? = nil, sinceId: String? = nil, limit: Int = 40, local: Bool? = nil
+        maxId: String? = nil, sinceId: String? = nil, limit: Int = 40, local: Bool? = nil, subview: String = ""
     ) async throws -> Page<Status> {
         var query = pagingQuery(maxId: maxId, sinceId: sinceId, limit: limit)
         if let local {
             query.append(URLQueryItem(name: "local", value: local ? "true" : "false"))
         }
+        if local == true, !subview.isEmpty {
+            query.append(URLQueryItem(name: "larpnet_subview", value: subview))
+        }
         return try await sendPaged(path: "api/v1/timelines/public", query: query)
+    }
+
+    /// Larpnet: the user's own subviews of the Larpnet tab, their channels (`LarpnetSubviews.php`).
+    func larpnetSubviews() async throws -> LarpnetSubviews {
+        try await send(path: "api/v1/larpnet/subviews")
     }
 
     func hashtagTimeline(
