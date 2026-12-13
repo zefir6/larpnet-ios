@@ -25,6 +25,16 @@ struct TimelineView: View {
 
     var body: some View {
         ScrollView {
+            if viewModel.showsSubviews {
+                SubviewBar(
+                    selected: viewModel.subview,
+                    channels: viewModel.channels,
+                    manageUrl: viewModel.manageChannelsUrl
+                ) { subview in
+                    Task { await viewModel.select(subview: subview) }
+                }
+                .padding(.top, 6)
+            }
             if !viewModel.pendingNewPosts.isEmpty {
                 NewPostsBanner(count: viewModel.pendingNewPosts.count) {
                     viewModel.mergePendingPosts()
