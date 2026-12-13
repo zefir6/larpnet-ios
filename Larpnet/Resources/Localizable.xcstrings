@@ -1680,6 +1680,16 @@
         }
       }
     },
+    "Everything": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystko"
+          }
+        }
+      }
+    },
     "Filter": {
       "localizations": {
         "pl": {
@@ -2726,6 +2736,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inne"
+          }
+        }
+      }
+    },
+    "Own view": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Własny widok"
           }
         }
       }

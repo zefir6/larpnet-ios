@@ -1,3 +1,6 @@
+Co nowego w 1.82:
+- Zakładka Larpnet ma widoki: „Larpnet” (wpisy rozpoczęte na Larpnecie), „Wszystko” (także odpowiedzi osób z Larpnetu na wpisy spoza Larpnetu) i Twoje własne. Własny widok tworzysz przyciskiem „+ Własny widok”, jako kanał w ustawieniach strony (tagi, słowa, osoby, media)
+
 Co nowego w 1.81:
 - Czat: osoby z Larpnetu od razu są w rozmowie, bez czekania na przyjęcie zaproszenia. Powiadomienie mówi, kto Cię dodaje
 
