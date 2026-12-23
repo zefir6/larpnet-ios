@@ -28,29 +28,67 @@ enum HomeView: String, CaseIterable, Identifiable {
     }
 }
 
-/// Filters of the home tab, as on the web's /network page: the tabs and, when the user has
-/// circles, the Circles widget ("All contacts" or one circle). Android: `HomeFilterRow.kt`.
+/// Filters of the home tab, as on the web's /network page: the tabs and a "Filters" chip
+/// opening the web's sidebar (circles, groups, pages, archives, protocols, account types,
+/// channels, saved searches, folders -- whichever the user has enabled on the web). One sidebar
+/// entry at a time; the chosen one shows as a chip with a cross. A channel has its own order, so
+/// the tabs hide for it. Android: `HomeFilterRow.kt`.
 struct HomeFilterBar: View {
     let view: HomeView
-    let circle: String?
-    let circles: [FriendicaCircle]
+    let filter: NetworkFilters.Filter?
+    let sections: [NetworkFilters.Section]
     let onSelectView: (HomeView) -> Void
-    let onSelectCircle: (String?) -> Void
+    let onSelectFilter: (NetworkFilters.Filter?) -> Void
+
+    @State private var showsSheet = false
 
     var body: some View {
         VStack(spacing: 0) {
-            chipRow {
-                ForEach(HomeView.allCases) { v in
-                    chip(v.title, isSelected: v == view) { onSelectView(v) }
-                }
-            }
-            if !circles.isEmpty {
+            if filter?.isChannel != true {
                 chipRow {
-                    chip(String(localized: "All contacts"), isSelected: circle == nil) { onSelectCircle(nil) }
-                    ForEach(circles) { c in
-                        chip(c.title, isSelected: c.id == circle) { onSelectCircle(c.id) }
+                    ForEach(HomeView.allCases) { v in
+                        chip(v.title, isSelected: v == view) { onSelectView(v) }
                     }
                 }
+            }
+            if !sections.isEmpty || filter != nil {
+                chipRow {
+                    Button {
+                        showsSheet = true
+                    } label: {
+                        Label("Filters", systemImage: "line.3.horizontal.decrease")
+                            .font(.subheadline)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .overlay(Capsule().stroke(Color.secondary.opacity(0.4)))
+                    }
+                    .buttonStyle(.plain)
+                    if let filter {
+                        Button {
+                            onSelectFilter(nil)
+                        } label: {
+                            HStack(spacing: 6) {
+                                Text(filter.title)
+                                Image(systemName: "xmark")
+                                    .font(.caption.weight(.bold))
+                            }
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .foregroundStyle(Color.white)
+                            .background(Capsule().fill(LarpnetTheme.accent))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text("Clear filter"))
+                        .accessibilityValue(Text(filter.title))
+                    }
+                }
+            }
+        }
+        .sheet(isPresented: $showsSheet) {
+            FilterSheet(sections: sections, selected: filter) { chosen in
+                showsSheet = false
+                onSelectFilter(chosen)
             }
         }
     }
@@ -74,6 +112,70 @@ struct HomeFilterBar: View {
                 .overlay(Capsule().stroke(isSelected ? Color.clear : Color.secondary.opacity(0.4)))
         }
         .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+/// The web sidebar as a list: a "No filter" row, then each section with its entries.
+private struct FilterSheet: View {
+    let sections: [NetworkFilters.Section]
+    let selected: NetworkFilters.Filter?
+    let onSelect: (NetworkFilters.Filter?) -> Void
+
+    @Environment(\.openURL) private var openURL
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    row(String(localized: "No filter"), avatar: nil, isSelected: selected == nil) { onSelect(nil) }
+                }
+                ForEach(sections) { section in
+                    Section {
+                        ForEach(section.items) { item in
+                            row(item.title, avatar: item.avatar, isSelected: item.filter == selected?.filter) { onSelect(item) }
+                        }
+                    } header: {
+                        HStack {
+                            Text(section.title)
+                            Spacer()
+                            if let url = section.manageUrl.flatMap(URL.init(string:)) {
+                                Button("Manage") { openURL(url) }
+                                    .font(.caption)
+                                    .textCase(nil)
+                            }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Filters")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Close") { dismiss() }
+                }
+            }
+        }
+    }
+
+    private func row(_ title: String, avatar: String?, isSelected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: 12) {
+                if let avatar {
+                    RemoteImage(url: URL(string: avatar))
+                        .frame(width: 28, height: 28)
+                        .clipShape(Circle())
+                }
+                Text(title)
+                    .foregroundStyle(Color.primary)
+                Spacer()
+                if isSelected {
+                    Image(systemName: "checkmark")
+                        .foregroundStyle(LarpnetTheme.accent)
+                }
+            }
+        }
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

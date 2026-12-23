@@ -25,12 +25,12 @@ final class TimelineViewModel {
     private(set) var channels: [LarpnetSubviews.Channel] = []
     private(set) var manageChannelsUrl: URL?
 
-    /// Home tab only: the web /network filters -- the view and an optional circle id.
+    /// Home tab only: the web /network tabs and sidebar -- one sidebar `filter` at a time.
     /// `homeFiltersAvailable` goes false on a server without `api/v1/larpnet/network`, which then
     /// gets the plain home timeline and no filter bar.
     private(set) var homeView = HomeView.activity
-    private(set) var circle: String?
-    private(set) var circles: [FriendicaCircle] = []
+    private(set) var filter: NetworkFilters.Filter?
+    private(set) var filterSections: [NetworkFilters.Section] = []
     private(set) var homeFiltersAvailable = true
 
     var showsSubviews: Bool {
@@ -44,7 +44,7 @@ final class TimelineViewModel {
     }
 
     /// What the list currently shows: a response for another filter is dropped.
-    private var filterKey: String { "\(subview)|\(homeView.rawValue)|\(circle ?? "")" }
+    private var filterKey: String { "\(subview)|\(homeView.rawValue)|\(filter?.filter ?? "")" }
 
     private let kind: TimelineKind
     private let appContainer: AppContainer
@@ -71,8 +71,8 @@ final class TimelineViewModel {
         case .home:
             guard homeFiltersAvailable else { return try await api.homeTimeline(maxId: maxId, sinceId: sinceId) }
             do {
-                return try await api.larpnetNetwork(view: homeView.rawValue, circle: circle, maxId: maxId, sinceId: sinceId)
-            } catch NetworkError.http(status: 404, _) where circle == nil {
+                return try await api.larpnetNetwork(view: homeView.rawValue, filter: filter?.filter, maxId: maxId, sinceId: sinceId)
+            } catch NetworkError.http(status: 404, _) where filter == nil {
                 // A server without the filters yet
                 homeFiltersAvailable = false
                 return try await api.homeTimeline(maxId: maxId, sinceId: sinceId)
@@ -95,7 +95,7 @@ final class TimelineViewModel {
     func loadInitial() async {
         guard statuses.isEmpty else { return }
         await loadSubviews()
-        await loadCircles()
+        await loadFilters()
         isLoading = true
         defer { isLoading = false }
         let requested = filterKey
@@ -112,7 +112,7 @@ final class TimelineViewModel {
 
     func refresh() async {
         await loadSubviews()
-        await loadCircles()
+        await loadFilters()
         let requested = filterKey
         do {
             let page = try await fetchPage(maxId: nil)
@@ -152,13 +152,13 @@ final class TimelineViewModel {
         }
     }
 
-    /// Home tab: the user's circles, reloaded on pull-to-refresh so one just made on the web shows
-    /// up. A chosen circle deleted on the web falls back to every contact.
-    private func loadCircles() async {
-        guard showsHomeFilters, let circles = try? await appContainer.friendicaAPI().circles() else { return }
-        self.circles = circles
-        if let circle, !circles.contains(where: { $0.id == circle }) {
-            await select(circle: nil)
+    /// Home tab: the web sidebar, reloaded on pull-to-refresh so a circle or channel just made on
+    /// the web shows up. A chosen entry that is gone falls back to no filter.
+    private func loadFilters() async {
+        guard showsHomeFilters, let filters = try? await appContainer.friendicaAPI().larpnetNetworkFilters() else { return }
+        filterSections = filters.sections
+        if let filter, !filters.sections.contains(where: { $0.items.contains { $0.filter == filter.filter } }) {
+            await select(filter: nil)
         }
     }
 
@@ -168,9 +168,9 @@ final class TimelineViewModel {
         await reload()
     }
 
-    /// nil: every contact. Choosing the chosen circle again goes back to every contact.
-    func select(circle newValue: String?) async {
-        circle = newValue == circle ? nil : newValue
+    /// nil: no sidebar filter. Choosing the chosen one again clears it.
+    func select(filter newValue: NetworkFilters.Filter?) async {
+        filter = newValue?.filter == filter?.filter ? nil : newValue
         await reload()
     }
 

@@ -28,10 +28,10 @@ struct TimelineView: View {
             if viewModel.showsHomeFilters {
                 HomeFilterBar(
                     view: viewModel.homeView,
-                    circle: viewModel.circle,
-                    circles: viewModel.circles,
+                    filter: viewModel.filter,
+                    sections: viewModel.filterSections,
                     onSelectView: { view in Task { await viewModel.select(homeView: view) } },
-                    onSelectCircle: { circle in Task { await viewModel.select(circle: circle) } }
+                    onSelectFilter: { filter in Task { await viewModel.select(filter: filter) } }
                 )
                 .padding(.top, 6)
             }

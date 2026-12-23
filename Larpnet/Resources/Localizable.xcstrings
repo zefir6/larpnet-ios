@@ -790,16 +790,6 @@
         }
       }
     },
-    "All contacts": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wszystkie kontakty"
-          }
-        }
-      }
-    },
     "An announcements channel. People follow it and get its posts.": {
       "localizations": {
         "pl": {
@@ -1146,6 +1136,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wyczyść wszystko"
+          }
+        }
+      }
+    },
+    "Clear filter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń filtr"
           }
         }
       }
@@ -1720,6 +1720,16 @@
         }
       }
     },
+    "Filters": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtry"
+          }
+        }
+      }
+    },
     "Follow": {
       "localizations": {
         "pl": {
@@ -2240,6 +2250,16 @@
         }
       }
     },
+    "Manage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zarządzaj"
+          }
+        }
+      }
+    },
     "Manually approve followers": {
       "localizations": {
         "pl": {
@@ -2536,6 +2556,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie ma e-maila? Sprawdź folder ze spamem. Niepotwierdzone konta są usuwane po 48 godzinach."
+          }
+        }
+      }
+    },
+    "No filter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez filtra"
           }
         }
       }

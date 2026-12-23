@@ -1,5 +1,6 @@
 What's new in 1.83:
-- The home tab has the same filters as the website: "Latest activity", "Latest posts", "Latest creation", "Personal" (posts that involve you), "Bookmarked", and, if you have circles, posts from one circle only
+- The home tab has the website's tabs: Latest activity, Latest posts, Latest creation, Personal, Bookmarked
+- "Filters" shows posts from one circle, group, page, channel, month, protocol, account type, saved search or folder only, like the website's sidebar
 
 What's new in 1.82:
 - The Larpnet tab has views: "Larpnet" (posts started on Larpnet), "Everything" (also replies by Larpnet people to posts from outside Larpnet) and your own. Make your own with "+ Own view", as a channel in the website settings (tags, words, people, media)

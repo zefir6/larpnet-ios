@@ -302,17 +302,22 @@ final class FriendicaAPIClient: Sendable {
         return try await sendPaged(path: "api/v1/timelines/public", query: query)
     }
 
-    /// Larpnet: the home tab with the web /network filters (`LarpnetNetwork.php`): `view` is a
-    /// `HomeView` raw value, `circle` a circle id.
+    /// Larpnet: the home tab as the web /network page (`LarpnetNetwork.php`): `view` is a
+    /// `HomeView` raw value, `filter` a sidebar entry's `filter`.
     func larpnetNetwork(
-        view: String, circle: String?, maxId: String? = nil, sinceId: String? = nil, limit: Int = 40
+        view: String, filter: String?, maxId: String? = nil, sinceId: String? = nil, limit: Int = 40
     ) async throws -> Page<Status> {
         var query = pagingQuery(maxId: maxId, sinceId: sinceId, limit: limit)
         query.append(URLQueryItem(name: "view", value: view))
-        if let circle {
-            query.append(URLQueryItem(name: "circle", value: circle))
+        if let filter {
+            query.append(URLQueryItem(name: "filter", value: filter))
         }
         return try await sendPaged(path: "api/v1/larpnet/network", query: query)
+    }
+
+    /// Larpnet: the web /network sidebar for the home tab.
+    func larpnetNetworkFilters() async throws -> NetworkFilters {
+        try await send(path: "api/v1/larpnet/network/filters")
     }
 
     /// Larpnet: the user's own subviews of the Larpnet tab, their channels (`LarpnetSubviews.php`).
