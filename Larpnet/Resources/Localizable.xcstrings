@@ -970,6 +970,16 @@
         }
       }
     },
+    "Bookmarked": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W zakładkach"
+          }
+        }
+      }
+    },
     "Boosted by %@": {
       "localizations": {
         "pl": {
@@ -1126,6 +1136,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wyczyść wszystko"
+          }
+        }
+      }
+    },
+    "Clear filter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń filtr"
           }
         }
       }
@@ -1700,6 +1720,16 @@
         }
       }
     },
+    "Filters": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filtry"
+          }
+        }
+      }
+    },
     "Follow": {
       "localizations": {
         "pl": {
@@ -2140,6 +2170,36 @@
         }
       }
     },
+    "Latest activity": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnia aktywność"
+          }
+        }
+      }
+    },
+    "Latest creation": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnio utworzone"
+          }
+        }
+      }
+    },
+    "Latest posts": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatnie wpisy"
+          }
+        }
+      }
+    },
     "Leave chat": {
       "localizations": {
         "pl": {
@@ -2186,6 +2246,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Małe litery, cyfry i _. Adres: @%@@%@"
+          }
+        }
+      }
+    },
+    "Manage": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zarządzaj"
           }
         }
       }
@@ -2486,6 +2556,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nie ma e-maila? Sprawdź folder ze spamem. Niepotwierdzone konta są usuwane po 48 godzinach."
+          }
+        }
+      }
+    },
+    "No filter": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez filtra"
           }
         }
       }
@@ -2836,6 +2916,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Obserwowani"
+          }
+        }
+      }
+    },
+    "Personal": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Osobiste"
           }
         }
       }
