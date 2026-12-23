@@ -25,6 +25,16 @@ struct TimelineView: View {
 
     var body: some View {
         ScrollView {
+            if viewModel.showsHomeFilters {
+                HomeFilterBar(
+                    view: viewModel.homeView,
+                    circle: viewModel.circle,
+                    circles: viewModel.circles,
+                    onSelectView: { view in Task { await viewModel.select(homeView: view) } },
+                    onSelectCircle: { circle in Task { await viewModel.select(circle: circle) } }
+                )
+                .padding(.top, 6)
+            }
             if viewModel.showsSubviews {
                 SubviewBar(
                     selected: viewModel.subview,

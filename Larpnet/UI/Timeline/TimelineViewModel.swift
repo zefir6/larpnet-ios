@@ -25,10 +25,26 @@ final class TimelineViewModel {
     private(set) var channels: [LarpnetSubviews.Channel] = []
     private(set) var manageChannelsUrl: URL?
 
+    /// Home tab only: the web /network filters -- the view and an optional circle id.
+    /// `homeFiltersAvailable` goes false on a server without `api/v1/larpnet/network`, which then
+    /// gets the plain home timeline and no filter bar.
+    private(set) var homeView = HomeView.activity
+    private(set) var circle: String?
+    private(set) var circles: [FriendicaCircle] = []
+    private(set) var homeFiltersAvailable = true
+
     var showsSubviews: Bool {
         if case .local = kind { return true }
         return false
     }
+
+    var showsHomeFilters: Bool {
+        if case .home = kind { return homeFiltersAvailable }
+        return false
+    }
+
+    /// What the list currently shows: a response for another filter is dropped.
+    private var filterKey: String { "\(subview)|\(homeView.rawValue)|\(circle ?? "")" }
 
     private let kind: TimelineKind
     private let appContainer: AppContainer
@@ -53,7 +69,14 @@ final class TimelineViewModel {
         let api = try appContainer.friendicaAPI()
         switch kind {
         case .home:
-            return try await api.homeTimeline(maxId: maxId, sinceId: sinceId)
+            guard homeFiltersAvailable else { return try await api.homeTimeline(maxId: maxId, sinceId: sinceId) }
+            do {
+                return try await api.larpnetNetwork(view: homeView.rawValue, circle: circle, maxId: maxId, sinceId: sinceId)
+            } catch NetworkError.http(status: 404, _) where circle == nil {
+                // A server without the filters yet
+                homeFiltersAvailable = false
+                return try await api.homeTimeline(maxId: maxId, sinceId: sinceId)
+            }
         case .local:
             return try await api.publicTimeline(maxId: maxId, sinceId: sinceId, local: true, subview: subview)
         case .hashtag(let tag):
@@ -72,12 +95,13 @@ final class TimelineViewModel {
     func loadInitial() async {
         guard statuses.isEmpty else { return }
         await loadSubviews()
+        await loadCircles()
         isLoading = true
         defer { isLoading = false }
-        let requested = subview
+        let requested = filterKey
         do {
             let page = try await fetchPage(maxId: nil)
-            guard requested == subview else { return }
+            guard requested == filterKey else { return }
             statuses = page.items
             nextMaxId = page.nextMaxId
             errorMessage = nil
@@ -88,10 +112,11 @@ final class TimelineViewModel {
 
     func refresh() async {
         await loadSubviews()
-        let requested = subview
+        await loadCircles()
+        let requested = filterKey
         do {
             let page = try await fetchPage(maxId: nil)
-            guard requested == subview else { return }
+            guard requested == filterKey else { return }
             statuses = page.items
             nextMaxId = page.nextMaxId
             pendingNewPosts = []
@@ -105,10 +130,10 @@ final class TimelineViewModel {
         guard !isLoadingMore, let maxId = nextMaxId else { return }
         isLoadingMore = true
         defer { isLoadingMore = false }
-        let requested = subview
+        let requested = filterKey
         do {
             let page = try await fetchPage(maxId: maxId)
-            guard requested == subview else { return }
+            guard requested == filterKey else { return }
             statuses.append(contentsOf: page.items)
             nextMaxId = page.nextMaxId
         } catch {
@@ -127,9 +152,36 @@ final class TimelineViewModel {
         }
     }
 
+    /// Home tab: the user's circles, reloaded on pull-to-refresh so one just made on the web shows
+    /// up. A chosen circle deleted on the web falls back to every contact.
+    private func loadCircles() async {
+        guard showsHomeFilters, let circles = try? await appContainer.friendicaAPI().circles() else { return }
+        self.circles = circles
+        if let circle, !circles.contains(where: { $0.id == circle }) {
+            await select(circle: nil)
+        }
+    }
+
+    func select(homeView newValue: HomeView) async {
+        guard newValue != homeView else { return }
+        homeView = newValue
+        await reload()
+    }
+
+    /// nil: every contact. Choosing the chosen circle again goes back to every contact.
+    func select(circle newValue: String?) async {
+        circle = newValue == circle ? nil : newValue
+        await reload()
+    }
+
     func select(subview newValue: String) async {
         guard newValue != subview else { return }
         subview = newValue
+        await reload()
+    }
+
+    private func reload() async {
+        let newValue = filterKey
         statuses = []
         pendingNewPosts = []
         nextMaxId = nil
@@ -138,11 +190,11 @@ final class TimelineViewModel {
         defer { isLoading = false }
         do {
             let page = try await fetchPage(maxId: nil)
-            guard newValue == subview else { return }
+            guard newValue == filterKey else { return }
             statuses = page.items
             nextMaxId = page.nextMaxId
         } catch {
-            guard newValue == subview else { return }
+            guard newValue == filterKey else { return }
             errorMessage = String(describing: error)
         }
     }
@@ -170,11 +222,11 @@ final class TimelineViewModel {
 
     private func pollForNewPosts() async {
         guard let sinceId = statuses.first?.id else { return }
-        let requested = subview
+        let requested = filterKey
         do {
             let page = try await fetchPage(maxId: nil, sinceId: sinceId)
-            guard !page.items.isEmpty, requested == subview else { return }
-            let knownIds = Set(pendingNewPosts.map(\.id))
+            guard !page.items.isEmpty, requested == filterKey else { return }
+            let knownIds = Set(pendingNewPosts.map(\.id)).union(statuses.map(\.id))
             pendingNewPosts = page.items.filter { !knownIds.contains($0.id) } + pendingNewPosts
         } catch {
             // Silent -- a failed background poll shouldn't surface an error banner over an
