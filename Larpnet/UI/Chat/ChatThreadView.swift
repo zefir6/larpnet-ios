@@ -329,20 +329,32 @@ struct ChatThreadView: View {
         }
     }
 
-    /// The body with @mentions in bold accent; a mention of a Larpnet account links to its
-    /// profile (handled by the bubble's `openURL`).
+    /// The body with @mentions in bold accent (a mention of a Larpnet account links to its
+    /// profile, handled by the bubble's `openURL`) and web addresses as underlined links, which
+    /// the bubble leaves to the system (Safari, or the app itself for larpnet.pl links).
     private func messageText(_ message: ChatMessage) -> AttributedString {
-        guard !message.mentionLinks.isEmpty else { return AttributedString(message.body) }
+        let segments = message.mentionLinks.isEmpty
+            ? [ChatTextSegment(text: message.body, userId: nil)]
+            : ChatMentions.split(message.body, links: message.mentionLinks)
         var out = AttributedString()
-        for segment in ChatMentions.split(message.body, links: message.mentionLinks) {
-            var part = AttributedString(segment.text)
-            if let userId = segment.userId {
-                part.foregroundColor = LarpnetTheme.accent
-                part.inlinePresentationIntent = .stronglyEmphasized
-                if onOpenProfile != nil, let nickname = appContainer.matrixClientStore.friendicaNickname(userId: userId),
-                   let url = URL(string: "larpnet-mention://\(nickname)") {
-                    part.link = url
+        for segment in segments {
+            guard let userId = segment.userId else {
+                for piece in ChatLinks.split(segment.text) {
+                    var part = AttributedString(piece.text)
+                    if let url = piece.url {
+                        part.link = url
+                        part.underlineStyle = .single
+                    }
+                    out += part
                 }
+                continue
+            }
+            var part = AttributedString(segment.text)
+            part.foregroundColor = LarpnetTheme.accent
+            part.inlinePresentationIntent = .stronglyEmphasized
+            if onOpenProfile != nil, let nickname = appContainer.matrixClientStore.friendicaNickname(userId: userId),
+               let url = URL(string: "larpnet-mention://\(nickname)") {
+                part.link = url
             }
             out += part
         }

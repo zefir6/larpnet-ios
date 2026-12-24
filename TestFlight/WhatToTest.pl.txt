@@ -1,3 +1,6 @@
+Co nowego w 1.85:
+- Linki w wiadomościach na czacie można stuknąć: otwierają się w Safari, a linki do Larpnetu w aplikacji
+
 Co nowego w 1.84:
 - Logowanie przez Google i Apple: na stronie logowania wybierz „Zaloguj przez Google” lub „Zaloguj przez Apple”. Jeśli nie masz jeszcze konta na Larpnecie, wystarczy wybrać nazwę użytkownika
 - Na ekranie logowania podpowiedź, że można tak zalogować się i założyć konto
