@@ -15,7 +15,8 @@ struct LoginView: View {
 
     init(appContainer: AppContainer, onLoggedIn: @escaping () -> Void) {
         _viewModel = State(initialValue: LoginViewModel(
-            oAuthFlow: appContainer.oAuthFlow, tokenStore: appContainer.tokenStore
+            oAuthFlow: appContainer.oAuthFlow, tokenStore: appContainer.tokenStore,
+            authAPIFactory: appContainer.authAPI(baseURL:)
         ))
         self.appContainer = appContainer
         self.onLoggedIn = onLoggedIn
@@ -60,12 +61,14 @@ struct LoginView: View {
                 Button("Log in") { viewModel.login() }
                     .buttonStyle(.borderedProminent)
                     .tint(LarpnetTheme.navBar)
-                Text("Have a Google or Apple account? Log in with it – if you don't have a Larpnet account yet, one is created right away.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 24)
-                    .padding(.top, 8)
+                if let hint = viewModel.ssoHint {
+                    Text(hint)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 8)
+                }
                 Text("Don't have an account yet?")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -107,6 +110,7 @@ struct LoginView: View {
             )
         }
         .task { checkApproval() }
+        .task { await viewModel.loadSsoProviders() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { checkApproval() }
         }

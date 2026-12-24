@@ -1970,12 +1970,32 @@
         }
       }
     },
+    "Have a Google account? Log in with it – if you don't have a Larpnet account yet, one is created right away.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz konto Google? Zaloguj się nim – jeśli nie masz jeszcze konta na Larpnecie, założy się od razu."
+          }
+        }
+      }
+    },
     "Have a Google or Apple account? Log in with it – if you don't have a Larpnet account yet, one is created right away.": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "Masz konto Google lub Apple? Zaloguj się nim – jeśli nie masz jeszcze konta na Larpnecie, założy się od razu."
+          }
+        }
+      }
+    },
+    "Have an Apple account? Log in with it – if you don't have a Larpnet account yet, one is created right away.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz konto Apple? Zaloguj się nim – jeśli nie masz jeszcze konta na Larpnecie, założy się od razu."
           }
         }
       }
@@ -2080,6 +2100,16 @@
         }
       }
     },
+    "Invalid server address.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieprawidłowy adres serwera."
+          }
+        }
+      }
+    },
     "Join": {
       "localizations": {
         "pl": {
@@ -2116,6 +2146,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Larpnet nie toleruje szkodliwych treści ani nękania. Zgłaszaj lub blokuj z menu każdego wpisu lub profilu."
+          }
+        }
+      }
+    },
+    "Larpnet is being updated or is briefly unavailable. Try again in a moment.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Larpnet jest aktualizowany albo chwilowo niedostępny. Spróbuj ponownie za chwilę."
           }
         }
       }
@@ -2550,6 +2590,16 @@
         }
       }
     },
+    "No connection to the server. Check your internet connection and try again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak połączenia z serwerem. Sprawdź połączenie z internetem i spróbuj ponownie."
+          }
+        }
+      }
+    },
     "No conversations yet": {
       "localizations": {
         "pl": {
@@ -2976,6 +3026,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rozsuń palce, żeby powiększyć, przeciągnij, żeby przesunąć"
+          }
+        }
+      }
+    },
+    "Please log in again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaloguj się ponownie."
+          }
+        }
+      }
+    },
+    "Please log out and log in again to allow this.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wyloguj się i zaloguj ponownie, aby na to zezwolić."
           }
         }
       }
@@ -3420,6 +3490,16 @@
         }
       }
     },
+    "Server error (%lld). Try again later.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Błąd serwera (%lld). Spróbuj ponownie później."
+          }
+        }
+      }
+    },
     "Server returned an invalid avatar URL.": {
       "localizations": {
         "pl": {
@@ -3670,6 +3750,16 @@
         }
       }
     },
+    "The server refused the request (%lld).": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serwer odrzucił żądanie (%lld)."
+          }
+        }
+      }
+    },
     "This can't be undone.": {
       "localizations": {
         "pl": {
@@ -3836,6 +3926,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cofnij"
+          }
+        }
+      }
+    },
+    "Unexpected answer from the server. Try again later.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieoczekiwana odpowiedź serwera. Spróbuj ponownie później."
           }
         }
       }
@@ -4196,6 +4296,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stary klucz przestanie działać. Wybierz nowy – losowy albo własną frazę."
+          }
+        }
+      }
+    },
+    "Your session has ended. Please log in again.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesja wygasła. Zaloguj się ponownie."
           }
         }
       }
