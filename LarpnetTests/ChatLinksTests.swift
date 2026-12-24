@@ -30,3 +30,13 @@ final class ChatLinksTests: XCTestCase {
         XCTAssertEqual(ChatLinks.split("zażółć https://x.pl b").map(\.text).joined(), "zażółć https://x.pl b")
     }
 }
+
+final class FullSizeAvatarURLTests: XCTestCase {
+    func testDropsTheSizeSegment() {
+        XCTAssertEqual(
+            ProfileView.fullSizeAvatarURL("https://larpnet.pl/photo/contact/320/abc-123?ts=1"),
+            "https://larpnet.pl/photo/contact/abc-123?ts=1"
+        )
+        XCTAssertEqual(ProfileView.fullSizeAvatarURL("https://x.social/a.png"), "https://x.social/a.png")
+    }
+}

@@ -1,6 +1,7 @@
 Co nowego w 1.85:
 - Linki w wiadomościach na czacie można stuknąć i otwierają się w Safari
 - Przytrzymaj reakcję pod wiadomością na czacie, aby zobaczyć, kto ją dodał
+- Stuknij zdjęcie profilowe na profilu, aby zobaczyć je w pełnym rozmiarze
 
 Co nowego w 1.84:
 - Logowanie przez Google i Apple: na stronie logowania wybierz „Zaloguj przez Google” lub „Zaloguj przez Apple”. Jeśli nie masz jeszcze konta na Larpnecie, wystarczy wybrać nazwę użytkownika
