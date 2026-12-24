@@ -76,8 +76,11 @@ struct StatusCard: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack(alignment: .top) {
+                    // Only the picture and name open the profile; the empty space next to them is
+                    // part of the post and opens the thread (a one-line post's header is most of
+                    // the card -- tapping beside the name opened the wall).
                     Button { onOpenProfile(displayed.account.id) } label: {
-                        AccountRow(account: displayed.account)
+                        AccountRow(account: displayed.account, fillsWidth: false)
                     }
                     .buttonStyle(.plain)
                     Spacer(minLength: 0)

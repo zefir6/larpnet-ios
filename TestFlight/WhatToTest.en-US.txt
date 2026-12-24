@@ -2,6 +2,7 @@ What's new in 1.85:
 - Links in chat messages can be tapped and open in Safari
 - Touch and hold a reaction under a chat message to see who added it
 - Tap the profile picture on a profile to see it full size
+- Tapping next to a post author's name opens the post, not their profile (the picture and name open the profile)
 
 What's new in 1.84:
 - Sign in with Google and Apple: on the login page choose "Sign in with Google" or "Sign in with Apple". If you don't have a Larpnet account yet, just pick a username
