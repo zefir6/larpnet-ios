@@ -1,3 +1,7 @@
+Co nowego w 1.83:
+- Strona główna ma zakładki jak na stronie: Ostatnia aktywność, Ostatnie wpisy, Ostatnio utworzone, Osobiste, W zakładkach
+- Przycisk „Filtry” pokazuje wpisy tylko z kręgu, grupy, strony, kanału, miesiąca, protokołu, typu konta, zapisanego wyszukiwania lub folderu — jak panel boczny na stronie
+
 Co nowego w 1.82:
 - Zakładka Larpnet ma widoki: „Larpnet” (wpisy rozpoczęte na Larpnecie), „Wszystko” (także odpowiedzi osób z Larpnetu na wpisy spoza Larpnetu) i Twoje własne. Własny widok tworzysz przyciskiem „+ Własny widok”, jako kanał w ustawieniach strony (tagi, słowa, osoby, media)
 

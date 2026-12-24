@@ -2,7 +2,10 @@ name: Release notes check
 
 on:
   pull_request:
-    branches: [test, main]
+    # Not test/main: those promotion pull requests are opened by GitHub Actions, whose
+    # pull requests can't start workflows -- each one only showed up as a failed run. The
+    # release workflows check the notes themselves before promoting.
+    branches: [dev]
 
 permissions:
   contents: read
