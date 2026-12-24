@@ -5,6 +5,9 @@ import SwiftUI
 struct AccountRow: View {
     let account: Account
     var subtitle: String? = nil
+    /// false: only as wide as the picture and name, so the button around it (a post's header)
+    /// doesn't take taps on the empty space next to them.
+    var fillsWidth: Bool = true
 
     var body: some View {
         HStack(spacing: 10) {
@@ -27,7 +30,9 @@ struct AccountRow: View {
                         .lineLimit(1)
                 }
             }
-            Spacer(minLength: 0)
+            if fillsWidth {
+                Spacer(minLength: 0)
+            }
         }
         // Rows sit in `.plain` buttons, which only hit-test drawn content; without this the
         // empty space between the name and the trailing edge doesn't respond to taps.
