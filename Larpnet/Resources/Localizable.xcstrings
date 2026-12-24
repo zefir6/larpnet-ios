@@ -1970,6 +1970,16 @@
         }
       }
     },
+    "Have a Google or Apple account? Log in with it – if you don't have a Larpnet account yet, one is created right away.": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masz konto Google lub Apple? Zaloguj się nim – jeśli nie masz jeszcze konta na Larpnecie, założy się od razu."
+          }
+        }
+      }
+    },
     "Hidden posts": {
       "localizations": {
         "pl": {

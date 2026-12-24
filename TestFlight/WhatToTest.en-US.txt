@@ -1,3 +1,7 @@
+What's new in 1.84:
+- Sign in with Google and Apple: on the login page choose "Sign in with Google" or "Sign in with Apple". If you don't have a Larpnet account yet, just pick a username
+- The login screen now says you can log in and sign up this way
+
 What's new in 1.83:
 - The home tab has the website's tabs: Latest activity, Latest posts, Latest creation, Personal, Bookmarked
 - "Filters" shows posts from one circle, group, page, channel, month, protocol, account type, saved search or folder only, like the website's sidebar

@@ -60,6 +60,12 @@ struct LoginView: View {
                 Button("Log in") { viewModel.login() }
                     .buttonStyle(.borderedProminent)
                     .tint(LarpnetTheme.navBar)
+                Text("Have a Google or Apple account? Log in with it – if you don't have a Larpnet account yet, one is created right away.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 8)
                 Text("Don't have an account yet?")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
