@@ -331,7 +331,7 @@ struct ChatThreadView: View {
 
     /// The body with @mentions in bold accent (a mention of a Larpnet account links to its
     /// profile, handled by the bubble's `openURL`) and web addresses as underlined links, which
-    /// the bubble leaves to the system (Safari, or the app itself for larpnet.pl links).
+    /// the bubble leaves to the system (Safari).
     private func messageText(_ message: ChatMessage) -> AttributedString {
         let segments = message.mentionLinks.isEmpty
             ? [ChatTextSegment(text: message.body, userId: nil)]
