@@ -91,6 +91,8 @@ struct ChatReaction: Sendable, Hashable, Identifiable {
     let key: String
     let count: Int
     let mine: Bool
+    /// Display names of everyone else who used this emoji, in order (long press shows them).
+    var others: [String] = []
     var id: String { key }
 }
 

@@ -10,6 +10,7 @@ struct ProfileView: View {
     // and since the cache is already correctly seeded by then, that's a guaranteed hit, not a
     // network round-trip.
     @State private var avatarRefreshToken = 0
+    @State private var avatarGallery: MediaGalleryContext?
     let appContainer: AppContainer
     let onOpenThread: (Status) -> Void
     let onOpenProfile: (String) -> Void
@@ -43,6 +44,12 @@ struct ProfileView: View {
         self.onOpenContacts = onOpenContacts
     }
 
+    /// Friendica's avatar URLs carry a pixel size (`/photo/contact/320/<guid>`); without it the
+    /// server answers with the original picture. Other URLs are left as they are.
+    static func fullSizeAvatarURL(_ url: String) -> String {
+        url.replacingOccurrences(of: #"/photo/contact/\d+/"#, with: "/photo/contact/", options: .regularExpression)
+    }
+
     var body: some View {
         ScrollView {
             if let account = viewModel.account {
@@ -50,6 +57,20 @@ struct ProfileView: View {
                     RemoteImage(url: URL(string: account.avatar), refreshToken: viewModel.isOwnProfile ? avatarRefreshToken : 0)
                         .frame(width: 72, height: 72)
                         .clipShape(Circle())
+                        .contentShape(Circle())
+                        // Tap: the picture full size, in the same viewer as post photos.
+                        .onTapGesture {
+                            guard !account.avatar.isEmpty else { return }
+                            avatarGallery = MediaGalleryContext(
+                                attachments: [MediaAttachment(
+                                    id: "avatar-\(account.id)-\(avatarRefreshToken)", mediaType: "image",
+                                    url: Self.fullSizeAvatarURL(account.avatar)
+                                )],
+                                initialIndex: 0
+                            )
+                        }
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityLabel(Text("Show profile picture"))
                     Text(account.displayName.isEmpty ? account.username : account.displayName)
                         .font(.title3.bold())
                     HStack(spacing: 6) {
@@ -173,6 +194,9 @@ struct ProfileView: View {
             }
         }
         .task { await viewModel.load() }
+        .fullScreenCover(item: $avatarGallery) { context in
+            MediaGalleryView(context: context)
+        }
         // `.task` only runs once, the first time this view is inserted -- it does not re-run
         // when the view merely reappears after a pushed child (e.g. Edit Profile) pops. Without
         // this, an avatar/display-name/bio change made on Edit Profile never becomes visible

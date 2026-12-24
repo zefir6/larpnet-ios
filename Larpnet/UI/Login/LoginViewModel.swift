@@ -17,13 +17,37 @@ enum LoginUIState: Equatable {
 @Observable
 final class LoginViewModel {
     private(set) var uiState: LoginUIState = .idle
+    /// "google" / "apple" offered by the server's web login, for the hint under the login
+    /// button. Empty (no hint) until known, and when the server has none or can't be asked.
+    private(set) var ssoProviders: [String] = []
 
     private let oAuthFlow: OAuthFlow
     private let tokenStore: TokenStore
+    private let authAPIFactory: (URL) -> AuthAPI
 
-    init(oAuthFlow: OAuthFlow, tokenStore: TokenStore) {
+    init(oAuthFlow: OAuthFlow, tokenStore: TokenStore, authAPIFactory: @escaping (URL) -> AuthAPI) {
         self.oAuthFlow = oAuthFlow
         self.tokenStore = tokenStore
+        self.authAPIFactory = authAPIFactory
+    }
+
+    func loadSsoProviders() async {
+        guard let baseURL = InstanceURL.normalize(tokenStore.preferredInstance) else { return }
+        let providers = (try? await authAPIFactory(baseURL).ssoProviders()) ?? []
+        ssoProviders = providers.filter { $0 == "google" || $0 == "apple" }
+    }
+
+    var ssoHint: String? {
+        switch (ssoProviders.contains("google"), ssoProviders.contains("apple")) {
+        case (true, true):
+            return String(localized: "Have a Google or Apple account? Log in with it – if you don't have a Larpnet account yet, one is created right away.")
+        case (true, false):
+            return String(localized: "Have a Google account? Log in with it – if you don't have a Larpnet account yet, one is created right away.")
+        case (false, true):
+            return String(localized: "Have an Apple account? Log in with it – if you don't have a Larpnet account yet, one is created right away.")
+        case (false, false):
+            return nil
+        }
     }
 
     func login() {

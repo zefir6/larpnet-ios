@@ -29,6 +29,14 @@ struct MediaAttachment: Decodable, Sendable, Hashable, Identifiable {
         case mediaDescription = "description"
     }
 
+    init(id: String, mediaType: String, url: String, previewUrl: String? = nil, mediaDescription: String? = nil) {
+        self.id = id
+        self.mediaType = mediaType
+        self.url = url
+        self.previewUrl = previewUrl
+        self.mediaDescription = mediaDescription
+    }
+
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         id = try c.decode(String.self, forKey: .id)
