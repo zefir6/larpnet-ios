@@ -39,6 +39,17 @@ struct AuthAPI: Sendable {
         )
     }
 
+    /// "google" / "apple": the sign-in buttons the server's web login page offers (public,
+    /// friendica-larpnet `GET /api/v1/larpnet/sso`), for the login screen's hint.
+    func ssoProviders() async throws -> [String] {
+        struct Response: Decodable { let providers: [String] }
+        let (data, response) = try await session.data(from: baseURL.appendingPathComponent("api/v1/larpnet/sso"))
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
+            return []
+        }
+        return try JSONDecoder().decode(Response.self, from: data).providers
+    }
+
     private func postForm<T: Decodable>(path: String, fields: [String: String]) async throws -> T {
         var request = URLRequest(url: baseURL.appendingPathComponent(path))
         request.httpMethod = "POST"
