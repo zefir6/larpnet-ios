@@ -1529,7 +1529,10 @@ final class ChatTimelineHandle {
         let reactions = msgLike.reactions.map { reaction in
             ChatReaction(
                 key: reaction.key, count: reaction.senders.count,
-                mine: ownUserId.map { own in reaction.senders.contains { $0.senderId == own } } ?? false
+                mine: ownUserId.map { own in reaction.senders.contains { $0.senderId == own } } ?? false,
+                others: reaction.senders.map(\.senderId)
+                    .reduce(into: [String]()) { ids, id in if !ids.contains(id) && id != ownUserId { ids.append(id) } }
+                    .map { resolveDisplayName($0, nil) }
             )
         }
         var sdkDisplayName: String?
