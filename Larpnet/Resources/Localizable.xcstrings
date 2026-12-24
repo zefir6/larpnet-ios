@@ -3870,6 +3870,16 @@
         }
       }
     },
+    "Touch and hold to see who reacted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przytrzymaj, aby zobaczyć, kto zareagował"
+          }
+        }
+      }
+    },
     "Try again": {
       "localizations": {
         "pl": {
@@ -4146,6 +4156,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wczoraj"
+          }
+        }
+      }
+    },
+    "You": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ty"
           }
         }
       }

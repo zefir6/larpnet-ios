@@ -489,7 +489,8 @@ struct ChatThreadView: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// Emoji chips under a message; yours are highlighted, tapping one toggles yours.
+    /// Emoji chips under a message; yours are highlighted, tapping one toggles yours, and a long
+    /// press lists who reacted.
     private func reactionsRow(_ message: ChatMessage) -> some View {
         HStack(spacing: 4) {
             ForEach(message.reactions) { reaction in
@@ -512,6 +513,18 @@ struct ChatThreadView: View {
                     .overlay(Capsule().strokeBorder(reaction.mine ? LarpnetTheme.accent : .clear, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
+                // Long press: who reacted, you first.
+                .contextMenu {
+                    Section(reaction.key) {
+                        if reaction.mine {
+                            Text("You")
+                        }
+                        ForEach(Array(reaction.others.enumerated()), id: \.offset) { _, name in
+                            Text(verbatim: name)
+                        }
+                    }
+                }
+                .accessibilityHint(Text("Touch and hold to see who reacted"))
             }
         }
     }
