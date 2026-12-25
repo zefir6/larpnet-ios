@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  ASC_SCREENSHOTS_ARGS: --dry-run
+  ASC_SCREENSHOTS_ARGS: --create-version
 
 jobs:
   upload:
