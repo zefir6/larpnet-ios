@@ -120,6 +120,8 @@ struct LoginView: View {
         .onChange(of: viewModel.uiState) { _, newValue in
             if newValue == .loggedIn { onLoggedIn() }
         }
+        // iPad: the form stays phone-width in the middle instead of stretching across.
+        .frame(maxWidth: ReadableLayout.formMaxWidth)
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(LarpnetTheme.pageBackground)

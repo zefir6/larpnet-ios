@@ -1,3 +1,3 @@
-What's new in 1.86:
-- Chat reactions work like in Messenger: tap a reaction under a message to see who reacted with what (tap your own to remove it)
-- Hold a message to react, reply or copy its text
+What's new in 1.87:
+- Larpnet on iPad: the app now runs natively on iPads, with the menu at the side of the screen (or at the top, your choice), and posts, chat and settings in a readable column in the middle
+- Every screen orientation and multitasking on iPad
