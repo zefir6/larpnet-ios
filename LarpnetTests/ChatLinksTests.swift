@@ -40,3 +40,22 @@ final class FullSizeAvatarURLTests: XCTestCase {
         XCTAssertEqual(ProfileView.fullSizeAvatarURL("https://x.social/a.png"), "https://x.social/a.png")
     }
 }
+
+final class ChatReactionRowTests: XCTestCase {
+    private let reactions = [
+        ChatReaction(key: "👍", count: 2, mine: false, others: ["Ania", "Jan"]),
+        ChatReaction(key: "❤️", count: 2, mine: true, others: ["Ola"]),
+    ]
+
+    func testAllTabListsEveryoneYouFirst() {
+        let rows = ChatReactionRow.rows(reactions, you: "Ty")
+        XCTAssertEqual(rows.map(\.name), ["Ty", "Ania", "Jan", "Ola"])
+        XCTAssertEqual(rows.map(\.key), ["❤️", "👍", "👍", "❤️"])
+        XCTAssertEqual(rows.map(\.mine), [true, false, false, false])
+    }
+
+    func testEmojiTabListsOnlyThatEmoji() {
+        XCTAssertEqual(ChatReactionRow.rows(reactions, you: "Ty", onlyKey: "👍").map(\.name), ["Ania", "Jan"])
+        XCTAssertEqual(ChatReactionRow.rows(reactions, you: "Ty", onlyKey: "❤️").map(\.name), ["Ty", "Ola"])
+    }
+}

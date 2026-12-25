@@ -790,6 +790,16 @@
         }
       }
     },
+    "All %lld": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wszystkie %lld"
+          }
+        }
+      }
+    },
     "An announcements channel. People follow it and get its posts.": {
       "localizations": {
         "pl": {
@@ -3170,6 +3180,26 @@
         }
       }
     },
+    "React %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zareaguj %@"
+          }
+        }
+      }
+    },
+    "React or reply": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zareaguj lub odpowiedz"
+          }
+        }
+      }
+    },
     "Reason": {
       "localizations": {
         "pl": {
@@ -3216,6 +3246,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usuń"
+          }
+        }
+      }
+    },
+    "Remove reaction %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń reakcję %@"
+          }
+        }
+      }
+    },
+    "Remove your reaction %@": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usuń swoją reakcję %@"
           }
         }
       }
@@ -3620,6 +3670,16 @@
         }
       }
     },
+    "Shows who reacted": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokazuje, kto zareagował"
+          }
+        }
+      }
+    },
     "Sign in": {
       "localizations": {
         "pl": {
@@ -3736,6 +3796,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dotknij dźwięku, żeby go usłyszeć. Gra przy nowych wiadomościach na czacie; inne powiadomienia mają dźwięk telefonu."
+          }
+        }
+      }
+    },
+    "Tap to remove": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuknij, aby usunąć"
           }
         }
       }
@@ -3876,16 +3946,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Górny pasek"
-          }
-        }
-      }
-    },
-    "Touch and hold to see who reacted": {
-      "localizations": {
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Przytrzymaj, aby zobaczyć, kto zareagował"
           }
         }
       }

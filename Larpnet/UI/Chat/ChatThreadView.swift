@@ -14,6 +14,9 @@ struct ChatThreadView: View {
     /// The message box; Reply focuses it.
     @FocusState private var messageFocused: Bool
     @State private var pickedPhoto: PhotosPickerItem?
+    /// Messenger-style panels: who reacted (tap a reaction), actions (hold a message).
+    @State private var reactionsFor: ChatMessageRef?
+    @State private var actionsFor: ChatMessageRef?
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.dismiss) private var dismiss
     private let appContainer: AppContainer
@@ -46,6 +49,68 @@ struct ChatThreadView: View {
                 viewModel.close()
             }
             .onChange(of: viewModel.declined) { _, declined in if declined { dismiss() } }
+            .sheet(item: $reactionsFor) { ref in
+                // The live message, so a reaction removed here disappears from the list.
+                if let message = viewModel.messages.first(where: { $0.id == ref.id }), !message.reactions.isEmpty {
+                    ChatReactionsSheet(reactions: message.reactions) { key in
+                        let total = message.reactions.reduce(0) { $0 + ($1.mine ? 1 : 0) + $1.others.count }
+                        if total <= 1 { reactionsFor = nil }
+                        Task { await viewModel.toggleReaction(message, key: key) }
+                    }
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+                } else {
+                    Color.clear.onAppear { reactionsFor = nil }
+                }
+            }
+            .fullScreenCover(item: $actionsFor) { ref in
+                Group {
+                    if let message = viewModel.messages.first(where: { $0.id == ref.id }) {
+                        actionsOverlay(message)
+                    } else {
+                        Color.clear.onAppear { setActions(nil) }
+                    }
+                }
+                .presentationBackground(.clear)
+            }
+    }
+
+    /// Opens or closes the hold-a-message overlay without the cover's slide-up animation (it
+    /// fades in by itself, like Messenger's).
+    private func setActions(_ message: ChatMessage?) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { actionsFor = message.map { ChatMessageRef(id: $0.id) } }
+    }
+
+    private func actionsOverlay(_ message: ChatMessage) -> some View {
+        // Reacting and replying need a message the server already has.
+        let sent = message.eventId != nil
+        return ChatMessageActionsOverlay(
+            isOwn: message.isOwn,
+            preview: message.body.isEmpty ? (message.image != nil ? "📷" : "") : message.body,
+            quickReactions: sent ? Self.quickReactions : [],
+            myReactions: Set(message.reactions.filter(\.mine).map(\.key)),
+            onReact: { key in
+                setActions(nil)
+                Task { await viewModel.toggleReaction(message, key: key) }
+            },
+            onReply: sent ? {
+                setActions(nil)
+                viewModel.replyingTo = message
+                // Reply (tracker #19): into the message box with the keyboard up, once the
+                // overlay has gone.
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(300))
+                    messageFocused = true
+                }
+            } : nil,
+            onCopy: message.body.isEmpty ? nil : {
+                UIPasteboard.general.string = message.body
+                setActions(nil)
+            },
+            onDismiss: { setActions(nil) }
+        )
     }
 
     @ViewBuilder
@@ -421,7 +486,12 @@ struct ChatThreadView: View {
                         .frame(maxWidth: 280, alignment: isOwn ? .trailing : .leading)
                     }
                 }
-                .contextMenu { messageMenu(message) }
+                // Hold: reactions, reply, copy (Messenger-style overlay).
+                .onLongPressGesture(minimumDuration: 0.35) {
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    setActions(message)
+                }
+                .accessibilityAction(named: Text("React or reply")) { setActions(message) }
                 if !message.reactions.isEmpty {
                     reactionsRow(message)
                 }
@@ -438,43 +508,6 @@ struct ChatThreadView: View {
 
     private static let quickReactions = ["👍", "❤️", "😂", "😮", "😢", "🙏"]
 
-    /// Long-press menu: quick reactions (two rows of three), reply, copy.
-    @ViewBuilder
-    private func messageMenu(_ message: ChatMessage) -> some View {
-        if message.eventId != nil {
-            ControlGroup {
-                ForEach(Self.quickReactions.prefix(3), id: \.self) { key in
-                    Button(key) { Task { await viewModel.toggleReaction(message, key: key) } }
-                }
-            }
-            .controlGroupStyle(.compactMenu)
-            ControlGroup {
-                ForEach(Self.quickReactions.suffix(3), id: \.self) { key in
-                    Button(key) { Task { await viewModel.toggleReaction(message, key: key) } }
-                }
-            }
-            .controlGroupStyle(.compactMenu)
-            Button {
-                viewModel.replyingTo = message
-                // Reply (tracker #19): into the message box with the keyboard up. After the
-                // context menu has gone, or its dismissal takes the focus back.
-                Task { @MainActor in
-                    try? await Task.sleep(for: .milliseconds(400))
-                    messageFocused = true
-                }
-            } label: {
-                Label("Reply", systemImage: "arrowshape.turn.up.left")
-            }
-        }
-        if !message.body.isEmpty {
-            Button {
-                UIPasteboard.general.string = message.body
-            } label: {
-                Label("Copy", systemImage: "doc.on.doc")
-            }
-        }
-    }
-
     /// The quoted original above a reply's text.
     private func replyQuote(_ reply: ChatReplyPreview) -> some View {
         HStack(spacing: 6) {
@@ -489,13 +522,13 @@ struct ChatThreadView: View {
         .fixedSize(horizontal: false, vertical: true)
     }
 
-    /// Emoji chips under a message; yours are highlighted, tapping one toggles yours, and a long
-    /// press lists who reacted.
+    /// Emoji chips under a message; yours are highlighted. Tapping one shows who reacted with
+    /// what (Messenger); reacting itself is on the message (hold it).
     private func reactionsRow(_ message: ChatMessage) -> some View {
         HStack(spacing: 4) {
             ForEach(message.reactions) { reaction in
                 Button {
-                    Task { await viewModel.toggleReaction(message, key: reaction.key) }
+                    reactionsFor = ChatMessageRef(id: message.id)
                 } label: {
                     HStack(spacing: 2) {
                         Text(reaction.key)
@@ -513,18 +546,7 @@ struct ChatThreadView: View {
                     .overlay(Capsule().strokeBorder(reaction.mine ? LarpnetTheme.accent : .clear, lineWidth: 1))
                 }
                 .buttonStyle(.plain)
-                // Long press: who reacted, you first.
-                .contextMenu {
-                    Section(reaction.key) {
-                        if reaction.mine {
-                            Text("You")
-                        }
-                        ForEach(Array(reaction.others.enumerated()), id: \.offset) { _, name in
-                            Text(verbatim: name)
-                        }
-                    }
-                }
-                .accessibilityHint(Text("Touch and hold to see who reacted"))
+                .accessibilityHint(Text("Shows who reacted"))
             }
         }
     }
@@ -561,4 +583,9 @@ struct ChatThreadView: View {
             .foregroundStyle(.secondary)
             .padding(.horizontal, 4)
     }
+}
+
+/// A message picked for one of the panels above; `sheet(item:)` needs something Identifiable.
+struct ChatMessageRef: Identifiable, Hashable {
+    let id: String
 }
