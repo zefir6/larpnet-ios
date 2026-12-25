@@ -1,0 +1,36 @@
+name: App Store screenshots
+
+# Uploads AppStore/screenshots/ipad/<locale>/*.png as the iPad 13" screenshots of the editable
+# App Store version (scripts/asc_screenshots.py). Runs on pushes to the asc-screenshots branch
+# only; ASC_SCREENSHOTS_ARGS below picks dry run or upload.
+
+on:
+  push:
+    branches: [asc-screenshots]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: appstore
+  cancel-in-progress: false
+
+env:
+  ASC_SCREENSHOTS_ARGS: --dry-run
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install "pyjwt[crypto]" requests
+      - name: Upload iPad screenshots
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: ./scripts/asc_screenshots.py $ASC_SCREENSHOTS_ARGS
