@@ -1,3 +1,4 @@
-What's new in 1.87:
+What's new in 1.88:
 - Larpnet on iPad: the app now runs natively on iPads, with the menu at the side of the screen (or at the top, your choice), and posts, chat and settings in a readable column in the middle
 - Every screen orientation and multitasking on iPad
+- Notifications about likes, follows and mentions are now in Polish on Polish phones, and the post screen is titled "Thread"
