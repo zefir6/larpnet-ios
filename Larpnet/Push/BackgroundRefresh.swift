@@ -145,10 +145,10 @@ enum BackgroundRefresh {
 
     private static func summary(for notification: LarpnetNotification) -> String {
         switch notification.type {
-        case "follow": return "followed you"
-        case "favourite": return "favourited your post"
-        case "reblog": return "boosted your post"
-        case "mention": return "mentioned you"
+        case "follow": return String(localized: "followed you")
+        case "favourite": return String(localized: "favourited your post")
+        case "reblog": return String(localized: "boosted your post")
+        case "mention": return String(localized: "mentioned you")
         default: return notification.type
         }
     }
