@@ -1,3 +1,4 @@
-Co nowego w 1.86:
-- Reakcje na czacie jak w Messengerze: stuknij reakcję pod wiadomością, aby zobaczyć, kto i jak zareagował (swoją reakcję usuniesz stamtąd jednym stuknięciem)
-- Przytrzymaj wiadomość, aby dodać reakcję, odpowiedzieć albo skopiować tekst
+Co nowego w 1.88:
+- Larpnet na iPadzie: aplikacja działa teraz natywnie na iPadach, z menu z boku ekranu (albo u góry, do wyboru), a posty, czat i ustawienia są w wygodnej do czytania kolumnie pośrodku
+- Obsługa wszystkich orientacji ekranu i wielozadaniowości na iPadzie
+- Powiadomienia o polubieniach, obserwowaniu i wzmiankach są teraz po polsku, a ekran wpisu ma tytuł „Wątek”

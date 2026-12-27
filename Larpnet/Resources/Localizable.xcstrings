@@ -3900,6 +3900,16 @@
         }
       }
     },
+    "Thread": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wątek"
+          }
+        }
+      }
+    },
     "Thread unavailable": {
       "localizations": {
         "pl": {
@@ -4400,12 +4410,82 @@
         }
       }
     },
+    "boosted a reply in your thread": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "udostępnił(a) odpowiedź w Twoim wątku"
+          }
+        }
+      }
+    },
+    "boosted your post": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "udostępnił(a) Twój wpis"
+          }
+        }
+      }
+    },
+    "favourited a reply in your thread": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "polubił(a) odpowiedź w Twoim wątku"
+          }
+        }
+      }
+    },
+    "favourited your post": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "polubił(a) Twój wpis"
+          }
+        }
+      }
+    },
+    "followed you": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zaczął/zaczęła Cię obserwować"
+          }
+        }
+      }
+    },
+    "mentioned you": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wspomniał(a) o Tobie"
+          }
+        }
+      }
+    },
     "name": {
       "localizations": {
         "pl": {
           "stringUnit": {
             "state": "translated",
             "value": "nazwa"
+          }
+        }
+      }
+    },
+    "requested to follow you": {
+      "localizations": {
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "prosi o obserwowanie"
           }
         }
       }

@@ -53,19 +53,7 @@ struct RootView: View {
     }
 
     var body: some View {
-        TabView(selection: tabSelection) {
-            ForEach(appContainer.navigationLayoutStore.bottomBar) { destination in
-                tabContent(for: destination)
-                    .tabItem { Label(destination.label, systemImage: destination.systemImage) }
-                    .tag(AnyHashable(destination))
-                    .badge(destination == .chat ? appContainer.chatBadgeStore.totalUnreadCount : 0)
-            }
-            // Fixed last tab, bottom-right -- not itself reassignable to another zone, always
-            // the catch-all for whatever destinations aren't in the bottom bar or top bar.
-            tabStack(path: $morePath) { moreContent }
-                .tabItem { Label("More", systemImage: "ellipsis.circle") }
-                .tag(AnyHashable("more"))
-        }
+        tabs
         .tint(LarpnetTheme.accent)
         // Links tapped anywhere below (post bodies, profile bios): fediverse posts and
         // profiles open natively, the rest in Safari. StatusCard hands non-hashtag links here.
@@ -255,6 +243,42 @@ struct RootView: View {
         composeContext = context
     }
 
+    /// The tab bar. On an iPad the same tabs can also open as a sidebar (`sidebarAdaptable`):
+    /// iPadOS shows them at the top or as a sidebar on the left, and the person can switch
+    /// between the two. iPhones keep the classic bottom tab bar, built the pre-iOS 18 way so
+    /// nothing changes there.
+    @ViewBuilder
+    private var tabs: some View {
+        if #available(iOS 18.0, *), UIDevice.current.userInterfaceIdiom == .pad {
+            TabView(selection: tabSelection) {
+                ForEach(appContainer.navigationLayoutStore.bottomBar) { destination in
+                    Tab(destination.label, systemImage: destination.systemImage, value: AnyHashable(destination)) {
+                        tabContent(for: destination)
+                    }
+                    .badge(destination == .chat ? appContainer.chatBadgeStore.totalUnreadCount : 0)
+                }
+                Tab("More", systemImage: "ellipsis.circle", value: AnyHashable("more")) {
+                    tabStack(path: $morePath) { moreContent }
+                }
+            }
+            .tabViewStyle(.sidebarAdaptable)
+        } else {
+            TabView(selection: tabSelection) {
+                ForEach(appContainer.navigationLayoutStore.bottomBar) { destination in
+                    tabContent(for: destination)
+                        .tabItem { Label(destination.label, systemImage: destination.systemImage) }
+                        .tag(AnyHashable(destination))
+                        .badge(destination == .chat ? appContainer.chatBadgeStore.totalUnreadCount : 0)
+                }
+                // Fixed last tab, bottom-right -- not itself reassignable to another zone, always
+                // the catch-all for whatever destinations aren't in the bottom bar or top bar.
+                tabStack(path: $morePath) { moreContent }
+                    .tabItem { Label("More", systemImage: "ellipsis.circle") }
+                    .tag(AnyHashable("more"))
+            }
+        }
+    }
+
     /// Maps a destination living in the bottom bar to *its own* dedicated path binding -- fixed
     /// per destination regardless of bar position, same rationale as the tab-path binding this
     /// replaces.
@@ -268,7 +292,7 @@ struct RootView: View {
         case .settings: tabStack(path: $settingsPath) { destinationContent(for: .settings, path: $settingsPath) }
         case .profile: tabStack(path: $profilePath) { destinationContent(for: .profile, path: $profilePath) }
         case .albums: tabStack(path: $albumsPath) { destinationContent(for: .albums, path: $albumsPath) }
-        case .media: tabStack(path: $mediaPath) { destinationContent(for: .media, path: $mediaPath) }
+        case .media: tabStack(path: $mediaPath, fullWidth: true) { destinationContent(for: .media, path: $mediaPath) }
         case .contacts: tabStack(path: $contactsPath) { destinationContent(for: .contacts, path: $contactsPath) }
         case .chat: tabStack(path: $chatPath) { destinationContent(for: .chat, path: $chatPath) }
         }
@@ -518,14 +542,19 @@ struct RootView: View {
     }
 
     @ViewBuilder
-    private func tabStack<Content: View>(path: Binding<[AppRoute]>, @ViewBuilder content: () -> Content) -> some View {
+    private func tabStack<Content: View>(
+        path: Binding<[AppRoute]>, fullWidth: Bool = false, @ViewBuilder content: () -> Content
+    ) -> some View {
         // Typed up front: an inline closure in the big route switch below pushed the type
         // checker over its time limit.
         let openProfileByNickname: (String) -> Void = { openProfile(nickname: $0, path: path) }
         NavigationStack(path: path) {
             content()
+                // iPad: every screen in a readable centred column, except photo grids.
+                .readableWidth(!fullWidth)
                 .larpnetNavigationBarStyle()
                 .navigationDestination(for: AppRoute.self) { route in
+                    Group {
                     switch route {
                     case .thread(let statusId):
                         ThreadView(
@@ -683,7 +712,19 @@ struct RootView: View {
                     case .destination(let d):
                         destinationContent(for: d, path: path)
                     }
+                    }
+                    .readableWidth(!route.isPhotoGrid)
                 }
+        }
+    }
+}
+
+private extension AppRoute {
+    /// Photo grids use the whole width of an iPad rather than the readable column.
+    var isPhotoGrid: Bool {
+        switch self {
+        case .album, .destination(.media): true
+        default: false
         }
     }
 }

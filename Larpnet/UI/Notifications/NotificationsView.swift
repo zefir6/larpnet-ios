@@ -115,11 +115,11 @@ struct NotificationsView: View {
         let isOwnStatus = notification.status?.account.id != nil
             && notification.status?.account.id == viewModel.selfAccountId
         switch notification.type {
-        case "follow": return "followed you"
-        case "follow_request": return "requested to follow you"
-        case "favourite": return isOwnStatus ? "favourited your post" : "favourited a reply in your thread"
-        case "reblog": return isOwnStatus ? "boosted your post" : "boosted a reply in your thread"
-        case "mention": return "mentioned you"
+        case "follow": return String(localized: "followed you")
+        case "follow_request": return String(localized: "requested to follow you")
+        case "favourite": return isOwnStatus ? String(localized: "favourited your post") : String(localized: "favourited a reply in your thread")
+        case "reblog": return isOwnStatus ? String(localized: "boosted your post") : String(localized: "boosted a reply in your thread")
+        case "mention": return String(localized: "mentioned you")
         default: return notification.type
         }
     }

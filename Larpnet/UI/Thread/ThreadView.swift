@@ -75,7 +75,7 @@ struct ThreadView: View {
                 ProgressView()
             }
         }
-        .navigationTitle("Post")
+        .navigationTitle("Thread")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
