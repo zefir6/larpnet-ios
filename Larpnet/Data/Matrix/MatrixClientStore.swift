@@ -1047,7 +1047,8 @@ final class MatrixClientStore {
                 appDisplayName: "Larpnet iOS",
                 deviceDisplayName: "Larpnet iOS",
                 profileTag: nil,
-                lang: "pl",
+                // The app's own language (pl or en), not a fixed "pl".
+                lang: Bundle.main.preferredLocalizations.first ?? "en",
                 append: false
             )
             Self.pushLog.info("registerPusher: pusher set")
